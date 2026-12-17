@@ -21,6 +21,7 @@ export const courses = [
   { slug: 'nisi-ut-aliquip-ex-ea', title: 'Nisi Ut Aliquip Ex Ea Commodo Consequat', category: 'programacion', image: images.work, imageAlt: 'Equipo trabajando frente a ordenadores', rating: 4.8, hours: 30, level: 'Intermedio', price: 119 },
 ].map((course) => ({
   ...course,
+  isDemo: true,
   description: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.',
   // No affiliate destination is available in the prototype.
   affiliateUrl: null,
@@ -33,6 +34,7 @@ export const articles = [
   { slug: 'neque-porro-quisquam', title: 'Neque porro quisquam est qui dolorem ipsum quia dolor sit amet', date: '2025-01-15', category: 'programacion', image: images.screen, imageAlt: 'Pantalla con código de programación' },
 ].map((article) => ({
   ...article,
+  isDemo: true,
   excerpt: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
 }))
 

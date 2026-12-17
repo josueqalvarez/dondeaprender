@@ -3,17 +3,25 @@ import { CheckCircle2, ChevronDown, Clock3, Infinity, Laptop, Signal, ThumbsDown
 import { contentService } from '../services/contentService'
 import { usePageMeta } from '../hooks/usePageMeta'
 import NotFound from './NotFound'
+import { isPublished } from '../seo/site'
 
 export default function CourseDetail() {
   const { slug } = useParams()
   const course = contentService.getCourse(slug)
-  usePageMeta(course?.title || 'Página no encontrada', course?.description)
+  const category = course && contentService.getCategory(course.category)
+  const demo = !isPublished(course)
+  const breadcrumbs = course && category ? [
+    { name: 'Inicio', path: '/' },
+    { name: 'Cursos', path: '/cursos' },
+    { name: category.name, path: `/categoria/${category.slug}` },
+    { name: course.title, path: `/curso/${course.slug}` },
+  ] : undefined
+  usePageMeta(course ? `${course.title}${demo ? ' (demostración)' : ''}` : 'Página no encontrada', demo ? `Ficha de demostración${course ? `: ${course.title}` : ''}. Los datos son de ejemplo.` : course.description, { noindex: demo, image: course?.image, breadcrumbs })
   if (!course) return <NotFound />
-  const category = contentService.getCategory(course.category)
   const content = contentService.getDetailContent()
   return <div className="container detail-layout">
     <div className="detail-main">
-      <nav className="breadcrumbs" aria-label="Ruta de navegación"><Link to="/">Inicio</Link><span>›</span><Link to="/cursos">Cursos</Link><span>›</span><Link to={`/categoria/${category.slug}`}>{category.name}</Link></nav>
+      <nav className="breadcrumbs" aria-label="Ruta de navegación"><Link to="/">Inicio</Link><span>›</span><Link to="/cursos">Cursos</Link><span>›</span><Link to={`/categoria/${category.slug}`}>{category.name}</Link><span>›</span><span aria-current="page">{course.title}</span></nav>
       <h1>{course.title}</h1>
       <img className="detail-image" src={course.image} alt={course.imageAlt} />
       <section className="detail-section"><h2>Descripción</h2>{content.paragraphs.map((text) => <p key={text}>{text}</p>)}</section>

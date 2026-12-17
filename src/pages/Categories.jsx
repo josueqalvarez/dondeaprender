@@ -3,7 +3,7 @@ import { contentService } from '../services/contentService'
 import { usePageMeta } from '../hooks/usePageMeta'
 
 export default function Categories() {
-  usePageMeta('Categorías')
+  usePageMeta('Categorías de tecnología', 'Explora las categorías de inteligencia artificial y programación de dondeaprender.com.')
   return <section className="page-section"><div className="container">
     <div className="page-intro"><h1>Categorías</h1><p>Explora nuestras categorías y descubre cursos y artículos para aprender.</p></div>
     <div className="article-grid blog-grid">{contentService.getCategories().map((category) => <article className="article-card" key={category.slug}>

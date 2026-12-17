@@ -4,10 +4,12 @@ import { Search, SlidersHorizontal } from 'lucide-react'
 import CourseCard from '../components/courses/CourseCard'
 import { contentService } from '../services/contentService'
 import { usePageMeta } from '../hooks/usePageMeta'
+import { isPublished } from '../seo/site'
 
 export default function Catalog() {
-  usePageMeta('Catálogo de cursos')
   const [params, setParams] = useSearchParams()
+  const hasPublished = contentService.getCourses().some(isPublished)
+  usePageMeta('Catálogo de cursos', hasPublished ? 'Explora el catálogo de cursos de inteligencia artificial y programación.' : 'Explora el catálogo de demostración de cursos de inteligencia artificial y programación.', { noindex: params.has('q') || params.has('categoria') || !hasPublished })
   const [level, setLevel] = useState('Todos')
   const [sort, setSort] = useState('destacados')
   const query = params.get('q') || ''
@@ -34,7 +36,7 @@ export default function Catalog() {
   }
 
   return <section className="page-section"><div className="container">
-    <div className="page-intro"><h1>Catálogo de cursos</h1><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p></div>
+    <div className="page-intro"><h1>Catálogo de cursos</h1><p>{hasPublished ? 'Explora cursos de inteligencia artificial y programación.' : 'Los cursos de este catálogo son ejemplos de demostración.'}</p></div>
     <div className="catalog-toolbar">
       <div className="filter-chips" aria-label="Filtrar por categoría">
         {[{ slug: 'todos', name: 'Todos' }, ...contentService.getCategories()].map((item) => <button key={item.slug} type="button" className={`chip ${category === item.slug ? 'selected' : ''}`} aria-pressed={category === item.slug} onClick={() => updateParam('categoria', item.slug)}>{item.name}</button>)}
