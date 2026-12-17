@@ -29,12 +29,13 @@ export default function Header() {
         <nav className={`main-nav ${menuOpen ? 'is-open' : ''}`} aria-label="Navegación principal">
           <NavLink end to="/" onClick={closeMenus}>Inicio</NavLink>
           <div className="nav-dropdown">
-            <button type="button" className={categoriesOpen ? 'nav-active' : ''} onClick={() => setCategoriesOpen(!categoriesOpen)} aria-expanded={categoriesOpen} aria-controls="category-menu">
-              Categorías <ChevronDown size={14} />
+            <NavLink to="/categorias" onClick={closeMenus}>Categorías</NavLink>
+            <button type="button" className={categoriesOpen ? 'nav-active' : ''} onClick={() => setCategoriesOpen(!categoriesOpen)} aria-label={categoriesOpen ? 'Ocultar categorías' : 'Mostrar categorías'} aria-expanded={categoriesOpen} aria-controls="category-menu">
+              <ChevronDown size={14} />
             </button>
-            {categoriesOpen && <div className="dropdown-menu" id="category-menu">
+            <div className="dropdown-menu" id="category-menu" hidden={!categoriesOpen}>
               {contentService.getCategories().map((category) => <NavLink key={category.slug} to={`/categoria/${category.slug}`} onClick={closeMenus}>{category.name}</NavLink>)}
-            </div>}
+            </div>
           </div>
           <NavLink to="/cursos" onClick={closeMenus}>Cursos</NavLink>
           <NavLink to="/blog" onClick={closeMenus}>Blog</NavLink>

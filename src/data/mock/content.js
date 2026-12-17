@@ -1,8 +1,3 @@
-export const categories = [
-  { slug: 'inteligencia-artificial', name: 'Inteligencia Artificial', icon: 'brain' },
-  { slug: 'programacion', name: 'Programación', icon: 'code' },
-]
-
 const images = {
   laptop: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80',
   code: 'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1200&q=80',
@@ -11,6 +6,11 @@ const images = {
   notebook: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80',
   work: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=80',
 }
+
+export const categories = [
+  { slug: 'inteligencia-artificial', name: 'Inteligencia Artificial', icon: 'brain', image: images.laptop, description: 'Explora cursos y artículos sobre inteligencia artificial.' },
+  { slug: 'programacion', name: 'Programación', icon: 'code', image: images.code, description: 'Explora cursos y artículos sobre programación.' },
+]
 
 export const courses = [
   { slug: 'lorem-ipsum-dolor-sit-amet', title: 'Lorem Ipsum Dolor Sit Amet Consectetur', category: 'inteligencia-artificial', image: images.laptop, imageAlt: 'Ordenador portátil sobre un escritorio', rating: 4.9, hours: 32, level: 'Intermedio', price: 149 },
