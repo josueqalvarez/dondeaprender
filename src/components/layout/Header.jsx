@@ -25,7 +25,7 @@ export default function Header() {
   return (
     <header className="site-header">
       <div className="container header-inner">
-        <Link className="brand" to="/" onClick={closeMenus}><span className="brand-icon"><BookOpen size={16} /></span>dondeaprender.com</Link>
+        <Link className="brand" to="/" onClick={closeMenus}><span className="brand-icon" aria-hidden="true"><BookOpen size={16} /></span>dondeaprender.com</Link>
         <nav className={`main-nav ${menuOpen ? 'is-open' : ''}`} aria-label="Navegación principal">
           <NavLink end to="/" onClick={closeMenus}>Inicio</NavLink>
           <div className="nav-dropdown">

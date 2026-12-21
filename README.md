@@ -1,6 +1,6 @@
 # dondeaprender.com
 
-Frontend de demostración construido con React, Vite, Tailwind CSS, React Router y Lucide React.
+Sitio de orientación para aprender inteligencia artificial y programación en español, construido con React, Vite, Tailwind CSS, React Router y Lucide React.
 
 ## Desarrollo
 
@@ -25,14 +25,16 @@ La apariencia predeterminada es clara; si el usuario cambia el tema, su elecció
 
 ## SEO y despliegue
 
-- Los metadatos, las URLs canónicas y los datos estructurados verificables se actualizan en el cliente mediante `src/hooks/usePageMeta.js`. El HTML inicial no contiene los metadatos de cada ruta: para una solución robusta es necesario renderizado previo o en servidor.
-- Los artículos y cursos de ejemplo tienen `isDemo: true`. Sus fichas, las páginas informativas incompletas y las listas o categorías sin contenido publicado usan `noindex`; el sitemap generado en cada compilación solo incluye páginas aptas para indexación. El catálogo con parámetros también usa `noindex` y apunta al catálogo canónico. `noindex` no impide que una página sea pública.
-- `isDemo: false` es una señal explícita de publicación, no una revisión editorial automática. Antes de usarla, sustituye los textos compartidos de demostración por contenido original completo, verifica los datos y adapta las páginas y el sitemap a la fuente real de contenido. Al integrar Supabase, el sitemap debe generarse desde los registros publicados en el servidor o durante un despliegue actualizado.
-- En Render, configura en **Redirects/Rewrites** una regla **Rewrite** con origen `/*` y destino `/index.html`. Los archivos existentes, como `robots.txt` y `sitemap.xml`, se sirven normalmente. La regla permite abrir rutas de React directamente, pero las rutas inexistentes seguirán respondiendo HTTP 200: se necesita configuración de servidor o renderizado en servidor para devolver un 404 real.
-- Tras publicar y configurar el servidor, verifica las rutas, el HTML renderizado y el sitemap en Search Console. El archivo `SEO-AUDITORIA.md` contiene el diagnóstico y la estrategia editorial.
+- `npm run build` compila el cliente, genera un build SSR y **prerenderiza cada ruta** (`scripts/prerender.mjs`) en `dist/<ruta>/index.html`, con contenido, `title`, `description`, `canonical`, Open Graph y JSON-LD en el HTML inicial. React hidrata ese HTML en el navegador.
+- Los metadatos se construyen con `src/seo/head.js` (función pura usada en build y en cliente) a través de `usePageMeta`.
+- Los textos de las páginas principales están en `src/content/editorial.js`, separados de los datos de cursos y artículos (`src/data`, accesibles vía `src/services/contentService.js`).
+- Los artículos y cursos de ejemplo tienen `isDemo: true`: llevan `noindex` en el HTML y no entran en el sitemap. `isDemo: false` publica la ficha (sitemap y prerenderizado automáticos).
+- En Render, la regla **Rewrite** `/*` → `/index.html` sigue siendo válida: los archivos existentes (cada `ruta/index.html`, `robots.txt`, `sitemap.xml`) se sirven antes que la regla. Ver `docs/informe-seo.md` para el tratamiento del 404.
+- Comprobaciones: `npm test`, `node scripts/validar-seo.mjs` y `node scripts/servir-dist.mjs 4174` (servidor local que imita Render).
+- Informe completo: `docs/informe-seo.md`. Créditos de imágenes: `docs/creditos-imagenes.md`.
 
-Para comprobar la lógica SEO: `node --test tests/seo.test.js`.
+Para comprobar la lógica SEO: `npm test`.
 
 El servicio es síncrono porque utiliza datos locales. Al integrar Supabase habrá que adaptar sus métodos y consumidores a consultas asíncronas, con estados de carga y error. No hay autenticación, conexión ni credenciales de Supabase.
 
-Los artículos, datos de cursos y páginas informativas son demostraciones. No se muestran enlaces de afiliado hasta disponer de destinos reales; el contenido legal deberá redactarse antes de publicar. Las fotografías de ejemplo se cargan desde Unsplash y las fuentes desde Google Fonts, por lo que requieren conexión.
+Los artículos y los datos de cursos son demostraciones. No se muestran enlaces de afiliado hasta disponer de destinos reales. Las fotografías de ejemplo de esas fichas se cargan desde Unsplash y las fuentes desde Google Fonts, por lo que requieren conexión.

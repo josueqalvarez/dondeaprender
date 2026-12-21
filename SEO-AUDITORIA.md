@@ -1,3 +1,5 @@
+> **Nota (20/12/2026):** este documento es la auditoría anterior. El estado actual, los cambios aplicados y las recomendaciones vigentes están en [`docs/informe-seo.md`](docs/informe-seo.md).
+
 # Auditoría y estrategia SEO: dondeaprender.com
 
 Fecha de investigación y diagnóstico: 17 de diciembre de 2026. La auditoría distingue el repositorio local de la versión pública comprobada ese día. Las recomendaciones de palabras clave son hipótesis editoriales: no se dispone de volúmenes verificables, datos de Search Console ni un país objetivo.

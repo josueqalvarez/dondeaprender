@@ -1,50 +1,44 @@
-import { useEffect } from 'react'
+import { createContext, useContext, useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
-import { canonicalUrl, SITE_NAME, SITE_URL } from '../seo/site'
+import { buildPageHead, DEFAULT_DESCRIPTION, serializeJsonLd } from '../seo/head'
 
-export function usePageMeta(title, description = 'Explora la demostración de dondeaprender.com.', { noindex = false, image, type = 'website', website = false, breadcrumbs } = {}) {
-  const { pathname, search } = useLocation()
-  const breadcrumbJson = breadcrumbs ? JSON.stringify({
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: breadcrumbs.map((item, index) => ({
-      '@type': 'ListItem',
-      position: index + 1,
-      name: item.name,
-      item: canonicalUrl(item.path),
-    })),
-  }) : ''
+/**
+ * Durante el prerenderizado se proporciona un objeto colector: la última
+ * llamada a usePageMeta del árbol deja ahí los metadatos de la ruta para
+ * escribirlos en el HTML inicial. En el navegador no hay colector.
+ */
+export const HeadContext = createContext(null)
+
+/**
+ * Metadatos por ruta (title, description, robots, canonical, Open Graph,
+ * Twitter Cards y JSON-LD). Firma compatible con las páginas existentes:
+ * usePageMeta(title, description, { noindex, image, type, website, breadcrumbs, ... })
+ */
+export function usePageMeta(title, description = DEFAULT_DESCRIPTION, options = {}) {
+  const { pathname } = useLocation()
+  const collector = useContext(HeadContext)
+  const head = buildPageHead({ ...options, title, description: description || DEFAULT_DESCRIPTION, pathname })
+  if (collector) collector.head = head
+  const serialized = JSON.stringify(head)
+
   useEffect(() => {
-    const fullTitle = `${title} | ${SITE_NAME}`
-    const url = canonicalUrl(pathname)
-    document.title = fullTitle
+    const current = JSON.parse(serialized)
+    document.title = current.title
 
-    function setMeta(attribute, name, content) {
+    const managed = new Set(current.metas.map(([attribute, name]) => `${attribute}:${name}`))
+    document.head.querySelectorAll('meta[data-page-meta]').forEach((tag) => {
+      if (!managed.has(tag.getAttribute('data-page-meta'))) tag.remove()
+    })
+    for (const [attribute, name, content] of current.metas) {
       let tag = document.head.querySelector(`meta[${attribute}="${name}"]`)
-      if (!content) {
-        tag?.remove()
-        return
-      }
       if (!tag) {
         tag = document.createElement('meta')
         tag.setAttribute(attribute, name)
         document.head.appendChild(tag)
       }
+      tag.setAttribute('data-page-meta', `${attribute}:${name}`)
       tag.setAttribute('content', content)
     }
-
-    setMeta('name', 'description', description)
-    setMeta('name', 'robots', noindex ? 'noindex, follow' : null)
-    setMeta('property', 'og:title', fullTitle)
-    setMeta('property', 'og:description', description)
-    setMeta('property', 'og:type', type)
-    setMeta('property', 'og:url', url)
-    setMeta('property', 'og:site_name', SITE_NAME)
-    setMeta('property', 'og:image', image)
-    setMeta('name', 'twitter:card', image ? 'summary_large_image' : 'summary')
-    setMeta('name', 'twitter:title', fullTitle)
-    setMeta('name', 'twitter:description', description)
-    setMeta('name', 'twitter:image', image)
 
     let canonical = document.head.querySelector('link[rel="canonical"]')
     if (!canonical) {
@@ -52,34 +46,21 @@ export function usePageMeta(title, description = 'Explora la demostración de do
       canonical.rel = 'canonical'
       document.head.appendChild(canonical)
     }
-    canonical.href = url
+    canonical.href = current.canonical
 
-    let structuredData = document.getElementById('site-structured-data')
-    if (website) {
+    let structuredData = document.getElementById('page-structured-data')
+    if (current.jsonLd) {
       if (!structuredData) {
         structuredData = document.createElement('script')
-        structuredData.id = 'site-structured-data'
+        structuredData.id = 'page-structured-data'
         structuredData.type = 'application/ld+json'
         document.head.appendChild(structuredData)
       }
-      structuredData.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_NAME, url: SITE_URL })
+      structuredData.textContent = serializeJsonLd(current.jsonLd)
     } else {
       structuredData?.remove()
     }
-
-    let breadcrumbData = document.getElementById('breadcrumb-structured-data')
-    if (breadcrumbJson) {
-      if (!breadcrumbData) {
-        breadcrumbData = document.createElement('script')
-        breadcrumbData.id = 'breadcrumb-structured-data'
-        breadcrumbData.type = 'application/ld+json'
-        document.head.appendChild(breadcrumbData)
-      }
-      breadcrumbData.textContent = breadcrumbJson
-    } else {
-      breadcrumbData?.remove()
-    }
-  }, [title, description, noindex, image, type, website, breadcrumbJson, pathname, search])
+  }, [serialized])
 }
 
 export function ScrollToTop() {
