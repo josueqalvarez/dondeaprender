@@ -5,6 +5,26 @@ import App from './App'
 import { ThemeProvider } from './context/ThemeContext'
 import './styles/index.css'
 
+// temporal
+import { supabase } from './lib/supabase'
+
+async function testSupabase() {
+  const { data, error } = await supabase
+    .from('categories')
+    .select('*')
+
+  if (error) {
+    console.error('Error:', error)
+    return
+  }
+
+  console.log('Categorías desde Supabase:', data)
+}
+
+testSupabase()
+// 
+
+
 const container = document.getElementById('root')
 const app = <React.StrictMode>
   <BrowserRouter>
