@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
-import { contentService } from '../services/contentService'
+import { useCategories } from '../hooks/useCategories'
 import { usePageMeta } from '../hooks/usePageMeta'
 import Breadcrumbs from '../components/common/Breadcrumbs'
 import Illustration from '../components/common/Illustration'
@@ -11,7 +11,7 @@ const breadcrumbs = [{ name: 'Inicio', path: '/' }, { name: 'Categorías', path:
 
 export default function Categories() {
   usePageMeta(categoriesPage.meta.title, categoriesPage.meta.description, { pageType: 'CollectionPage', breadcrumbs, image: ogImages.categorias, imageAlt: 'Temas de dondeaprender: inteligencia artificial y programación' })
-  const categories = contentService.getCategories()
+  const { categories, loading, error } = useCategories()
   return <>
     <section className="page-section"><div className="container">
       <Breadcrumbs items={breadcrumbs} />

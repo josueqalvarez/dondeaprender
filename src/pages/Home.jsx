@@ -10,12 +10,13 @@ import Faq, { faqSchema } from '../components/common/Faq'
 import { contentService } from '../services/contentService'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { categoryGuides, home, images } from '../content/editorial'
+import { useCategories } from '../hooks/useCategories'
 
 const pointIcons = [Compass, ListChecks, ShieldCheck]
 
 export default function Home() {
   usePageMeta(home.meta.title, home.meta.description, { fullTitle: true, website: true, schema: [faqSchema(home.faq.items, '/')] })
-  const categories = contentService.getCategories()
+  const { categories } = useCategories()
   const courses = contentService.getCourses().slice(0, 3)
   const articles = contentService.getArticles().slice(0, 3)
   return <>

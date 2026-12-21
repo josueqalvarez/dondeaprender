@@ -3,12 +3,14 @@ import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { BookOpen, ChevronDown, Menu, Moon, Search, Sun, X } from 'lucide-react'
 import { useTheme } from '../../context/ThemeContext'
 import { contentService } from '../../services/contentService'
+import { useCategories } from '../../hooks/useCategories'
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [categoriesOpen, setCategoriesOpen] = useState(false)
   const [query, setQuery] = useState('')
   const { theme, toggleTheme } = useTheme()
+  const { categories } = useCategories()
   const navigate = useNavigate()
 
   function search(event) {
@@ -34,7 +36,7 @@ export default function Header() {
               <ChevronDown size={14} />
             </button>
             <div className="dropdown-menu" id="category-menu" hidden={!categoriesOpen}>
-              {contentService.getCategories().map((category) => <NavLink key={category.slug} to={`/categoria/${category.slug}`} onClick={closeMenus}>{category.name}</NavLink>)}
+              {categories.map((category) => <NavLink key={category.slug} to={`/categoria/${category.slug}`} onClick={closeMenus}>{category.name}</NavLink>)}
             </div>
           </div>
           <NavLink to="/cursos" onClick={closeMenus}>Cursos</NavLink>
