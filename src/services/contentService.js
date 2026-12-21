@@ -21,9 +21,7 @@ export const contentService = {
     return data.map((category) => ({
       ...category,
       image: category.image_url,
-      icon: category.slug === 'inteligencia-artificial'
-        ? 'brain'
-        : 'code',
+      icon: category.icon || 'folder',
     }))
   },
 
