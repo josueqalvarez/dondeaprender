@@ -198,7 +198,15 @@ main { flex: 1; }
 .article-detail h1 { margin-bottom: 24px; }
 .article-prose { margin-top: 32px; }
 .article-prose h2, .article-prose h3 { margin: 32px 0 12px; }
-.article-prose p + p, .information-page p + p { margin-top: 16px; }
+.article-prose p + p, .article-prose ul + p, .article-prose ol + p, .information-page p + p { margin-top: 16px; }
+.article-prose a:not(.button) { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+.article-prose .table-wrap { margin: 20px 0; }
+.article-disclosure { margin-top: 24px; }
+.number-list { list-style: decimal; margin: 12px 0 0; padding-left: 22px; color: var(--secondary); }
+.number-list li { margin-top: 8px; padding-left: 4px; }
+.course-callout { margin: 28px 0; padding: 22px 24px; border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 10px; background: var(--muted); }
+.course-callout > :first-child { margin-top: 0; }
+.affiliate-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 18px; }
 .information-page { min-height: 50vh; }
 .information-page h1 { margin-bottom: 24px; }
 .site-footer { background: var(--muted); border-top: 1px solid var(--border); }

@@ -44,6 +44,24 @@ export function breadcrumbNode(breadcrumbs) {
   }
 }
 
+/** Artículo del blog. Sin autor indicado, firma la organización. */
+export function articleNode(article) {
+  const url = canonicalUrl(`/blog/${article.slug}`)
+  return {
+    '@type': 'BlogPosting',
+    '@id': `${url}#article`,
+    headline: article.title,
+    description: article.meta_description || article.excerpt || undefined,
+    image: absoluteUrl(article.image || DEFAULT_OG_IMAGE),
+    datePublished: article.date,
+    dateModified: article.updated_at || article.date,
+    inLanguage: SITE_LANGUAGE,
+    author: article.author ? { '@type': 'Person', name: article.author } : { '@type': 'Organization', '@id': ORGANIZATION_ID, name: SITE_NAME, url: `${SITE_URL}/` },
+    publisher: { '@id': ORGANIZATION_ID },
+    mainEntityOfPage: { '@id': `${url}#webpage` },
+  }
+}
+
 export function faqNode(faqs, url) {
   return {
     '@type': 'FAQPage',

@@ -3,7 +3,8 @@ import assert from 'node:assert/strict'
 import { allRoutePaths, canonicalUrl, createSitemap, indexablePaths, isPublished } from '../src/seo/site.js'
 import { fetchContent } from '../src/services/contentQueries.js'
 import { formatPrice } from '../src/components/courses/formatPrice.js'
-import { buildPageHead, renderHeadHtml } from '../src/seo/head.js'
+import { articleNode, buildPageHead, renderHeadHtml } from '../src/seo/head.js'
+import { extractFaq, hasAffiliateLinks, parseProse, plainText } from '../src/components/common/parseProse.js'
 
 const categories = [{ slug: 'inteligencia-artificial' }, { slug: 'programacion' }]
 const courses = [{ slug: 'curso-borrador', category: 'programacion', isDemo: true }]
@@ -87,4 +88,34 @@ test('el precio admite cursos gratuitos, sin precio y con moneda no válida', ()
   assert.equal(formatPrice(0, 'USD'), 'Gratis')
   assert.match(formatPrice(19.99, 'EUR'), /19,99/)
   assert.equal(formatPrice(20, 'dólares'), '20 dólares')
+})
+
+test('el formato de los artículos reconoce cada tipo de bloque', () => {
+  const text = [
+    '## Título\nPárrafo con **negrita**.', '- a\n- b', '1. uno\n2. dos', '| A | B |\n|---|---|\n| 1 | 2 |',
+    '> **Curso**\n>\n> - punto\n>\n> [Ver temario](https://x.com/?a=1&b=2 "afiliado")', '[Normal](/cursos)',
+  ].join('\n\n')
+  assert.deepEqual(parseProse(text), [
+    { type: 'h2', text: 'Título' }, { type: 'p', text: 'Párrafo con **negrita**.' },
+    { type: 'ul', items: ['a', 'b'] }, { type: 'ol', items: ['uno', 'dos'] },
+    { type: 'table', head: ['A', 'B'], rows: [['1', '2']] },
+    { type: 'aside', blocks: [{ type: 'p', text: '**Curso**' }, { type: 'ul', items: ['punto'] }, { type: 'cta', label: 'Ver temario', href: 'https://x.com/?a=1&b=2' }] },
+    { type: 'p', text: '[Normal](/cursos)' },
+  ])
+  assert.deepEqual(parseProse(null), [])
+  assert.equal(hasAffiliateLinks(text), true)
+  assert.equal(hasAffiliateLinks('[Normal](https://x.com)'), false)
+  assert.equal(plainText('**[a](/b)** y [c](https://x.com "afiliado")'), 'a y c')
+})
+
+test('las preguntas frecuentes del artículo se extraen solo de su sección', () => {
+  assert.deepEqual(extractFaq('## Otra\n\n### No\n\nx\n\n## Preguntas frecuentes sobre X\n\n### ¿Sí?\n\nUno [dos](/a).\n\nTres.\n\n## Fin\n\n### No\n\nx'), [{ question: '¿Sí?', answer: 'Uno dos. Tres.' }])
+  assert.deepEqual(extractFaq(undefined), [])
+})
+
+test('el JSON-LD del artículo usa la organización cuando no hay autor', () => {
+  const article = { slug: 'a', title: 'T', date: '2026-12-21', updated_at: '2026-12-22T00:00:00Z' }
+  assert.equal(articleNode(article).author['@type'], 'Organization')
+  assert.deepEqual(articleNode({ ...article, author: 'Ana' }).author, { '@type': 'Person', name: 'Ana' })
+  assert.equal(articleNode(article).mainEntityOfPage['@id'], 'https://dondeaprender.com/blog/a#webpage')
 })

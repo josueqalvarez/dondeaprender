@@ -2,6 +2,8 @@
  * Consultas a Supabase. Reciben el cliente para poder usarse tanto en el
  * navegador (contentService) como al compilar (vite.config.js).
  */
+import { plainText } from '../components/common/parseProse.js'
+
 const PUBLISHED = 'published'
 
 export function mapCategory(row) {
@@ -21,7 +23,7 @@ function mapEntry({ category, ...row }) {
 
 /** Descripción sin marcas de formato, para tarjetas y metadatos. */
 function summarize(text) {
-  return (text || '').replace(/\[([^\]]+)\]\([^)\s]+\)/g, '$1').replace(/^(#{2,3}|-) /gm, '').replace(/\s+/g, ' ').trim()
+  return plainText(text || '').replace(/^(?:(?:#{2,3}|-|>|\d{1,2}\.) )+/gm, '').replace(/\|[\s:|-]*/g, ' ').replace(/\s+/g, ' ').trim()
 }
 
 export function mapCourse(row) {

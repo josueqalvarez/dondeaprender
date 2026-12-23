@@ -1,7 +1,7 @@
 import { ChevronDown } from 'lucide-react'
 import { faqNode } from '../../seo/head'
 import { canonicalUrl } from '../../seo/site'
-import { plainText } from './RichText'
+import { plainText } from './parseProse'
 
 /** Bloque de preguntas frecuentes visible (requisito para usar FAQPage). */
 export default function Faq({ title, items, headingId = 'preguntas-frecuentes' }) {

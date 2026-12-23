@@ -42,7 +42,10 @@ Requiere `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY` en `.env` y en el entorn
 
 - Las tablas `categories` (con `is_active`), `courses` y `articles` (con `status = 'published'`) se consultan al compilar, para el prerenderizado y el sitemap, y de nuevo en el navegador (`src/hooks/useContent.js`).
 - Si Supabase no responde, `npm run build` falla. Tras publicar o cambiar contenido hay que volver a compilar para que su HTML y el sitemap se actualicen.
-- `courses.description` y `articles.content` admiten párrafos separados por una línea en blanco, `## ` y `### ` para títulos, `- ` para listas y `[texto](enlace)`.
+- `courses.description` y `articles.content` admiten bloques separados por una línea en blanco (`src/components/common/parseProse.js`): párrafos, `## ` y `### ` para títulos, `- ` y `1. ` para listas, tablas con `|`, `> ` para recuadros, `**negrita**` y `[texto](enlace)`.
+- Los enlaces de afiliado se escriben `[texto](https://… "afiliado")`: se marcan con `rel="sponsored"` y la etiqueta «enlace de afiliado», y el artículo muestra el aviso general. Si el enlace ocupa él solo un bloque, se muestra como botón.
+- Una sección `## Preguntas frecuentes` con preguntas en `### ` genera el JSON-LD `FAQPage`.
+- El comando `/articulo` de Claude Code (`.claude/skills/articulo/SKILL.md`) redacta artículos con este formato.
 - `courses.currency` es un código ISO (`USD`, `EUR`…).
 
 Las fuentes se cargan desde Google Fonts, por lo que requieren conexión.
