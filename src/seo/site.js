@@ -1,3 +1,5 @@
+import { categoryGuides } from '../content/editorial.js'
+
 export const SITE_URL = 'https://dondeaprender.com'
 // Nombre de marca (se usa en títulos, Open Graph y datos estructurados).
 export const SITE_NAME = 'dondeaprender'
@@ -11,6 +13,8 @@ export const LOGO_URL = '/images/marca/dondeaprender-logo.png'
 
 // Páginas informativas con contenido editorial completo (indexables).
 export const INFORMATION_SLUGS = ['sobre-nosotros', 'contacto', 'privacidad', 'cookies', 'terminos', 'afiliados']
+
+const categoryPath = (category) => `/categoria/${encodeURIComponent(category.slug)}`
 
 export function isPublished(item) {
   return item?.isDemo === false
@@ -29,6 +33,7 @@ export function absoluteUrl(path) {
 /**
  * Rutas aptas para indexación. Las páginas editoriales (inicio, categorías,
  * catálogo e información) siempre se incluyen porque tienen contenido propio.
+ * Una categoría sin guía editorial lleva noindex, así que tampoco entra.
  * Las fichas de cursos y los artículos solo entran cuando se publican
  * explícitamente (`isDemo: false`); el listado del blog, cuando hay al menos
  * un artículo publicado. Así el sitemap se adapta solo al añadir o retirar contenido.
@@ -41,7 +46,7 @@ export function indexablePaths({ categories, courses, articles }) {
     '/categorias',
     '/cursos',
     ...(publishedArticles.length ? ['/blog'] : []),
-    ...categories.map((category) => `/categoria/${encodeURIComponent(category.slug)}`),
+    ...categories.filter((category) => categoryGuides[category.slug]).map(categoryPath),
     ...INFORMATION_SLUGS.map((slug) => `/informacion/${slug}`),
     ...publishedCourses.map((course) => `/curso/${encodeURIComponent(course.slug)}`),
     ...publishedArticles.map((article) => `/blog/${encodeURIComponent(article.slug)}`),
@@ -53,6 +58,7 @@ export function allRoutePaths({ categories, courses, articles }) {
   return [...new Set([
     ...indexablePaths({ categories, courses, articles }),
     '/blog',
+    ...categories.map(categoryPath),
     ...courses.map((course) => `/curso/${encodeURIComponent(course.slug)}`),
     ...articles.map((article) => `/blog/${encodeURIComponent(article.slug)}`),
   ])]

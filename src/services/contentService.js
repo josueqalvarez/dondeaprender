@@ -1,39 +1,11 @@
-
 import { supabase } from '../lib/supabase'
-import {
-  articles,
-  categories,
-  courses,
-  detailContent
-} from '../data/mock/content'
+import { fetchContent } from './contentQueries'
+
+// Copia del contenido de Supabase tomada al compilar (ver vite.config.js).
+// Permite prerenderizar las páginas; el navegador la actualiza con useContent.
+const snapshot = __CONTENT__
 
 export const contentService = {
-  // Categorías desde Supabase
-  async getCategoriesFromSupabase() {
-    const { data, error } = await supabase
-      .from('categories')
-      .select('*')
-      .eq('is_active', true)
-      .order('name')
-
-    if (error) throw error
-
-    return data.map((category) => ({
-      ...category,
-      image: category.image_url,
-      icon: category.icon || 'folder',
-    }))
-  },
-
-  // Datos locales de respaldo para el prerenderizado
-  getCategories: () => categories,
-
-  getCategory: (slug) =>
-    categories.find((category) => category.slug === slug),
-
-  getCourses: () => courses,
-  getCourse: (slug) => courses.find((course) => course.slug === slug),
-  getArticles: () => articles,
-  getArticle: (slug) => articles.find((article) => article.slug === slug),
-  getDetailContent: () => detailContent,
+  getSnapshot: () => snapshot,
+  fetchContent: () => fetchContent(supabase),
 }

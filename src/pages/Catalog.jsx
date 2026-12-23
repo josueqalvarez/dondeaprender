@@ -7,7 +7,7 @@ import EmptyState from '../components/common/EmptyState'
 import Illustration from '../components/common/Illustration'
 import RichText from '../components/common/RichText'
 import Faq, { faqSchema } from '../components/common/Faq'
-import { contentService } from '../services/contentService'
+import { useContent } from '../hooks/useContent'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { coursesPage, images, ogImages } from '../content/editorial'
 
@@ -15,7 +15,8 @@ const breadcrumbs = [{ name: 'Inicio', path: '/' }, { name: 'Cursos', path: '/cu
 
 export default function Catalog() {
   const [params, setParams] = useSearchParams()
-  const allCourses = contentService.getCourses()
+  const { categories, courses: allCourses } = useContent()
+  const levels = [...new Set(allCourses.map((course) => course.level).filter(Boolean))]
   // Las URLs filtradas (?q=, ?categoria=) no se indexan y apuntan al catálogo canónico.
   usePageMeta(coursesPage.meta.title, coursesPage.meta.description, {
     noindex: params.has('q') || params.has('categoria'),
@@ -26,19 +27,17 @@ export default function Catalog() {
     schema: [faqSchema(coursesPage.faq.items, '/cursos')],
   })
   const [level, setLevel] = useState('Todos')
-  const [sort, setSort] = useState('destacados')
+  const [sort, setSort] = useState('recientes')
   const query = params.get('q') || ''
   const category = params.get('categoria') || 'todos'
   const results = useMemo(() => {
     const term = query.trim().toLocaleLowerCase('es')
     const filtered = allCourses.filter((course) => {
-      const categoryName = contentService.getCategory(course.category)?.name || ''
       return (category === 'todos' || course.category === category)
         && (level === 'Todos' || course.level === level)
-        && `${course.title} ${course.description} ${categoryName}`.toLocaleLowerCase('es').includes(term)
+        && [course.title, course.summary, course.categoryName, course.provider].filter(Boolean).join(' ').toLocaleLowerCase('es').includes(term)
     })
-    if (sort === 'valoracion') filtered.sort((a, b) => b.rating - a.rating)
-    if (sort === 'duracion') filtered.sort((a, b) => a.hours - b.hours)
+    if (sort === 'duracion') filtered.sort((a, b) => (a.hours ?? Infinity) - (b.hours ?? Infinity) || 0)
     if (sort === 'titulo') filtered.sort((a, b) => a.title.localeCompare(b.title, 'es'))
     return filtered
   }, [allCourses, query, category, level, sort])
@@ -62,7 +61,7 @@ export default function Catalog() {
         <h2 className="visually-hidden">Análisis de cursos</h2>
         <div className="catalog-toolbar">
           <div className="filter-chips" aria-label="Filtrar por categoría">
-            {[{ slug: 'todos', name: 'Todos' }, ...contentService.getCategories()].map((item) => <button key={item.slug} type="button" className={`chip ${category === item.slug ? 'selected' : ''}`} aria-pressed={category === item.slug} onClick={() => updateParam('categoria', item.slug)}>{item.name}</button>)}
+            {[{ slug: 'todos', name: 'Todos' }, ...categories].map((item) => <button key={item.slug} type="button" className={`chip ${category === item.slug ? 'selected' : ''}`} aria-pressed={category === item.slug} onClick={() => updateParam('categoria', item.slug)}>{item.name}</button>)}
           </div>
           <span className="result-count" aria-live="polite">Mostrando {results.length} {results.length === 1 ? 'curso analizado' : 'cursos analizados'}</span>
         </div>
@@ -70,11 +69,11 @@ export default function Catalog() {
           <summary><SlidersHorizontal size={16} /> Filtros y ordenamiento</summary>
           <div className="filter-fields">
             <label>Buscar <span className="filter-search"><Search size={16} /><input value={query} onChange={(event) => updateParam('q', event.target.value)} placeholder="Buscar cursos..." /></span></label>
-            <label>Nivel <select value={level} onChange={(event) => setLevel(event.target.value)}><option>Todos</option><option>Principiante</option><option>Intermedio</option><option>Avanzado</option></select></label>
-            <label>Ordenar por <select value={sort} onChange={(event) => setSort(event.target.value)}><option value="destacados">Destacados</option><option value="valoracion">Mejor valoración</option><option value="duracion">Menor duración</option><option value="titulo">Título</option></select></label>
+            <label>Nivel <select value={level} onChange={(event) => setLevel(event.target.value)}><option>Todos</option>{levels.map((item) => <option key={item}>{item}</option>)}</select></label>
+            <label>Ordenar por <select value={sort} onChange={(event) => setSort(event.target.value)}><option value="recientes">Más recientes</option><option value="duracion">Menor duración</option><option value="titulo">Título</option></select></label>
           </div>
         </details>
-        {results.length ? <div className="course-grid">{results.map((course) => <CourseCard key={course.slug} course={course} heading="h3" />)}</div> : <div className="empty-state"><h3>No hay cursos que coincidan</h3><p>Prueba con otros términos o cambia los filtros.</p><button className="button button-secondary" onClick={() => { setParams({}); setLevel('Todos'); setSort('destacados') }}>Limpiar filtros</button></div>}
+        {results.length ? <div className="course-grid">{results.map((course) => <CourseCard key={course.slug} course={course} heading="h3" />)}</div> : <div className="empty-state"><h3>No hay cursos que coincidan</h3><p>Prueba con otros términos o cambia los filtros.</p><button className="button button-secondary" onClick={() => { setParams({}); setLevel('Todos'); setSort('recientes') }}>Limpiar filtros</button></div>}
       </> : <EmptyState heading="h2" title={coursesPage.emptyCatalog.title} text={coursesPage.emptyCatalog.text} />}
     </div></section>
 

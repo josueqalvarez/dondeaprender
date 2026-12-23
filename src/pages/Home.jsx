@@ -7,18 +7,18 @@ import EmptyState from '../components/common/EmptyState'
 import Illustration from '../components/common/Illustration'
 import RichText from '../components/common/RichText'
 import Faq, { faqSchema } from '../components/common/Faq'
-import { contentService } from '../services/contentService'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { categoryGuides, home, images } from '../content/editorial'
-import { useCategories } from '../hooks/useCategories'
+import { useContent } from '../hooks/useContent'
 
 const pointIcons = [Compass, ListChecks, ShieldCheck]
 
 export default function Home() {
   usePageMeta(home.meta.title, home.meta.description, { fullTitle: true, website: true, schema: [faqSchema(home.faq.items, '/')] })
-  const { categories } = useCategories()
-  const courses = contentService.getCourses().slice(0, 3)
-  const articles = contentService.getArticles().slice(0, 3)
+  const content = useContent()
+  const { categories } = content
+  const courses = content.courses.slice(0, 3)
+  const articles = content.articles.slice(0, 3)
   return <>
     <section className="hero"><div className="container hero-grid">
       <div>

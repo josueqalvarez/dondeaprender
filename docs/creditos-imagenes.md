@@ -23,7 +23,3 @@ Todas las imágenes añadidas en la rama `seo-contenido-imagenes` se crearon par
 1. `python3 scripts/og/generar-og.py <carpeta>` genera una plantilla HTML por imagen (usa las ilustraciones SVG y las tipografías del sitio).
 2. Captura cada plantilla con Chrome sin interfaz a 1200×630 (`--headless=new --window-size=1200,630 --screenshot=...`).
 3. Optimiza el PNG (por ejemplo, reduciendo a una paleta de 256 colores) y cópialo en `public/images/og/`.
-
-## Imágenes existentes que no se modificaron
-
-Las fichas de cursos y los artículos de demostración siguen usando fotografías enlazadas desde `images.unsplash.com` (definidas en `src/data/mock/content.js`). Están fuera del alcance de esta rama y desaparecerán al sustituir el contenido de demostración. Si se conservaran, habría que registrar aquí su autor y enlace según la [licencia de Unsplash](https://unsplash.com/license).

@@ -20,8 +20,9 @@ function page(url, { prerenderedPath = url } = {}) {
   if (!head) throw new Error(`La ruta ${url} no generó metadatos`)
   const rootAttr = prerenderedPath ? ` data-prerendered-path="${escapeAttr(prerenderedPath)}"` : ''
   return template
-    .replace('<!--app-head-->', head)
-    .replace('<div id="root"><!--app-html--></div>', `<div id="root"${rootAttr}>${html}</div>`)
+    // Con función, para que un «$» del contenido no se interprete como patrón.
+    .replace('<!--app-head-->', () => head)
+    .replace('<div id="root"><!--app-html--></div>', () => `<div id="root"${rootAttr}>${html}</div>`)
 }
 
 let count = 0

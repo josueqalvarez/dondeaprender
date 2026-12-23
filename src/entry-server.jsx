@@ -20,4 +20,4 @@ export function render(url) {
   return { html, head: collector.head ? renderHeadHtml(collector.head) : '' }
 }
 
-export const routes = allRoutePaths({ articles: contentService.getArticles(), categories: contentService.getCategories(), courses: contentService.getCourses() })
+export const routes = allRoutePaths(contentService.getSnapshot())

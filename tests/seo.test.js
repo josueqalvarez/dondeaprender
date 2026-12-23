@@ -1,13 +1,18 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { articles, categories, courses } from '../src/data/mock/content.js'
 import { allRoutePaths, canonicalUrl, createSitemap, indexablePaths, isPublished } from '../src/seo/site.js'
+import { fetchContent } from '../src/services/contentQueries.js'
+import { formatPrice } from '../src/components/courses/formatPrice.js'
 import { buildPageHead, renderHeadHtml } from '../src/seo/head.js'
+
+const categories = [{ slug: 'inteligencia-artificial' }, { slug: 'programacion' }]
+const courses = [{ slug: 'curso-borrador', category: 'programacion', isDemo: true }]
+const articles = [{ slug: 'articulo-borrador', category: 'programacion', isDemo: true }]
 
 const editorialPaths = ['/', '/categorias', '/cursos', '/categoria/inteligencia-artificial', '/categoria/programacion',
   '/informacion/sobre-nosotros', '/informacion/contacto', '/informacion/privacidad', '/informacion/cookies', '/informacion/terminos', '/informacion/afiliados']
 
-test('el sitemap incluye las páginas editoriales y excluye el contenido de demostración y los filtros', () => {
+test('el sitemap incluye las páginas editoriales y excluye los borradores y los filtros', () => {
   assert.deepEqual(indexablePaths({ articles, categories, courses }), editorialPaths)
   const sitemap = createSitemap({ articles, categories, courses })
   assert.match(sitemap, /<loc>https:\/\/dondeaprender\.com\/<\/loc>/)
@@ -34,6 +39,12 @@ test('el sitemap funciona sin cursos ni artículos', () => {
   assert.deepEqual(allRoutePaths({ categories, courses: [], articles: [] }), [...editorialPaths, '/blog'])
 })
 
+test('una categoría sin guía editorial se prerenderiza pero no entra en el sitemap', () => {
+  const content = { categories: [...categories, { slug: 'sin-guia' }], courses: [], articles: [] }
+  assert.ok(!indexablePaths(content).includes('/categoria/sin-guia'))
+  assert.ok(allRoutePaths(content).includes('/categoria/sin-guia'))
+})
+
 test('las URLs canónicas usan HTTPS, dominio principal y sin barra final', () => {
   assert.equal(canonicalUrl('/'), 'https://dondeaprender.com/')
   assert.equal(canonicalUrl('/categorias/'), 'https://dondeaprender.com/categorias')
@@ -49,4 +60,31 @@ test('los metadatos incluyen canonical, Open Graph y JSON-LD válido', () => {
   assert.ok(json['@graph'].some((node) => node['@type'] === 'BreadcrumbList'))
   const noindex = buildPageHead({ title: 'Demo', pathname: '/blog/x', noindex: true })
   assert.ok(noindex.metas.some(([, name, content]) => name === 'robots' && content === 'noindex, follow'))
+})
+
+test('el contenido de Supabase se adapta y solo se piden filas publicadas', async () => {
+  const tables = {
+    categories: [{ id: 1, slug: 'programacion', name: 'Programación', image_url: null, icon: null }],
+    courses: [{ slug: 'curso', image_url: '/c.png', duration_hours: 12, affiliate_url: null, category: { slug: 'programacion', name: 'Programación' } }],
+    articles: [{ slug: 'articulo', image_url: null, published_at: null, created_at: '2026-12-21T03:57:09+00:00', category: null }],
+  }
+  const filters = []
+  const client = { from(table) {
+    const query = { select: () => query, order: () => query, eq: (...filter) => { filters.push([table, ...filter]); return query }, then: (resolve) => resolve({ data: tables[table], error: null }) }
+    return query
+  } }
+  const content = await fetchContent(client)
+  assert.deepEqual(filters, [['categories', 'is_active', true], ['courses', 'status', 'published'], ['articles', 'status', 'published']])
+  assert.equal(content.courses[0].category, 'programacion')
+  assert.equal(content.courses[0].hours, 12)
+  assert.equal(content.articles[0].date, '2026-12-21')
+  assert.equal(content.articles[0].category, null)
+  assert.ok(indexablePaths(content).includes('/curso/curso') && indexablePaths(content).includes('/blog/articulo'))
+})
+
+test('el precio admite cursos gratuitos, sin precio y con moneda no válida', () => {
+  assert.equal(formatPrice(null, 'USD'), null)
+  assert.equal(formatPrice(0, 'USD'), 'Gratis')
+  assert.match(formatPrice(19.99, 'EUR'), /19,99/)
+  assert.equal(formatPrice(20, 'dólares'), '20 dólares')
 })

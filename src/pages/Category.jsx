@@ -1,32 +1,36 @@
 import { Link, useParams } from 'react-router-dom'
 import { ArrowRight, ExternalLink, Sparkles } from 'lucide-react'
-import { contentService } from '../services/contentService'
 import CourseCard from '../components/courses/CourseCard'
 import ArticleCard from '../components/blog/ArticleCard'
 import SectionHeading from '../components/common/SectionHeading'
 import Breadcrumbs from '../components/common/Breadcrumbs'
 import EmptyState from '../components/common/EmptyState'
+import Loading from '../components/common/Loading'
 import Illustration from '../components/common/Illustration'
 import RichText from '../components/common/RichText'
 import Faq, { faqSchema } from '../components/common/Faq'
+import { useContent } from '../hooks/useContent'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { categoryGuides, coursesPage } from '../content/editorial'
 import NotFound from './NotFound'
 
 export default function Category() {
   const { slug } = useParams()
-  const category = contentService.getCategory(slug)
+  const content = useContent()
+  const { categories, loading } = content
+  const category = categories.find((item) => item.slug === slug)
   const guide = category && categoryGuides[slug]
   const path = `/categoria/${slug}`
   const breadcrumbs = category ? [{ name: 'Inicio', path: '/' }, { name: 'Categorías', path: '/categorias' }, { name: guide?.name || category.name, path }] : undefined
   usePageMeta(
-    guide?.meta.title || category?.name || 'Página no encontrada',
+    guide?.meta.title || category?.name || (loading ? 'Cargando…' : 'Página no encontrada'),
     guide?.meta.description || category?.description,
     { noindex: !category || !guide, pageType: 'CollectionPage', breadcrumbs, image: guide?.og, imageAlt: guide ? `${guide.title} | dondeaprender` : undefined, schema: guide ? [faqSchema(guide.faq, path)] : [] },
   )
+  if (!category && loading) return <Loading />
   if (!category) return <NotFound />
-  const courses = contentService.getCourses().filter((course) => course.category === slug)
-  const articles = contentService.getArticles().filter((article) => article.category === slug)
+  const courses = content.courses.filter((course) => course.category === slug)
+  const articles = content.articles.filter((article) => article.category === slug)
   const name = guide?.name || category.name
 
   return <>

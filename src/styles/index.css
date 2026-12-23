@@ -197,6 +197,7 @@ main { flex: 1; }
 .article-detail time { margin: 28px 0 10px; }
 .article-detail h1 { margin-bottom: 24px; }
 .article-prose { margin-top: 32px; }
+.article-prose h2, .article-prose h3 { margin: 32px 0 12px; }
 .article-prose p + p, .information-page p + p { margin-top: 16px; }
 .information-page { min-height: 50vh; }
 .information-page h1 { margin-bottom: 24px; }

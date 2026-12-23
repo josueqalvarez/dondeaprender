@@ -1,38 +1,47 @@
-import { Link, useParams } from 'react-router-dom'
-import { CheckCircle2, ChevronDown, Clock3, Infinity, Laptop, Signal, ThumbsDown, ThumbsUp } from 'lucide-react'
-import { contentService } from '../services/contentService'
+import { useParams } from 'react-router-dom'
+import { Building2, CheckCircle2, Clock3, Signal, Tag, ThumbsDown, ThumbsUp } from 'lucide-react'
+import Breadcrumbs from '../components/common/Breadcrumbs'
+import Loading from '../components/common/Loading'
+import Prose from '../components/common/Prose'
+import { formatPrice } from '../components/courses/formatPrice'
+import { useContent } from '../hooks/useContent'
 import { usePageMeta } from '../hooks/usePageMeta'
 import NotFound from './NotFound'
 import { isPublished } from '../seo/site'
 
 export default function CourseDetail() {
   const { slug } = useParams()
-  const course = contentService.getCourse(slug)
-  const category = course && contentService.getCategory(course.category)
-  const demo = !isPublished(course)
-  const breadcrumbs = course && category ? [
+  const { categories, courses, loading } = useContent()
+  const course = courses.find((item) => item.slug === slug)
+  const category = course && categories.find((item) => item.slug === course.category)
+  const breadcrumbs = course ? [
     { name: 'Inicio', path: '/' },
     { name: 'Cursos', path: '/cursos' },
-    { name: category.name, path: `/categoria/${category.slug}` },
+    ...(category ? [{ name: category.name, path: `/categoria/${category.slug}` }] : []),
     { name: course.title, path: `/curso/${course.slug}` },
   ] : undefined
-  usePageMeta(course ? `${course.title}${demo ? ' (demostración)' : ''}` : 'Página no encontrada', demo ? `Ficha de demostración${course ? `: ${course.title}` : ''}. Los datos son de ejemplo.` : course.description, { noindex: demo, image: course?.image, breadcrumbs })
+  usePageMeta(course ? course.meta_title || course.title : loading ? 'Cargando…' : 'Página no encontrada', course?.meta_description || course?.summary, { noindex: !isPublished(course), image: course?.image, breadcrumbs })
+  if (!course && loading) return <Loading />
   if (!course) return <NotFound />
-  const content = contentService.getDetailContent()
+  const price = formatPrice(course.price, course.currency)
   return <div className="container detail-layout">
     <div className="detail-main">
-      <nav className="breadcrumbs" aria-label="Ruta de navegación"><Link to="/">Inicio</Link><span>›</span><Link to="/cursos">Cursos</Link><span>›</span><Link to={`/categoria/${category.slug}`}>{category.name}</Link><span>›</span><span aria-current="page">{course.title}</span></nav>
+      <Breadcrumbs items={breadcrumbs} />
       <h1>{course.title}</h1>
-      <img className="detail-image" src={course.image} alt={course.imageAlt} />
-      <section className="detail-section"><h2>Descripción</h2>{content.paragraphs.map((text) => <p key={text}>{text}</p>)}</section>
-      <section className="detail-section"><h2>Qué aprenderás</h2><ul className="outcomes-grid">{content.outcomes.map((item) => <li key={item}><CheckCircle2 size={18} />{item}</li>)}</ul></section>
-      <section className="detail-section"><h2>A quién está dirigido</h2><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua:</p><ul className="bullet-list">{content.audience.map((item) => <li key={item}>{item}</li>)}</ul></section>
-      <section className="detail-section"><div className="detail-heading"><h2>Temario</h2><span>{content.modules.length} módulos</span></div><div className="accordion">{content.modules.map((module, index) => <details key={module} open={index === 0 || undefined}><summary><span className="tag">Módulo {index + 1}</span><strong>{module}</strong><ChevronDown size={16} /></summary><p>{content.paragraphs[0]}</p></details>)}</div></section>
-      <section className="detail-section"><h2>Ventajas y desventajas</h2><div className="pros-cons">{[[content.pros, 'Ventajas', ThumbsUp], [content.cons, 'Desventajas', ThumbsDown]].map(([items, title, Icon]) => <div key={title}><h3><Icon size={18} /> {title}</h3><ul>{items.map((item) => <li key={item}><span>{title === 'Ventajas' ? '+' : '−'}</span>{item}</li>)}</ul></div>)}</div></section>
+      {course.image && <img className="detail-image" src={course.image} alt="" />}
+      <section className="detail-section"><h2>Descripción</h2><Prose text={course.description} /></section>
+      {course.outcomes?.length > 0 && <section className="detail-section"><h2>Qué aprenderás</h2><ul className="outcomes-grid">{course.outcomes.map((item) => <li key={item}><CheckCircle2 size={18} />{item}</li>)}</ul></section>}
+      {course.audience?.length > 0 && <section className="detail-section"><h2>A quién está dirigido</h2><ul className="bullet-list">{course.audience.map((item) => <li key={item}>{item}</li>)}</ul></section>}
+      {course.modules?.length > 0 && <section className="detail-section"><div className="detail-heading"><h2>Temario</h2><span>{course.modules.length} módulos</span></div><ul className="bullet-list">{course.modules.map((module) => <li key={module}>{module}</li>)}</ul></section>}
+      {course.pros?.length > 0 && course.cons?.length > 0 && <section className="detail-section"><h2>Ventajas y desventajas</h2><div className="pros-cons">{[[course.pros, 'Ventajas', ThumbsUp], [course.cons, 'Desventajas', ThumbsDown]].map(([items, title, Icon]) => <div key={title}><h3><Icon size={18} /> {title}</h3><ul>{items.map((item) => <li key={item}><span>{title === 'Ventajas' ? '+' : '−'}</span>{item}</li>)}</ul></div>)}</div></section>}
     </div>
-    <aside className="technical-card"><span className="overline">RESUMEN DEL PROGRAMA</span><h2>Ficha técnica</h2><dl><div><dt><Laptop size={16} /> Modalidad</dt><dd>100% Online</dd></div><div><dt><Signal size={16} /> Nivel</dt><dd>{course.level}</dd></div><div><dt><Clock3 size={16} /> Duración</dt><dd>{course.hours} horas</dd></div><div><dt><Infinity size={16} /> Acceso</dt><dd>De por vida</dd></div></dl>
-      {course.affiliateUrl ? <a className="button button-block" href={course.affiliateUrl} target="_blank" rel="noopener noreferrer sponsored">Ver curso →</a> : <p className="availability">Enlace al curso no disponible en esta demostración.</p>}
-      <p className="affiliate-note">Información de ejemplo</p>
+    <aside className="technical-card"><span className="overline">RESUMEN DEL PROGRAMA</span><h2>Ficha técnica</h2><dl>
+        {course.provider && <div><dt><Building2 size={16} /> Plataforma</dt><dd>{course.provider}</dd></div>}
+        {course.level && <div><dt><Signal size={16} /> Nivel</dt><dd>{course.level}</dd></div>}
+        {course.hours != null && <div><dt><Clock3 size={16} /> Duración</dt><dd>{course.hours} horas</dd></div>}
+        {price && <div><dt><Tag size={16} /> Precio</dt><dd>{price}</dd></div>}
+      </dl>
+      {course.affiliateUrl ? <a className="button button-block" href={course.affiliateUrl} target="_blank" rel="noopener noreferrer sponsored">Ver curso →</a> : <p className="availability">Enlace al curso no disponible.</p>}
     </aside>
   </div>
 }

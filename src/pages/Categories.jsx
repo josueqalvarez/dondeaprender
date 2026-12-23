@@ -19,9 +19,9 @@ export default function Categories() {
       <div className="article-grid blog-grid">{categories.map((category, index) => {
         const guide = categoryGuides[category.slug]
         return <article className="article-card" key={category.slug}>
-          <Link to={`/categoria/${category.slug}`} tabIndex={-1} aria-hidden="true" className="card-illustration">
+          {(guide || category.image) && <Link to={`/categoria/${category.slug}`} tabIndex={-1} aria-hidden="true" className="card-illustration">
             {guide ? <Illustration image={guide.image} decorative priority={index === 0} /> : <img src={category.image} alt="" loading="lazy" />}
-          </Link>
+          </Link>}
           <div className="article-body">
             <h2><Link to={`/categoria/${category.slug}`}>{guide?.name || category.name}</Link></h2>
             <p>{guide?.summary || category.description}</p>
