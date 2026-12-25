@@ -4,7 +4,7 @@
 // estos textos. Los enlaces usan la sintaxis [texto](/ruta) y se renderizan
 // con el componente RichText (rutas internas con <Link>, externas con <a>).
 
-export const LAST_UPDATED = { iso: '2026-12-20', label: '20 de diciembre de 2026' }
+export const LAST_UPDATED = { iso: '2026-12-25', label: '25 de diciembre de 2026' }
 
 export const images = {
   hero: { src: '/images/ilustraciones/aprender-ia-y-programacion-en-espanol.svg', width: 640, height: 480, alt: 'Ilustración de una ruta de aprendizaje que conecta una ventana de código con una red neuronal y termina en una meta' },
@@ -42,7 +42,7 @@ export const home = {
     points: [
       { title: 'Orientación antes que catálogo', text: 'Primero te ayudamos a entender qué necesitas aprender según tu objetivo; después, qué opciones existen para hacerlo.' },
       { title: 'Criterios a la vista', text: 'Cada análisis explica qué revisamos: temario, nivel, prácticas, actualización, idioma y condiciones de la plataforma.' },
-      { title: 'Transparencia con los afiliados', text: 'Algunos enlaces podrán ser de afiliado. Lo indicaremos junto al enlace y nunca decidirá qué recomendamos. [Cómo funcionan los enlaces de afiliado](/informacion/afiliados).' },
+      { title: 'Transparencia con los afiliados', text: 'Algunos enlaces son de afiliado. Lo indicamos junto al enlace y nunca decide qué recomendamos. [Cómo funcionan los enlaces de afiliado](/informacion/afiliados).' },
     ],
   },
   categories: {
@@ -72,7 +72,7 @@ export const home = {
   },
   trust: {
     title: 'Un proyecto nuevo, independiente y transparente',
-    text: 'dondeaprender acaba de empezar y lo gestiona una sola persona. No tenemos acuerdos con plataformas que condicionen lo que publicamos y explicamos abiertamente cómo se financiará el sitio.',
+    text: 'dondeaprender acaba de empezar y lo gestiona una sola persona. No tenemos acuerdos con plataformas que condicionen lo que publicamos y explicamos abiertamente cómo se financia el sitio.',
     links: [{ label: 'Sobre dondeaprender', to: '/informacion/sobre-nosotros' }, { label: 'Aviso de afiliados', to: '/informacion/afiliados' }],
   },
   faq: {
@@ -80,7 +80,7 @@ export const home = {
     items: [
       { question: '¿dondeaprender vende cursos?', answer: 'No. dondeaprender no vende cursos ni imparte clases. Es una guía que explica qué aprender y analiza cursos y recursos de otras plataformas para ayudarte a elegir.' },
       { question: '¿Tiene algún costo usar dondeaprender?', answer: 'No. Todo el contenido del sitio es gratuito y no necesitas registrarte para leerlo.' },
-      { question: '¿Cómo se financia el sitio?', answer: 'Está previsto que se financie con enlaces de afiliado: si compras un curso desde uno de esos enlaces, la plataforma puede pagarnos una comisión sin que tú pagues más. Siempre lo indicaremos junto al enlace.' },
+      { question: '¿Cómo se financia el sitio?', answer: 'Se financia con enlaces de afiliado: si compras un curso desde uno de esos enlaces, la plataforma puede pagarnos una comisión sin que tú pagues más. Siempre lo indicamos junto al enlace.' },
       { question: '¿Necesito conocimientos previos para usar las guías?', answer: 'No. Las guías están pensadas para personas que empiezan desde cero y explican cada concepto clave antes de avanzar.' },
     ],
   },
@@ -301,7 +301,7 @@ export const coursesPage = {
     title: 'Preguntas frecuentes sobre cursos online',
     items: [
       { question: '¿Sirven los certificados de los cursos online?', answer: 'Un certificado acredita que completaste un curso, pero su valor depende de quién lo emite y de lo que el empleador o la institución reconozca. En tecnología suele pesar más lo que puedes demostrar con proyectos propios.' },
-      { question: '¿Pago más si compro un curso desde un enlace de dondeaprender?', answer: 'No. Si el enlace es de afiliado, la comisión la paga la plataforma y el precio para ti es el mismo que si entraras directamente.' },
+      { question: '¿Pago más si compro un curso desde un enlace de dondeaprender?', answer: 'No. Si el enlace es de afiliado, la comisión la paga la plataforma o el creador del curso y no se suma a tu precio. Revisa siempre el precio final, porque un curso puede tener ofertas distintas según la página de venta.' },
       { question: '¿Dónde se compra el curso?', answer: 'Siempre en la plataforma que lo ofrece. dondeaprender no cobra pagos ni gestiona inscripciones; la compra, el acceso y los reembolsos dependen de las condiciones de cada plataforma.' },
     ],
   },
@@ -324,7 +324,7 @@ export const informationPages = {
       { heading: 'Qué ofrecemos y qué no', list: ['Ofrecemos guías de inicio por tema, explicaciones de conceptos clave, análisis de cursos y artículos prácticos.', 'No vendemos cursos, no impartimos clases ni emitimos certificados.', 'No ofrecemos asesoría personalizada ni garantizamos resultados laborales o económicos.'] },
       { heading: 'Criterios editoriales', paragraphs: ['Recomendamos cursos y recursos según su utilidad para un objetivo concreto, no según la comisión que puedan generar. Evaluamos cada curso con los mismos criterios —temario, nivel, práctica, actualización, idioma y condiciones de la plataforma—, que explicamos en [cómo elegir un curso](/cursos).', 'Cuando hacemos una afirmación concreta, citamos la fuente. Si detectamos un error o un dato desactualizado, lo corregimos y actualizamos la fecha de la página.'] },
       { heading: 'Cómo elaboramos el contenido', paragraphs: ['Usamos herramientas de inteligencia artificial como apoyo para investigar y redactar. Todo el contenido se revisa antes de publicarse, se contrasta con fuentes fiables y se actualiza cuando cambia la información.'] },
-      { heading: 'Cómo se financia', paragraphs: ['El sitio es gratuito. Está previsto financiarlo con enlaces de afiliado de plataformas de cursos: si compras desde uno de esos enlaces, la plataforma puede pagarnos una comisión sin costo adicional para ti. Por ahora no hay enlaces de afiliado activos. Lo explicamos en detalle en el [aviso de afiliados](/informacion/afiliados).'] },
+      { heading: 'Cómo se financia', paragraphs: ['El sitio es gratuito y se financia con enlaces de afiliado de plataformas de cursos: si compras desde uno de esos enlaces, la plataforma puede pagarnos una comisión sin costo adicional para ti. Lo explicamos en detalle en el [aviso de afiliados](/informacion/afiliados).'] },
       { heading: 'Quién está detrás', paragraphs: ['dondeaprender es un proyecto personal gestionado por una sola persona, sin empresa ni equipo detrás. Preferimos que el protagonismo lo tenga el contenido y que la confianza se gane con transparencia: criterios explicados, fuentes citadas y avisos claros. Puedes escribirnos a través de la página de [contacto](/informacion/contacto).'] },
     ],
   },
@@ -396,15 +396,15 @@ export const informationPages = {
   afiliados: {
     label: 'Aviso de afiliados',
     legal: true,
-    meta: { title: 'Aviso de afiliados', description: 'Qué es un enlace de afiliado, cómo puede recibir dondeaprender una comisión sin costo adicional para ti, qué plataformas se usarán y cómo protegemos la independencia editorial.' },
+    meta: { title: 'Aviso de afiliados', description: 'Qué es un enlace de afiliado, cómo puede recibir dondeaprender una comisión sin costo adicional para ti, qué plataformas usamos y cómo protegemos la independencia editorial.' },
     title: 'Aviso de afiliados',
-    intro: 'dondeaprender se financiará mediante enlaces de afiliado. Queremos que sepas exactamente qué significa, cómo te afecta y cómo cuidamos que no influya en nuestras recomendaciones.',
+    intro: 'dondeaprender se financia mediante enlaces de afiliado. Queremos que sepas exactamente qué significa, cómo te afecta y cómo cuidamos que no influya en nuestras recomendaciones.',
     sections: [
       { heading: 'Qué es un enlace de afiliado', paragraphs: ['Un enlace de afiliado es un enlace a un producto —en nuestro caso, cursos online— que permite a la plataforma saber que llegaste desde dondeaprender. Si compras después de hacer clic, la plataforma puede pagarnos una comisión por haberte recomendado el curso.'] },
-      { heading: '¿Pagas más por usarlo?', paragraphs: ['No. La comisión la paga la plataforma o el creador del curso. El precio para ti es el mismo que si entraras directamente en la plataforma.'] },
-      { heading: 'Situación actual', paragraphs: ['A la fecha de este aviso, dondeaprender no tiene enlaces de afiliado activos ni recibe ingresos. Actualizaremos esta página cuando eso cambie.'] },
-      { heading: 'Plataformas que prevemos usar', paragraphs: ['Empezaremos por Hotmart, una plataforma de productos digitales que permite a los afiliados promocionar cursos de distintos creadores. También podríamos solicitar la incorporación a los programas de afiliados de otras plataformas de cursos que, según su documentación oficial, tienen programas activos, como Coursera y Domestika.', 'Mencionar estas plataformas no implica ninguna alianza, patrocinio ni respaldo por su parte. Esta lista se actualizará cuando haya acuerdos activos.'] },
-      { heading: 'Cómo identificaremos los enlaces de afiliado', list: ['Indicaremos de forma visible, junto al enlace o al botón, que se trata de un enlace de afiliado.', 'Las páginas que incluyan este tipo de enlaces mostrarán un aviso breve con un enlace a esta página.', 'Técnicamente, los enlaces de afiliado llevarán el atributo rel="sponsored", como recomienda Google para los enlaces con compensación económica.'] },
+      { heading: '¿Pagas más por usarlo?', paragraphs: ['No. La comisión la paga la plataforma o el creador del curso y no se suma a tu precio. Un mismo curso puede tener ofertas distintas según la página de venta, así que revisa el precio final antes de pagar.'] },
+      { heading: 'Situación actual', paragraphs: ['Desde el 25 de diciembre de 2026, dondeaprender tiene enlaces de afiliado activos de Hotmart en algunos artículos.'] },
+      { heading: 'Plataformas que usamos', paragraphs: ['Usamos Hotmart, una plataforma de productos digitales que permite a los afiliados promocionar cursos de distintos creadores. También podríamos solicitar la incorporación a los programas de afiliados de otras plataformas de cursos que, según su documentación oficial, tienen programas activos, como Coursera y Domestika.', 'Mencionar estas plataformas no implica ninguna alianza, patrocinio ni respaldo por su parte. Esta lista se actualizará cuando haya acuerdos activos.'] },
+      { heading: 'Cómo identificamos los enlaces de afiliado', list: ['Indicamos de forma visible, junto al enlace o al botón, que se trata de un enlace de afiliado.', 'Las páginas que incluyen este tipo de enlaces muestran un aviso breve con un enlace a esta página.', 'Técnicamente, los enlaces de afiliado llevan el atributo rel="sponsored", como recomienda Google para los enlaces con compensación económica.'] },
       { heading: 'Independencia editorial', list: ['La comisión no determina qué cursos analizamos ni la valoración que reciben.', 'Usamos los mismos criterios para cursos con y sin enlace de afiliado, y los explicamos en [cómo elegir un curso](/cursos).', 'Recomendamos recursos gratuitos cuando son la mejor opción para un objetivo, aunque no generen ningún ingreso.', 'No publicaremos contenido patrocinado sin identificarlo claramente como tal.'] },
       { heading: 'Preguntas o dudas', paragraphs: ['Si tienes cualquier duda sobre cómo funcionan nuestros enlaces de afiliado, escríbenos a [contacto@dondeaprender.com](mailto:contacto@dondeaprender.com).'] },
     ],

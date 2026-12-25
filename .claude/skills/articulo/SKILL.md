@@ -41,10 +41,11 @@ Elige tú el **curso principal**: el que mejor resuelve la búsqueda para la may
 4. Lector ideal: nivel, objetivo, dudas y objeciones.
 5. Tabla de cursos: datos encontrados, datos que faltan, papel de cada uno y motivo.
 6. Categoría: una existente o, solo si ninguna encaja, una nueva con nombre, slug y descripción. Prefiere categorías amplias que admitan muchos artículos.
-7. H1, esquema H2/H3 y en qué sección aparece cada curso.
-8. Extensión según la intención, sin relleno.
+7. **5 títulos (H1) numerados para elegir**, con enfoques distintos entre sí. Para cada uno: la keyword que ataca y, en una frase, qué promete al lector. Marca el que recomiendas y por qué. Ninguno promete algo que el artículo no vaya a cumplir.
+8. Esquema H2/H3 del título recomendado y en qué sección aparece cada curso.
+9. Extensión según la intención, sin relleno.
 
-**Detente y espera mi aprobación.** Si pido cambios, aplícalos y vuelve a esperar.
+**Detente y pídeme que elija un título** (por número, o uno mío). Elegirlo aprueba el brief: si no es el recomendado, adapta la keyword, el esquema y el papel de los cursos a ese título y pasa a la fase 2. Si pido otros cambios, aplícalos y vuelve a esperar.
 
 # Fase 2: redactar
 
@@ -112,7 +113,7 @@ Ejemplo de recuadro:
 ```
 
 ## Campos
-- `title`: el H1.
+- `title`: el H1 elegido.
 - `slug`: corto, en minúsculas, sin tildes ni fechas, y único.
 - `excerpt`: 1-2 frases para las tarjetas.
 - `meta_title`: máximo 44 caracteres; el sitio añade " | dondeaprender" (60 en total).
