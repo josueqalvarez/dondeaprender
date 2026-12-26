@@ -209,7 +209,8 @@ main { flex: 1; }
 .article-related > h2 { margin-bottom: 20px; }
 .article-prose { margin-top: 28px; }
 .article-prose p, .article-prose li { color: var(--text); font-size: 17px; line-height: 1.75; }
-.article-prose h2 { margin: 48px 0 14px; scroll-margin-top: 24px; }
+/* 24px de separación + 24px que el título sube al aparecer (reveal). */
+.article-prose h2 { margin: 48px 0 14px; scroll-margin-top: 48px; }
 .article-prose h3 { margin: 30px 0 10px; font-size: 20px; }
 .article-prose h2:first-child { margin-top: 12px; }
 .article-prose .faq-list h3 { margin: 0; font-size: 17px; }
@@ -387,6 +388,12 @@ main { flex: 1; }
   .detail-image { aspect-ratio: 1.55; }
   .section-heading h2 { font-size: 22px; }
   .footer-inner { flex-direction: column; align-items: flex-start; }
+}
+/* Aparición de abajo hacia arriba: cada bloque dentro de un contenedor o de una lista de tarjetas (ver useReveal). */
+@keyframes reveal { from { opacity: 0; transform: translateY(24px); } }
+@media screen and (prefers-reduced-motion: no-preference) {
+  :is(main, .site-footer) :is(.container, .hero-grid, .category-grid, .course-grid, .article-grid, .related-grid, .feature-grid, .steps-grid, .concept-grid, .resource-list, .article-prose, .article-related, .detail-main)
+  > :not(.hero-grid, .category-grid, .course-grid, .article-grid, .related-grid, .feature-grid, .steps-grid, .concept-grid, .resource-list, .article-prose, .article-related, .detail-main) { animation: reveal 600ms ease-out both; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }

@@ -6,9 +6,8 @@ import { ThemeProvider } from './context/ThemeContext'
 import './styles/index.css'
 
 // temporal
-import { supabase } from './lib/supabase'
-
 async function testSupabase() {
+  const { supabase } = await import('./lib/supabase')
   const { data, error } = await supabase
     .from('categories')
     .select('*')
