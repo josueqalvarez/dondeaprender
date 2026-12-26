@@ -1,6 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { allRoutePaths, canonicalUrl, createSitemap, indexablePaths, isPublished, withSlash } from '../src/seo/site.js'
+import { existsSync } from 'node:fs'
+import { categoryGuides } from '../src/content/editorial.js'
 import { fetchContent } from '../src/services/contentQueries.js'
 import { formatPrice } from '../src/components/courses/formatPrice.js'
 import { articleNode, buildPageHead, renderHeadHtml } from '../src/seo/head.js'
@@ -44,6 +46,15 @@ test('una categoría sin guía editorial se prerenderiza pero no entra en el sit
   const content = { categories: [...categories, { slug: 'sin-guia' }], courses: [], articles: [] }
   assert.ok(!indexablePaths(content).includes('/categoria/sin-guia'))
   assert.ok(allRoutePaths(content).includes('/categoria/sin-guia'))
+})
+
+test('cada guía de categoría tiene los bloques que muestra la página y sus imágenes', () => {
+  for (const [slug, guide] of Object.entries(categoryGuides)) {
+    for (const key of ['name', 'summary', 'title', 'intro', 'definition', 'concepts', 'path', 'resources', 'articlesTitle', 'coursesTitle', 'coursesText']) assert.ok(guide[key], `${slug}: falta ${key}`)
+    assert.ok(guide.meta.title && guide.meta.description.length <= 160, `${slug}: metadatos`)
+    assert.ok(guide.faq.length && guide.resources.items.every((item) => item.href.startsWith('https://')), `${slug}: preguntas o recursos`)
+    for (const src of [guide.image?.src, guide.og, ...(guide.goals?.items || []).map((item) => item.image?.src)]) assert.ok(src && existsSync(new URL(`../public${src}`, import.meta.url)), `${slug}: no existe ${src}`)
+  }
 })
 
 test('las URLs canónicas usan HTTPS, dominio principal y barra final', () => {

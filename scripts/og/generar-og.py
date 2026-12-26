@@ -3,10 +3,11 @@ Uso: python3 scripts/og/generar-og.py <carpeta_salida>
 Después, cada HTML se captura con Chrome sin interfaz, por ejemplo:
   chrome --headless=new --hide-scrollbars --window-size=1200,630 --screenshot=salida.png plantilla.html
 """
-import pathlib, sys
+import base64, pathlib, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 ILU = ROOT / 'public' / 'images' / 'ilustraciones'
+FOTOS = ROOT / 'public' / 'images' / 'fotos'
 out = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else 'og-build')
 out.mkdir(parents=True, exist_ok=True)
 
@@ -14,10 +15,11 @@ BOOK = '<svg viewBox="0 0 64 64" width="64" height="64"><rect width="64" height=
 
 PAGES = {
   'dondeaprender-og': ('Descubre dónde aprender en internet lo que te interesa', 'como-elegir-un-curso-online.svg'),
-  'categorias-ia-y-programacion-og': ('Temas para aprender en internet', 'proyecto-independiente-dondeaprender.svg'),
-  'aprender-inteligencia-artificial-og': ('Aprender inteligencia artificial desde cero', 'aprender-inteligencia-artificial-desde-cero.svg'),
-  'aprender-programacion-og': ('Aprender programación desde cero', 'aprender-programacion-desde-cero.svg'),
-  'cursos-ia-programacion-og': ('Cómo elegir un curso online paso a paso', 'como-elegir-un-curso-online.svg'),
+  'categorias-ia-y-programacion-og': ('Temas para aprender en internet', 'aprender-en-grupo-con-portatiles.webp'),
+  'aprender-inteligencia-artificial-og': ('Aprender inteligencia artificial desde cero', 'usar-inteligencia-artificial-en-el-portatil.webp'),
+  'aprender-programacion-og': ('Aprender programación desde cero', 'programadora-escribiendo-codigo.webp'),
+  'aprender-a-emprender-og': ('Aprender a emprender desde cero', 'emprender-preparando-pedidos.webp'),
+  'cursos-ia-programacion-og': ('Cómo elegir un curso online paso a paso', 'estudiar-un-curso-online-en-casa.webp'),
   'sobre-dondeaprender-og': ('Un proyecto independiente y transparente', 'proyecto-independiente-dondeaprender.svg'),
 }
 
@@ -36,8 +38,12 @@ p{margin-top:28px;font-family:Inter,sans-serif;font-size:24px;color:#b2c0d7}
 """
 
 for name, (title, art) in PAGES.items():
-    svg = (ILU / art).read_text(encoding='utf-8')
-    html = f"""<!doctype html><html lang="es"><head><meta charset="utf-8"><style>{CSS}</style></head><body><div class="glow"></div><div class="wrap"><div><div class="brand">{BOOK}dondeaprender</div><h1>{title}</h1><div class="bar"></div><p>Guía independiente en español · dondeaprender.com</p></div><div class="art">{svg.replace('<svg ', '<svg style="display:block;width:100%;height:auto;border-radius:20px" ', 1)}</div></div></body></html>"""
+    style = 'style="display:block;width:100%;height:auto;border-radius:20px"'
+    if art.endswith('.webp'):
+        figure = f'<img {style} src="data:image/webp;base64,{base64.b64encode((FOTOS / art).read_bytes()).decode()}">'
+    else:
+        figure = (ILU / art).read_text(encoding='utf-8').replace('<svg ', f'<svg {style} ', 1)
+    html = f"""<!doctype html><html lang="es"><head><meta charset="utf-8"><style>{CSS}</style></head><body><div class="glow"></div><div class="wrap"><div><div class="brand">{BOOK}dondeaprender</div><h1>{title}</h1><div class="bar"></div><p>Guía independiente en español · dondeaprender.com</p></div><div class="art">{figure}</div></div></body></html>"""
     (out / f'{name}.html').write_text(html, encoding='utf-8')
 
 logo = f"""<!doctype html><html><head><style>*{{margin:0}}html,body{{width:512px;height:512px;overflow:hidden;background:transparent}}svg{{display:block;width:512px;height:512px}}</style></head><body>{BOOK}</body></html>"""

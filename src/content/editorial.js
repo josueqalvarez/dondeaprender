@@ -8,9 +8,21 @@ export const LAST_UPDATED = { iso: '2026-12-25', label: '25 de diciembre de 2026
 
 export const images = {
   inicio: { src: '/images/fotos/aprender-en-internet-a-cualquier-edad.webp', width: 1120, height: 840, alt: 'Un niño y una mujer mayor sonríen mientras miran juntos una tablet, con un cuaderno y lápices de colores sobre la mesa' },
-  ia: { src: '/images/ilustraciones/aprender-inteligencia-artificial-desde-cero.svg', width: 560, height: 420, alt: 'Ilustración de una red neuronal con capas de nodos conectados y un asistente conversacional' },
-  programacion: { src: '/images/ilustraciones/aprender-programacion-desde-cero.svg', width: 560, height: 420, alt: 'Ilustración de un editor de código con bloques de funciones y una terminal' },
-  cursos: { src: '/images/ilustraciones/como-elegir-un-curso-online.svg', width: 560, height: 420, alt: 'Ilustración de una lista de comprobación junto a tarjetas de cursos comparadas con una lupa' },
+  ia: { src: '/images/fotos/usar-inteligencia-artificial-en-el-portatil.webp', width: 1120, height: 840, alt: 'Una persona escribe a un asistente de inteligencia artificial en su computadora portátil' },
+  programacion: { src: '/images/fotos/programadora-escribiendo-codigo.webp', width: 1120, height: 840, alt: 'Una mujer programa en un escritorio con dos monitores llenos de código' },
+  emprendimiento: { src: '/images/fotos/emprender-preparando-pedidos.webp', width: 1120, height: 840, alt: 'Una mujer sonríe mientras revisa su teléfono y prepara cajas con pedidos' },
+  cursos: { src: '/images/fotos/estudiar-un-curso-online-en-casa.webp', width: 1120, height: 840, alt: 'Un joven sonríe mientras estudia en casa con un cuaderno y una computadora portátil' },
+  categorias: { src: '/images/fotos/aprender-en-grupo-con-portatiles.webp', width: 1120, height: 840, alt: 'Tres personas ríen mientras aprenden juntas con sus computadoras portátiles' },
+  // Fotos de tarjetas (16:9).
+  ingresoExtra: { src: '/images/fotos/taller-de-ceramica.webp', width: 800, height: 450, alt: 'Una mujer da forma a una pieza de cerámica en un taller' },
+  servicio: { src: '/images/fotos/peluquera-con-clienta.webp', width: 800, height: 450, alt: 'Una peluquera prepara a su clienta y ambas sonríen' },
+  negocio: { src: '/images/fotos/duenos-de-cafeteria.webp', width: 800, height: 450, alt: 'Un hombre y una mujer con delantal sonríen detrás del mostrador de una cafetería' },
+  iaTrabajo: { src: '/images/fotos/companeros-con-portatil-en-la-oficina.webp', width: 800, height: 450, alt: 'Dos compañeros conversan en una oficina con una computadora portátil' },
+  iaAplicaciones: { src: '/images/fotos/desarrolladora-con-dos-pantallas.webp', width: 800, height: 450, alt: 'Una desarrolladora trabaja con código en dos pantallas' },
+  iaDatos: { src: '/images/fotos/analizar-graficos-en-una-tableta.webp', width: 800, height: 450, alt: 'Una persona analiza gráficos en una tableta' },
+  necesidad: { src: '/images/fotos/pensar-que-aprender.webp', width: 800, height: 450, alt: 'Una mujer piensa frente a su cuaderno y su computadora portátil' },
+  gratis: { src: '/images/fotos/aprender-gratis-con-videos.webp', width: 800, height: 450, alt: 'Un joven con auriculares mira la pantalla de su computadora portátil' },
+  comparar: { src: '/images/fotos/comparar-cursos-entre-dos.webp', width: 800, height: 450, alt: 'Dos mujeres miran juntas la pantalla de una computadora portátil' },
   sobreNosotros: { src: '/images/ilustraciones/proyecto-independiente-dondeaprender.svg', width: 560, height: 420, alt: 'Ilustración de una brújula sobre un mapa con caminos que llevan a distintos temas' },
 }
 
@@ -19,6 +31,7 @@ export const ogImages = {
   categorias: '/images/og/categorias-ia-y-programacion-og.png',
   'inteligencia-artificial': '/images/og/aprender-inteligencia-artificial-og.png',
   programacion: '/images/og/aprender-programacion-og.png',
+  emprendimiento: '/images/og/aprender-a-emprender-og.png',
   cursos: '/images/og/cursos-ia-programacion-og.png',
   'sobre-nosotros': '/images/og/sobre-dondeaprender-og.png',
 }
@@ -52,9 +65,9 @@ export const home = {
     title: 'Cómo usar dondeaprender',
     description: 'Un recorrido sencillo para pasar de la curiosidad a empezar a aprender.',
     items: [
-      { title: 'Parte de una necesidad', text: 'Emprender desde casa, mejorar en tu trabajo o aprender por gusto piden caminos distintos. Busca en [el blog](/blog) la guía que responde a la tuya.' },
-      { title: 'Prueba con lo gratuito', text: 'Las guías explican lo básico y señalan recursos sin costo para dar los primeros pasos y saber si el tema es para ti.' },
-      { title: 'Compara antes de inscribirte', text: 'Revisa [cómo elegir un curso](/cursos) y usa nuestros criterios para decidir si una opción gratuita o de pago encaja contigo.' },
+      { title: 'Parte de una necesidad', image: images.necesidad, text: 'Emprender desde casa, mejorar en tu trabajo o aprender por gusto piden caminos distintos. Busca en [el blog](/blog) la guía que responde a la tuya.' },
+      { title: 'Prueba con lo gratuito', image: images.gratis, text: 'Las guías explican lo básico y señalan recursos sin costo para dar los primeros pasos y saber si el tema es para ti.' },
+      { title: 'Compara antes de inscribirte', image: images.comparar, text: 'Revisa [cómo elegir un curso](/cursos) y usa nuestros criterios para decidir si una opción gratuita o de pago encaja contigo.' },
     ],
   },
   courses: {
@@ -159,9 +172,9 @@ export const categoryGuides = {
     goals: {
       title: 'Qué formación buscar según tu objetivo',
       items: [
-        { title: 'Aplicar la IA en tu trabajo o estudios', text: 'Busca cursos prácticos de IA generativa y productividad, con ejercicios aplicados a tareas reales y una parte dedicada a la verificación y al uso responsable.' },
-        { title: 'Crear aplicaciones que usen IA', text: 'Necesitarás programación, uso de APIs de modelos de IA y nociones de cómo evaluar sus resultados. Prioriza cursos con proyectos completos.' },
-        { title: 'Especializarte en ciencia de datos o machine learning', text: 'Elige formaciones con estadística, Python, librerías de análisis de datos y proyectos con conjuntos de datos reales. Es el camino más largo y exigente.' },
+        { title: 'Aplicar la IA en tu trabajo o estudios', image: images.iaTrabajo, text: 'Busca cursos prácticos de IA generativa y productividad, con ejercicios aplicados a tareas reales y una parte dedicada a la verificación y al uso responsable.' },
+        { title: 'Crear aplicaciones que usen IA', image: images.iaAplicaciones, text: 'Necesitarás programación, uso de APIs de modelos de IA y nociones de cómo evaluar sus resultados. Prioriza cursos con proyectos completos.' },
+        { title: 'Especializarte en ciencia de datos o machine learning', image: images.iaDatos, text: 'Elige formaciones con estadística, Python, librerías de análisis de datos y proyectos con conjuntos de datos reales. Es el camino más largo y exigente.' },
       ],
     },
     resources: {
@@ -248,6 +261,73 @@ export const categoryGuides = {
       { question: '¿Necesito una computadora potente para programar?', answer: 'No para empezar. Una computadora con navegador y conexión a internet basta para aprender los fundamentos; incluso existen editores en línea. Algunas especialidades, como el entrenamiento de modelos de IA, sí exigen más recursos.' },
       { question: '¿Sigue valiendo la pena aprender a programar con las herramientas de IA?', answer: 'Sí. Las herramientas de IA pueden ayudarte a escribir código, pero entender los fundamentos te permite evaluar si ese código es correcto, seguro y adecuado para tu problema.' },
       { question: '¿Python o JavaScript para empezar?', answer: 'Elige Python si te interesan los datos, la automatización o la inteligencia artificial, y JavaScript si quieres crear sitios y aplicaciones web. Los conceptos básicos que aprendas sirven para ambos.' },
+    ],
+  },
+  emprendimiento: {
+    name: 'Emprendimiento',
+    summary: 'Cómo pasar de una idea a tus primeras ventas: conceptos básicos, cómo calcular tu precio y una ruta para empezar en pequeño.',
+    image: images.emprendimiento,
+    og: ogImages.emprendimiento,
+    meta: {
+      title: 'Aprender a emprender desde cero',
+      description: 'Qué es emprender, conceptos básicos (costo, margen, punto de equilibrio) y una ruta en cuatro etapas para probar tu idea y conseguir tus primeras ventas.',
+    },
+    title: 'Aprender a emprender desde cero',
+    intro: 'Una guía para convertir una idea en algo que puedas vender: qué significa emprender, qué números necesitas entender y qué pasos seguir para probar tu producto o servicio antes de gastar de más.',
+    definition: {
+      title: '¿Qué es emprender?',
+      paragraphs: [
+        'Emprender es poner en marcha una actividad propia para vender un producto o un servicio. Puede ser una empresa con empleados, pero también algo pequeño: velas hechas en casa, clases por videollamada o arreglos de ropa para tu barrio.',
+        'Emprender no garantiza ingresos. Tú asumes los gastos, el trabajo y el riesgo de que no se venda. Por eso conviene empezar en pequeño: haz una prueba, comprueba que alguien la paga y decide después si inviertes más.',
+      ],
+    },
+    concepts: {
+      title: 'Conceptos básicos para emprender',
+      items: [
+        { term: 'Cliente ideal', text: 'El tipo de persona que con más probabilidad te comprará. Cuanto más concreto sea («dueños de perros de mi barrio», no «todo el mundo»), más fácil será elegir el producto, el precio y dónde ofrecerlo.' },
+        { term: 'Propuesta de valor', text: 'La razón por la que alguien te compra a ti y no a otra persona: un diseño propio, una entrega rápida o un trato más cercano.' },
+        { term: 'Producto mínimo viable', text: 'La versión más sencilla de tu producto o servicio que ya se puede vender. Sirve para aprender de clientes reales antes de invertir más.' },
+        { term: 'Costo por unidad', text: 'Lo que te cuesta cada venta: materiales, envase, comisiones y también tu tiempo de trabajo.' },
+        { term: 'Margen', text: 'Lo que queda del precio después de restar el costo por unidad. Con él pagas los gastos fijos, como internet o publicidad; lo que sobra es tu ganancia.' },
+        { term: 'Punto de equilibrio', text: 'La cantidad que debes vender para cubrir tus gastos fijos. Si suman 90 al mes y ganas un margen de 6 por unidad, necesitas 15 ventas.' },
+      ],
+    },
+    path: {
+      title: 'Cómo empezar a emprender: una ruta en cuatro etapas',
+      text: 'Completa cada etapa antes de gastar en la siguiente. Si algo no funciona, vuelve atrás: para eso sirve probar en pequeño.',
+      steps: [
+        { title: 'Elige una idea y un cliente', text: 'Parte de algo que ya sepas hacer o quieras aprender, y define quién lo compraría. Si buscas ideas, compara estos [ocho emprendimientos creativos desde casa](/blog/emprendimientos-creativos-desde-casa).' },
+        { title: 'Haz una muestra', text: 'Prepara pocas unidades o presta el servicio una vez. Anota materiales, tiempo y errores, y pide opinión a personas que no sean de tu familia.' },
+        { title: 'Calcula tu precio', text: 'Suma el costo por unidad, incluido tu tiempo, y añade un margen que cubra los gastos fijos. Averigua también qué permisos e impuestos se aplican en tu país.' },
+        { title: 'Consigue tus primeras ventas', text: 'Ofrécelo a un grupo concreto con fotos reales, precio y plazo de entrega. Esas ventas te dirán si conviene seguir, ajustar algo o cambiar de idea.' },
+      ],
+    },
+    goals: {
+      title: 'Qué aprender según tu objetivo',
+      items: [
+        { title: 'Tener un ingreso extra', image: images.ingresoExtra, text: 'Elige algo que quepa en tus horas libres. Para empezar te basta con dominar la técnica, calcular bien el precio y vender a gente cercana.' },
+        { title: 'Ofrecer un servicio', image: images.servicio, text: 'Suele requerir menos materiales, pero tu tiempo es el límite. Aprende a definir qué incluye, a hacer presupuestos y a conseguir recomendaciones.' },
+        { title: 'Convertirlo en tu negocio principal', image: images.negocio, text: 'Además del oficio, busca formación en plan de negocios, contabilidad básica, formalización y marketing. Da el paso cuando tengas ventas constantes, no solo una buena idea.' },
+      ],
+    },
+    resources: {
+      title: 'Recursos gratuitos de referencia',
+      text: 'Recursos externos para aprender lo básico sin pagar, consultados el 25 de diciembre de 2026. No son enlaces de afiliado.',
+      items: [
+        { label: 'Autoempléate, de Capacítate para el empleo', href: 'https://capacitateparaelempleo.org/categorias/view/23', text: 'Cursos en línea de la Fundación Carlos Slim sobre plan de negocios, estrategia de precios, cálculo de la inversión y formalización.' },
+        { label: 'Cursos de emprendimiento del SENA', href: 'https://betowa.sena.edu.co/oferta?modality=V&search=emprendimiento', text: 'Cursos virtuales de 48 horas de la institución pública de formación de Colombia. Confirma en cada ficha los requisitos y si hay cupos.' },
+        { label: 'Cursos y herramientas de Google para negocios', href: 'https://grow.google/intl/es/courses-and-tools/?category=business', text: 'Formación introductoria en marketing digital y herramientas para aparecer en el buscador y en Maps. También lista certificados de pago: usa el filtro «Certificado sin coste».' },
+      ],
+    },
+    coursesTitle: 'Cursos para emprender',
+    coursesText: 'Análisis de cursos de oficios y negocios con su nivel, duración y a quién se dirigen.',
+    articlesTitle: 'Ideas y guías para emprender',
+    faq: [
+      { question: '¿Cuánto dinero necesito para emprender?', answer: 'No hay una cifra única: depende de la idea y de los precios de tu país. Haz una lista de lo imprescindible para una primera prueba y cotízala. El logotipo, la tienda en línea y las compras al por mayor pueden esperar. Un servicio suele exigir menos inversión inicial que un producto.' },
+      { question: '¿Tengo que formalizar mi negocio desde el principio?', answer: 'Depende del país, del producto y de cuánto vendas. Algunos productos, como los alimentos o los cosméticos, pueden necesitar permisos desde la primera venta. Consulta a tu municipio y a la oficina de impuestos antes de vender con regularidad, y a un contador si tienes dudas.' },
+      { question: '¿Qué se vende más fácil al empezar?', answer: 'Depende de tu zona y de tus clientes. Suele ayudar ofrecer algo que la gente cercana ya compra y que tú sabes hacer bien. Para comprobarlo, muestra una primera versión a varias personas y fíjate en quién la paga, no solo en quién dice que le gusta.' },
+      { question: '¿Puedo emprender mientras tengo un trabajo?', answer: 'Sí, y reduce el riesgo, porque tus gastos no dependen de las primeras ventas. Revisa antes si tu contrato limita otras actividades, reserva horas fijas a la semana y acepta solo los pedidos que puedas entregar a tiempo.' },
+      { question: '¿Necesito un plan de negocios?', answer: 'Para una primera prueba basta una página: qué vendes, a quién, cuánto te cuesta, a qué precio y cómo lo ofrecerás. Un plan completo te servirá si buscas financiación, socios o un local.' },
     ],
   },
 }

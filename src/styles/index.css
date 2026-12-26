@@ -295,6 +295,7 @@ main { flex: 1; }
 .empty-state-soft p { max-width: 560px; margin-inline: auto; }
 .empty-state-soft .button { display: inline-flex; }
 .card-illustration img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 0; }
+.card-photo { display: block; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; }
 .card-cta { margin-top: 14px; }
 .information-page { max-width: 880px; }
 .information-header { margin-bottom: 12px; }

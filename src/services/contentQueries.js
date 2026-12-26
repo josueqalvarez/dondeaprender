@@ -7,7 +7,7 @@ import { plainText } from '../components/common/parseProse.js'
 const PUBLISHED = 'published'
 
 export function mapCategory(row) {
-  return { ...row, image: row.image_url, icon: row.icon || 'folder' }
+  return { ...row, image: row.image_url }
 }
 
 function mapEntry({ category, ...row }) {

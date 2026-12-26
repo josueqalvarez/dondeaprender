@@ -1,18 +1,19 @@
 # Créditos y licencias de imágenes
 
-Las ilustraciones y las imágenes Open Graph se crearon para el proyecto. La fotografía de Inicio procede de Pexels y las de los artículos, de Unsplash (ver más abajo).
+Las ilustraciones y las imágenes Open Graph se crearon para el proyecto. La fotografía principal de Inicio procede de Pexels; las demás y las de los artículos, de Unsplash (ver más abajo). Las Open Graph de categorías y cursos incluyen esas mismas fotos.
 
 | Imagen | Ruta | Uso | Origen | Licencia |
 |---|---|---|---|---|
 | Ruta de aprendizaje de IA y programación | `public/images/ilustraciones/aprender-ia-y-programacion-en-espanol.svg` | Sin uso desde diciembre de 2026 (antes, hero de Inicio) | Creada para el proyecto (SVG vectorial) | Propiedad de dondeaprender |
-| Red neuronal y asistente conversacional | `public/images/ilustraciones/aprender-inteligencia-artificial-desde-cero.svg` | Cabecera de `/categoria/inteligencia-artificial` y tarjeta en `/categorias` | Creada para el proyecto (SVG) | Propiedad de dondeaprender |
-| Editor de código y terminal | `public/images/ilustraciones/aprender-programacion-desde-cero.svg` | Cabecera de `/categoria/programacion` y tarjeta en `/categorias` | Creada para el proyecto (SVG) | Propiedad de dondeaprender |
-| Lista de comprobación y cursos comparados | `public/images/ilustraciones/como-elegir-un-curso-online.svg` | Cabecera de `/cursos` (hasta diciembre de 2026, también hero de Inicio) | Creada para el proyecto (SVG) | Propiedad de dondeaprender |
+| Red neuronal y asistente conversacional | `public/images/ilustraciones/aprender-inteligencia-artificial-desde-cero.svg` | Sin uso desde diciembre de 2026 (sustituida por una foto) | Creada para el proyecto (SVG) | Propiedad de dondeaprender |
+| Editor de código y terminal | `public/images/ilustraciones/aprender-programacion-desde-cero.svg` | Sin uso desde diciembre de 2026 (sustituida por una foto) | Creada para el proyecto (SVG) | Propiedad de dondeaprender |
+| Lista de comprobación y cursos comparados | `public/images/ilustraciones/como-elegir-un-curso-online.svg` | Open Graph general (hasta diciembre de 2026, también cabecera de `/cursos`) | Creada para el proyecto (SVG) | Propiedad de dondeaprender |
 | Brújula y caminos de aprendizaje | `public/images/ilustraciones/proyecto-independiente-dondeaprender.svg` | Cabecera de `/informacion/sobre-nosotros` | Creada para el proyecto (SVG) | Propiedad de dondeaprender |
 | Open Graph general | `public/images/og/dondeaprender-og.png` | Inicio y páginas sin imagen propia (legales, contacto) | Creada para el proyecto (1200×630, PNG con paleta) | Propiedad de dondeaprender |
 | Open Graph de categorías | `public/images/og/categorias-ia-y-programacion-og.png` | `/categorias` | Creada para el proyecto (1200×630) | Propiedad de dondeaprender |
 | Open Graph de IA | `public/images/og/aprender-inteligencia-artificial-og.png` | `/categoria/inteligencia-artificial` | Creada para el proyecto (1200×630) | Propiedad de dondeaprender |
 | Open Graph de programación | `public/images/og/aprender-programacion-og.png` | `/categoria/programacion` | Creada para el proyecto (1200×630) | Propiedad de dondeaprender |
+| Open Graph de emprendimiento | `public/images/og/aprender-a-emprender-og.png` | `/categoria/emprendimiento` | Creada para el proyecto (1200×630) | Propiedad de dondeaprender |
 | Open Graph de cursos | `public/images/og/cursos-ia-programacion-og.png` | `/cursos` | Creada para el proyecto (1200×630) | Propiedad de dondeaprender |
 | Open Graph de Sobre nosotros | `public/images/og/sobre-dondeaprender-og.png` | `/informacion/sobre-nosotros` | Creada para el proyecto (1200×630) | Propiedad de dondeaprender |
 | Logotipo | `public/images/marca/dondeaprender-logo.png` | Logo de `Organization` (JSON-LD) y `apple-touch-icon` (512×512) | Creado para el proyecto a partir del icono de libro de la cabecera | Propiedad de dondeaprender. El trazo del libro reproduce el icono «book-open» de Lucide (licencia ISC), ya usado en la cabecera del sitio |
@@ -25,6 +26,27 @@ Descargada el 25 de diciembre de 2026, recortada a 1120×840 y convertida a WebP
 | Archivo en `public/images/fotos/` | Contenido | Autor | Origen |
 |---|---|---|---|
 | `aprender-en-internet-a-cualquier-edad.webp` | Niño y mujer mayor con una tablet (hero de Inicio, imagen LCP) | Kampus Production | https://www.pexels.com/photo/grandchild-and-grandma-looking-at-a-phone-6248426/ |
+
+## Fotografías de categorías, cursos y pasos de Inicio
+
+Descargadas el 25 de diciembre de 2026 en WebP: cabeceras a 1120×840 y tarjetas a 800×450. [Licencia Unsplash](https://unsplash.com/license): uso gratuito, también comercial, sin atribución obligatoria.
+
+| Archivo en `public/images/fotos/` | Contenido | Uso | Autor | Origen |
+|---|---|---|---|---|
+| `emprender-preparando-pedidos.webp` | Mujer con cajas de pedidos | Emprendimiento (cabecera y tarjetas) | @kurniawann | https://unsplash.com/photos/k63Or81F8-M |
+| `usar-inteligencia-artificial-en-el-portatil.webp` | Persona usando un asistente de IA | Inteligencia artificial (cabecera y tarjetas) | @getswello | https://unsplash.com/photos/z2LZn6fDVyk |
+| `programadora-escribiendo-codigo.webp` | Mujer programando | Programación (cabecera y tarjetas) | @thisisengineering | https://unsplash.com/photos/64YrPKiguAE |
+| `estudiar-un-curso-online-en-casa.webp` | Joven estudiando en casa | Cabecera de `/cursos` | @emmages | https://unsplash.com/photos/MSX3O-Sqa8U |
+| `aprender-en-grupo-con-portatiles.webp` | Tres personas con portátiles | Cabecera de `/categorias` | @brookecagle | https://unsplash.com/photos/g1Kr4Ozfoac |
+| `taller-de-ceramica.webp` | Taller de cerámica | Emprendimiento, objetivos | @silverkblack | https://unsplash.com/photos/p4M8VkwbRY4 |
+| `peluquera-con-clienta.webp` | Peluquera y clienta | Emprendimiento, objetivos | @landolakesinc | https://unsplash.com/photos/UnSFmJCCrW0 |
+| `duenos-de-cafeteria.webp` | Dos personas en una cafetería | Emprendimiento, objetivos | @silverkblack | https://unsplash.com/photos/2oGwk-qFAhE |
+| `companeros-con-portatil-en-la-oficina.webp` | Dos compañeros en la oficina | Inteligencia artificial, objetivos | @sandisk | https://unsplash.com/photos/q-PLVUhxzbo |
+| `desarrolladora-con-dos-pantallas.webp` | Desarrolladora con código | Inteligencia artificial, objetivos | @mimithian | https://unsplash.com/photos/5ZnS3wK6sUg |
+| `analizar-graficos-en-una-tableta.webp` | Gráficos en una tableta | Inteligencia artificial, objetivos | @jakubzerdzicki | https://unsplash.com/photos/EL16ACtwLxg |
+| `pensar-que-aprender.webp` | Mujer pensando con un cuaderno | Inicio, cómo usar | @silverkblack | https://unsplash.com/photos/aotrm-bpAAk |
+| `aprender-gratis-con-videos.webp` | Joven con auriculares | Inicio, cómo usar | @sickhews | https://unsplash.com/photos/4-EeTnaC1S4 |
+| `comparar-cursos-entre-dos.webp` | Dos mujeres con un portátil | Inicio, cómo usar | @brookecagle | https://unsplash.com/photos/tLG2hcpITZE |
 
 ## Fotografías de artículos
 

@@ -1,5 +1,5 @@
 import Link from '../components/common/Link'
-import { ArrowRight, BrainCircuit, Code2, Compass, ListChecks, ShieldCheck, Sparkles } from 'lucide-react'
+import { ArrowRight, BookOpen, Compass, ListChecks, ShieldCheck, Sparkles } from 'lucide-react'
 import CourseCard from '../components/courses/CourseCard'
 import ArticleCard from '../components/blog/ArticleCard'
 import SectionHeading from '../components/common/SectionHeading'
@@ -43,7 +43,7 @@ export default function Home() {
       <div className="category-grid">{categories.map((category) => {
         const guide = categoryGuides[category.slug]
         return <Link className="category-card" to={`/categoria/${category.slug}`} key={category.slug}>
-          <span className={`category-icon ${category.icon === 'code' ? 'purple' : ''}`}>{category.icon === 'brain' ? <BrainCircuit size={22} /> : <Code2 size={22} />}</span>
+          {guide ? <Illustration image={guide.image} decorative className="card-photo" /> : <span className="category-icon"><BookOpen size={22} /></span>}
           <h3>{guide?.name || category.name}</h3><p>{guide?.summary || category.description}</p>
           <span className="text-link">Empezar con {(guide?.name || category.name).toLocaleLowerCase('es')} <ArrowRight size={15} /></span>
         </Link>
@@ -52,7 +52,7 @@ export default function Home() {
 
     <section className="section" aria-labelledby="como-usar"><div className="container">
       <div className="section-heading"><div><h2 id="como-usar">{home.steps.title}</h2><p>{home.steps.description}</p></div></div>
-      <ol className="steps-grid">{home.steps.items.map((step) => <li className="step-card" key={step.title}><h3>{step.title}</h3><RichText text={step.text} /></li>)}</ol>
+      <ol className="steps-grid">{home.steps.items.map((step) => <li className="step-card" key={step.title}><Illustration image={step.image} decorative className="card-photo" /><h3>{step.title}</h3><RichText text={step.text} /></li>)}</ol>
     </div></section>
 
     <section className="section section-muted"><div className="container">
