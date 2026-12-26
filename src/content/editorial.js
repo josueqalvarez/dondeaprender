@@ -7,6 +7,7 @@
 export const LAST_UPDATED = { iso: '2026-12-25', label: '25 de diciembre de 2026' }
 
 export const images = {
+  inicio: { src: '/images/fotos/aprender-en-internet-a-cualquier-edad.webp', width: 1120, height: 840, alt: 'Un niño y una mujer mayor sonríen mientras miran juntos una tablet, con un cuaderno y lápices de colores sobre la mesa' },
   ia: { src: '/images/ilustraciones/aprender-inteligencia-artificial-desde-cero.svg', width: 560, height: 420, alt: 'Ilustración de una red neuronal con capas de nodos conectados y un asistente conversacional' },
   programacion: { src: '/images/ilustraciones/aprender-programacion-desde-cero.svg', width: 560, height: 420, alt: 'Ilustración de un editor de código con bloques de funciones y una terminal' },
   cursos: { src: '/images/ilustraciones/como-elegir-un-curso-online.svg', width: 560, height: 420, alt: 'Ilustración de una lista de comprobación junto a tarjetas de cursos comparadas con una lupa' },

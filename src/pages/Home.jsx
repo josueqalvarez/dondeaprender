@@ -27,7 +27,7 @@ export default function Home() {
         <p>{home.hero.text}</p>
         <div className="button-row"><Link className="button" to={home.hero.primary.to}>{home.hero.primary.label} <ArrowRight size={16} /></Link><Link className="button button-secondary" to={home.hero.secondary.to}>{home.hero.secondary.label}</Link></div>
       </div>
-      <Illustration image={images.cursos} priority className="hero-illustration" />
+      <Illustration image={images.inicio} priority className="hero-illustration" />
     </div></section>
 
     <section className="section" aria-labelledby="que-es"><div className="container">

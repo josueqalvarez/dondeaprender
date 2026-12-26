@@ -1,5 +1,5 @@
 /**
- * Ilustración SVG con dimensiones explícitas (evita CLS). La imagen principal
+ * Ilustración o foto con dimensiones explícitas (evita CLS). La imagen principal
  * (LCP) de cada página se marca con `priority`: sin carga diferida y con
  * fetchpriority="high". El resto se carga de forma diferida.
  */

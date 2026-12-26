@@ -1,13 +1,13 @@
 # Créditos y licencias de imágenes
 
-Las ilustraciones y las imágenes Open Graph se crearon para el proyecto. Las fotografías de los artículos proceden de Unsplash (ver más abajo).
+Las ilustraciones y las imágenes Open Graph se crearon para el proyecto. La fotografía de Inicio procede de Pexels y las de los artículos, de Unsplash (ver más abajo).
 
 | Imagen | Ruta | Uso | Origen | Licencia |
 |---|---|---|---|---|
 | Ruta de aprendizaje de IA y programación | `public/images/ilustraciones/aprender-ia-y-programacion-en-espanol.svg` | Sin uso desde diciembre de 2026 (antes, hero de Inicio) | Creada para el proyecto (SVG vectorial) | Propiedad de dondeaprender |
 | Red neuronal y asistente conversacional | `public/images/ilustraciones/aprender-inteligencia-artificial-desde-cero.svg` | Cabecera de `/categoria/inteligencia-artificial` y tarjeta en `/categorias` | Creada para el proyecto (SVG) | Propiedad de dondeaprender |
 | Editor de código y terminal | `public/images/ilustraciones/aprender-programacion-desde-cero.svg` | Cabecera de `/categoria/programacion` y tarjeta en `/categorias` | Creada para el proyecto (SVG) | Propiedad de dondeaprender |
-| Lista de comprobación y cursos comparados | `public/images/ilustraciones/como-elegir-un-curso-online.svg` | Hero de Inicio (imagen LCP) y cabecera de `/cursos` | Creada para el proyecto (SVG) | Propiedad de dondeaprender |
+| Lista de comprobación y cursos comparados | `public/images/ilustraciones/como-elegir-un-curso-online.svg` | Cabecera de `/cursos` (hasta diciembre de 2026, también hero de Inicio) | Creada para el proyecto (SVG) | Propiedad de dondeaprender |
 | Brújula y caminos de aprendizaje | `public/images/ilustraciones/proyecto-independiente-dondeaprender.svg` | Cabecera de `/informacion/sobre-nosotros` | Creada para el proyecto (SVG) | Propiedad de dondeaprender |
 | Open Graph general | `public/images/og/dondeaprender-og.png` | Inicio y páginas sin imagen propia (legales, contacto) | Creada para el proyecto (1200×630, PNG con paleta) | Propiedad de dondeaprender |
 | Open Graph de categorías | `public/images/og/categorias-ia-y-programacion-og.png` | `/categorias` | Creada para el proyecto (1200×630) | Propiedad de dondeaprender |
@@ -17,6 +17,14 @@ Las ilustraciones y las imágenes Open Graph se crearon para el proyecto. Las fo
 | Open Graph de Sobre nosotros | `public/images/og/sobre-dondeaprender-og.png` | `/informacion/sobre-nosotros` | Creada para el proyecto (1200×630) | Propiedad de dondeaprender |
 | Logotipo | `public/images/marca/dondeaprender-logo.png` | Logo de `Organization` (JSON-LD) y `apple-touch-icon` (512×512) | Creado para el proyecto a partir del icono de libro de la cabecera | Propiedad de dondeaprender. El trazo del libro reproduce el icono «book-open» de Lucide (licencia ISC), ya usado en la cabecera del sitio |
 | Favicon | `public/favicon.svg` | Icono del navegador | Creado para el proyecto (mismo diseño que el logotipo) | Igual que el logotipo |
+
+## Fotografía de Inicio
+
+Descargada el 25 de diciembre de 2026, recortada a 1120×840 y convertida a WebP. [Licencia Pexels](https://www.pexels.com/license/): uso gratuito, sin atribución obligatoria.
+
+| Archivo en `public/images/fotos/` | Contenido | Autor | Origen |
+|---|---|---|---|
+| `aprender-en-internet-a-cualquier-edad.webp` | Niño y mujer mayor con una tablet (hero de Inicio, imagen LCP) | Kampus Production | https://www.pexels.com/photo/grandchild-and-grandma-looking-at-a-phone-6248426/ |
 
 ## Fotografías de artículos
 
