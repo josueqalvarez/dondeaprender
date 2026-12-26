@@ -1,8 +1,9 @@
-import { Link } from 'react-router-dom'
+import Link from '../components/common/Link'
 import { ArrowRight } from 'lucide-react'
 import { useCategories } from '../hooks/useCategories'
 import { usePageMeta } from '../hooks/usePageMeta'
 import Breadcrumbs from '../components/common/Breadcrumbs'
+import EmptyState from '../components/common/EmptyState'
 import Illustration from '../components/common/Illustration'
 import RichText from '../components/common/RichText'
 import { categoriesPage, categoryGuides, ogImages } from '../content/editorial'
@@ -10,12 +11,13 @@ import { categoriesPage, categoryGuides, ogImages } from '../content/editorial'
 const breadcrumbs = [{ name: 'Inicio', path: '/' }, { name: 'Categorías', path: '/categorias' }]
 
 export default function Categories() {
-  usePageMeta(categoriesPage.meta.title, categoriesPage.meta.description, { pageType: 'CollectionPage', breadcrumbs, image: ogImages.categorias, imageAlt: 'Temas de dondeaprender: inteligencia artificial y programación' })
+  usePageMeta(categoriesPage.meta.title, categoriesPage.meta.description, { pageType: 'CollectionPage', breadcrumbs, image: ogImages.categorias, imageAlt: 'Temas para aprender en internet | dondeaprender' })
   const { categories, loading, error } = useCategories()
   return <>
     <section className="page-section"><div className="container">
       <Breadcrumbs items={breadcrumbs} />
       <div className="page-intro"><h1>{categoriesPage.title}</h1><p>{categoriesPage.intro}</p></div>
+      {!categories.length && <EmptyState heading="h2" {...categoriesPage.empty} />}
       <div className="article-grid blog-grid">{categories.map((category, index) => {
         const guide = categoryGuides[category.slug]
         return <article className="article-card" key={category.slug}>

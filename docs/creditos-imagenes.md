@@ -1,13 +1,13 @@
 # Créditos y licencias de imágenes
 
-Todas las imágenes añadidas en la rama `seo-contenido-imagenes` se crearon para el proyecto. No se usaron fotografías de bancos de imágenes, logotipos de terceros ni imágenes de personas.
+Las ilustraciones y las imágenes Open Graph se crearon para el proyecto. Las fotografías de los artículos proceden de Unsplash (ver más abajo).
 
 | Imagen | Ruta | Uso | Origen | Licencia |
 |---|---|---|---|---|
-| Ruta de aprendizaje de IA y programación | `public/images/ilustraciones/aprender-ia-y-programacion-en-espanol.svg` | Hero de Inicio (imagen LCP) | Creada para el proyecto (SVG vectorial) | Propiedad de dondeaprender |
+| Ruta de aprendizaje de IA y programación | `public/images/ilustraciones/aprender-ia-y-programacion-en-espanol.svg` | Sin uso desde diciembre de 2026 (antes, hero de Inicio) | Creada para el proyecto (SVG vectorial) | Propiedad de dondeaprender |
 | Red neuronal y asistente conversacional | `public/images/ilustraciones/aprender-inteligencia-artificial-desde-cero.svg` | Cabecera de `/categoria/inteligencia-artificial` y tarjeta en `/categorias` | Creada para el proyecto (SVG) | Propiedad de dondeaprender |
 | Editor de código y terminal | `public/images/ilustraciones/aprender-programacion-desde-cero.svg` | Cabecera de `/categoria/programacion` y tarjeta en `/categorias` | Creada para el proyecto (SVG) | Propiedad de dondeaprender |
-| Lista de comprobación y cursos comparados | `public/images/ilustraciones/como-elegir-un-curso-online.svg` | Cabecera de `/cursos` | Creada para el proyecto (SVG) | Propiedad de dondeaprender |
+| Lista de comprobación y cursos comparados | `public/images/ilustraciones/como-elegir-un-curso-online.svg` | Hero de Inicio (imagen LCP) y cabecera de `/cursos` | Creada para el proyecto (SVG) | Propiedad de dondeaprender |
 | Brújula y caminos de aprendizaje | `public/images/ilustraciones/proyecto-independiente-dondeaprender.svg` | Cabecera de `/informacion/sobre-nosotros` | Creada para el proyecto (SVG) | Propiedad de dondeaprender |
 | Open Graph general | `public/images/og/dondeaprender-og.png` | Inicio y páginas sin imagen propia (legales, contacto) | Creada para el proyecto (1200×630, PNG con paleta) | Propiedad de dondeaprender |
 | Open Graph de categorías | `public/images/og/categorias-ia-y-programacion-og.png` | `/categorias` | Creada para el proyecto (1200×630) | Propiedad de dondeaprender |
@@ -17,6 +17,21 @@ Todas las imágenes añadidas en la rama `seo-contenido-imagenes` se crearon par
 | Open Graph de Sobre nosotros | `public/images/og/sobre-dondeaprender-og.png` | `/informacion/sobre-nosotros` | Creada para el proyecto (1200×630) | Propiedad de dondeaprender |
 | Logotipo | `public/images/marca/dondeaprender-logo.png` | Logo de `Organization` (JSON-LD) y `apple-touch-icon` (512×512) | Creado para el proyecto a partir del icono de libro de la cabecera | Propiedad de dondeaprender. El trazo del libro reproduce el icono «book-open» de Lucide (licencia ISC), ya usado en la cabecera del sitio |
 | Favicon | `public/favicon.svg` | Icono del navegador | Creado para el proyecto (mismo diseño que el logotipo) | Igual que el logotipo |
+
+## Fotografías de artículos
+
+Descargadas el 25 de diciembre de 2026, recortadas a 1280×720 y convertidas a WebP. [Licencia Unsplash](https://unsplash.com/license): uso gratuito, también comercial, sin atribución obligatoria.
+
+| Archivo en `public/images/articulos/` | Contenido | Autor | Origen |
+|---|---|---|---|
+| `velas-artesanales.webp` | Velas en frasco | @brittaniburns | https://unsplash.com/photos/JbLuAdWm4tg |
+| `reposteria-por-encargo.webp` | Pastel decorado | @stephen2002 | https://unsplash.com/photos/LRIQuZyxKRM |
+| `pasteleria-para-mascotas.webp` | Galletas para perros | @okeykat | https://unsplash.com/photos/w6elADh_jww |
+| `exfoliantes-artesanales.webp` | Exfoliante de café | @spxclicks | https://unsplash.com/photos/NOrDDsrPb_4 |
+| `piezas-en-arcilla-fria.webp` | Aretes de arcilla | @jazminantoinette | https://unsplash.com/photos/kVuPfz-3HKw |
+| `accesorios-en-resina.webp` | Colgantes de resina | @sanlad | https://unsplash.com/photos/Cgp-CkpTJ_o |
+| `cajas-con-flores-eternas.webp` | Caja con rosas | @nathanfr | https://unsplash.com/photos/EPDJv908ywI |
+| `decoracion-con-globos.webp` | Arco de globos | @happyfilms | https://unsplash.com/photos/wrcGYRgGzmw |
 
 ## Cómo regenerar las imágenes Open Graph
 

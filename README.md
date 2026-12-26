@@ -1,6 +1,6 @@
 # dondeaprender.com
 
-Sitio de orientación para aprender inteligencia artificial y programación en español, construido con React, Vite, Tailwind CSS, React Router y Lucide React.
+Sitio informativo en español sobre los lugares de internet donde aprender distintos temas, construido con React, Vite, Tailwind CSS, React Router y Lucide React.
 
 ## Desarrollo
 
@@ -26,6 +26,7 @@ La apariencia predeterminada es clara; si el usuario cambia el tema, su elecció
 ## SEO y despliegue
 
 - `npm run build` compila el cliente, genera un build SSR y **prerenderiza cada ruta** (`scripts/prerender.mjs`) en `dist/<ruta>/index.html`, con contenido, `title`, `description`, `canonical`, Open Graph y JSON-LD en el HTML inicial. React hidrata ese HTML en el navegador.
+- Todas las URLs internas llevan **barra final** (`src/components/common/Link.jsx` y `withSlash` en `src/seo/site.js`): Render sirve `ruta/index.html` en `/ruta/`, pero en `/ruta` responde con la portada. `index.html` redirige `/ruta` a `/ruta/`.
 - Los metadatos se construyen con `src/seo/head.js` (función pura usada en build y en cliente) a través de `usePageMeta`.
 - Los textos de las páginas principales están en `src/content/editorial.js`, separados de los datos de cursos y artículos (accesibles vía `src/services/contentService.js`).
 - Un artículo o curso se publica con `status = 'published'` en Supabase; con cualquier otro valor no aparece en el sitio.
@@ -42,10 +43,11 @@ Requiere `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY` en `.env` y en el entorn
 
 - Las tablas `categories` (con `is_active`), `courses` y `articles` (con `status = 'published'`) se consultan al compilar, para el prerenderizado y el sitemap, y de nuevo en el navegador (`src/hooks/useContent.js`).
 - Si Supabase no responde, `npm run build` falla. Tras publicar o cambiar contenido hay que volver a compilar para que su HTML y el sitemap se actualicen.
-- `courses.description` y `articles.content` admiten bloques separados por una línea en blanco (`src/components/common/parseProse.js`): párrafos, `## ` y `### ` para títulos, `- ` y `1. ` para listas, tablas con `|`, `> ` para recuadros, `**negrita**` y `[texto](enlace)`.
-- Los enlaces de afiliado se escriben `[texto](https://… "afiliado")`: se marcan con `rel="sponsored"` y la etiqueta «enlace de afiliado», y el artículo muestra el aviso general. Si el enlace ocupa él solo un bloque, se muestra como botón.
+- `courses.description` y `articles.content` admiten bloques separados por una línea en blanco (`src/components/common/parseProse.js`): párrafos, `## ` y `### ` para títulos, `- ` y `1. ` para listas, tablas con `|`, `> ` para recuadros, `**negrita**`, `[texto](enlace)` e imágenes propias 16:9 (1280×720) `![alt](/images/articulos/archivo.webp "pie opcional")`.
+- En los artículos, lo anterior al primer `## ` es la respuesta inicial; los `## ` forman el índice, y `excerpt` se muestra como entradilla bajo el título.
+- Los enlaces de afiliado se escriben `[texto](https://… "afiliado")`: se marcan con `rel="sponsored"` y la etiqueta «(curso)», y el artículo muestra al principio el aviso de afiliados. Si el enlace ocupa él solo un bloque, se muestra como botón.
 - Una sección `## Preguntas frecuentes` con preguntas en `### ` genera el JSON-LD `FAQPage`.
-- El comando `/articulo` de Claude Code (`.claude/skills/articulo/SKILL.md`) redacta artículos con este formato.
+- El comando `/articulo` de Claude Code (`.claude/skills/articulo/SKILL.md`) redacta artículos de tipo top o informativo con este formato.
 - `courses.currency` es un código ISO (`USD`, `EUR`…).
 
 Las fuentes se cargan desde Google Fonts, por lo que requieren conexión.

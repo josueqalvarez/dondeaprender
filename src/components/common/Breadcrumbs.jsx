@@ -1,5 +1,5 @@
 import { Fragment } from 'react'
-import { Link } from 'react-router-dom'
+import Link from './Link'
 
 /** Ruta de navegación visible; coincide con el BreadcrumbList del JSON-LD. */
 export default function Breadcrumbs({ items }) {

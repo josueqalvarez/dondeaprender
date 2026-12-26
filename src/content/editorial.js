@@ -7,11 +7,10 @@
 export const LAST_UPDATED = { iso: '2026-12-25', label: '25 de diciembre de 2026' }
 
 export const images = {
-  hero: { src: '/images/ilustraciones/aprender-ia-y-programacion-en-espanol.svg', width: 640, height: 480, alt: 'Ilustración de una ruta de aprendizaje que conecta una ventana de código con una red neuronal y termina en una meta' },
   ia: { src: '/images/ilustraciones/aprender-inteligencia-artificial-desde-cero.svg', width: 560, height: 420, alt: 'Ilustración de una red neuronal con capas de nodos conectados y un asistente conversacional' },
   programacion: { src: '/images/ilustraciones/aprender-programacion-desde-cero.svg', width: 560, height: 420, alt: 'Ilustración de un editor de código con bloques de funciones y una terminal' },
   cursos: { src: '/images/ilustraciones/como-elegir-un-curso-online.svg', width: 560, height: 420, alt: 'Ilustración de una lista de comprobación junto a tarjetas de cursos comparadas con una lupa' },
-  sobreNosotros: { src: '/images/ilustraciones/proyecto-independiente-dondeaprender.svg', width: 560, height: 420, alt: 'Ilustración de una brújula sobre un mapa con caminos que llevan a distintos temas de tecnología' },
+  sobreNosotros: { src: '/images/ilustraciones/proyecto-independiente-dondeaprender.svg', width: 560, height: 420, alt: 'Ilustración de una brújula sobre un mapa con caminos que llevan a distintos temas' },
 }
 
 export const ogImages = {
@@ -26,35 +25,35 @@ export const ogImages = {
 // ─────────────────────────────── INICIO ───────────────────────────────
 export const home = {
   meta: {
-    title: 'dondeaprender: guía para aprender IA y programación en español',
-    description: 'Descubre qué aprender en inteligencia artificial y programación, por dónde empezar y cómo elegir cursos con criterios claros. Guía independiente en español.',
+    title: 'dondeaprender: dónde aprender en internet lo que quieras',
+    description: 'Encuentra en qué lugares de internet aprender lo que te interesa: ideas, guías paso a paso, recursos gratuitos y cursos online. Guía independiente en español.',
   },
   hero: {
     eyebrow: 'Guía independiente en español',
-    title: 'Aprende inteligencia artificial y programación sabiendo por dónde empezar',
-    text: 'dondeaprender te ayuda a decidir qué aprender, en qué orden y con qué cursos y recursos. Explicamos los conceptos en lenguaje claro y te contamos siempre qué criterios usamos para recomendar algo.',
-    primary: { label: 'Explorar temas', to: '/categorias' },
+    title: 'Descubre dónde aprender en internet lo que te interesa',
+    text: 'Un oficio creativo, una habilidad para tu trabajo o un tema que te da curiosidad: te contamos qué necesitas saber, cómo empezar y en qué lugares de internet puedes aprenderlo.',
+    primary: { label: 'Leer las guías', to: '/blog' },
     secondary: { label: 'Cómo elegir un curso', to: '/cursos' },
   },
   about: {
     title: '¿Qué es dondeaprender?',
-    text: 'dondeaprender es un sitio de orientación para aprender tecnología en español. No vendemos cursos ni damos clases: reunimos explicaciones, rutas de aprendizaje y análisis de cursos y recursos para que tomes mejores decisiones sobre tu formación en inteligencia artificial y programación.',
+    text: 'dondeaprender es una página informativa sobre los lugares de internet donde puedes aprender distintos temas. No vendemos cursos ni damos clases: resolvemos tus dudas con guías claras y te mostramos dónde seguir, desde recursos gratuitos hasta cursos online.',
     points: [
-      { title: 'Orientación antes que catálogo', text: 'Primero te ayudamos a entender qué necesitas aprender según tu objetivo; después, qué opciones existen para hacerlo.' },
-      { title: 'Criterios a la vista', text: 'Cada análisis explica qué revisamos: temario, nivel, prácticas, actualización, idioma y condiciones de la plataforma.' },
-      { title: 'Transparencia con los afiliados', text: 'Algunos enlaces son de afiliado. Lo indicamos junto al enlace y nunca decide qué recomendamos. [Cómo funcionan los enlaces de afiliado](/informacion/afiliados).' },
+      { title: 'Primero, la respuesta', text: 'Cada guía resuelve la duda con la que llegas. Después te muestra dónde seguir aprendiendo, si quieres ir más lejos.' },
+      { title: 'Criterios a la vista', text: 'Cuando recomendamos un curso, explicamos por qué: temario, nivel, opiniones, idioma y condiciones de la plataforma.' },
+      { title: 'Transparencia con los afiliados', text: 'Algunos enlaces a cursos son de afiliado. Lo avisamos al principio de cada artículo y nunca decide qué recomendamos. [Cómo funcionan los enlaces de afiliado](/informacion/afiliados).' },
     ],
   },
   categories: {
     title: 'Elige un tema para empezar',
-    description: 'Dos áreas muy relacionadas, cada una con su propia guía de inicio, conceptos clave y recursos.',
+    description: 'Cada tema reúne sus guías, conceptos clave y recursos.',
   },
   steps: {
     title: 'Cómo usar dondeaprender',
-    description: 'Un recorrido sencillo para pasar de la curiosidad a un plan de aprendizaje concreto.',
+    description: 'Un recorrido sencillo para pasar de la curiosidad a empezar a aprender.',
     items: [
-      { title: 'Define tu objetivo', text: 'Usar IA en tu trabajo, crear tus primeras aplicaciones o cambiar de carrera requieren caminos distintos. Empieza por [los temas](/categorias) para ubicarte.' },
-      { title: 'Entiende los fundamentos', text: 'Las guías de [inteligencia artificial](/categoria/inteligencia-artificial) y [programación](/categoria/programacion) explican los conceptos básicos y proponen un orden de aprendizaje.' },
+      { title: 'Parte de una necesidad', text: 'Emprender desde casa, mejorar en tu trabajo o aprender por gusto piden caminos distintos. Busca en [el blog](/blog) la guía que responde a la tuya.' },
+      { title: 'Prueba con lo gratuito', text: 'Las guías explican lo básico y señalan recursos sin costo para dar los primeros pasos y saber si el tema es para ti.' },
       { title: 'Compara antes de inscribirte', text: 'Revisa [cómo elegir un curso](/cursos) y usa nuestros criterios para decidir si una opción gratuita o de pago encaja contigo.' },
     ],
   },
@@ -68,7 +67,7 @@ export const home = {
     title: 'Del blog',
     description: 'Explicaciones, comparativas y guías prácticas para seguir aprendiendo.',
     linkText: 'Ir al blog',
-    empty: { title: 'Pronto publicaremos los primeros artículos', text: 'Mientras tanto, las guías de cada tema reúnen los conceptos básicos y una ruta para empezar.', cta: { label: 'Explorar temas', to: '/categorias' } },
+    empty: { title: 'Pronto publicaremos los primeros artículos', text: 'Mientras tanto, puedes leer cómo elegir un curso online con criterios claros.', cta: { label: 'Cómo elegir un curso', to: '/cursos' } },
   },
   trust: {
     title: 'Un proyecto nuevo, independiente y transparente',
@@ -78,9 +77,9 @@ export const home = {
   faq: {
     title: 'Preguntas frecuentes sobre dondeaprender',
     items: [
-      { question: '¿dondeaprender vende cursos?', answer: 'No. dondeaprender no vende cursos ni imparte clases. Es una guía que explica qué aprender y analiza cursos y recursos de otras plataformas para ayudarte a elegir.' },
+      { question: '¿dondeaprender vende cursos?', answer: 'No. dondeaprender no vende cursos ni imparte clases. Es una página informativa que responde dudas y señala en qué lugares de internet puedes aprender cada tema.' },
       { question: '¿Tiene algún costo usar dondeaprender?', answer: 'No. Todo el contenido del sitio es gratuito y no necesitas registrarte para leerlo.' },
-      { question: '¿Cómo se financia el sitio?', answer: 'Se financia con enlaces de afiliado: si compras un curso desde uno de esos enlaces, la plataforma puede pagarnos una comisión sin que tú pagues más. Siempre lo indicamos junto al enlace.' },
+      { question: '¿Cómo se financia el sitio?', answer: 'Se financia con enlaces de afiliado: si compras un curso desde uno de esos enlaces, la plataforma puede pagarnos una comisión sin que tú pagues más. Lo avisamos al principio de cada artículo que los incluye.' },
       { question: '¿Necesito conocimientos previos para usar las guías?', answer: 'No. Las guías están pensadas para personas que empiezan desde cero y explican cada concepto clave antes de avanzar.' },
     ],
   },
@@ -89,28 +88,29 @@ export const home = {
 // ───────────────────────────── CATEGORÍAS ─────────────────────────────
 export const categoriesPage = {
   meta: {
-    title: 'Qué aprender en tecnología: IA o programación',
-    description: 'Compara inteligencia artificial y programación: qué estudia cada área, para qué sirve y cuál conviene aprender primero según tu objetivo.',
+    title: 'Temas para aprender en internet',
+    description: 'Temas que puedes aprender en internet y qué tipo de lugar te conviene para cada objetivo: videos, cursos gratuitos, documentación oficial o cursos de pago.',
   },
-  title: 'Qué aprender en tecnología: inteligencia artificial y programación',
-  intro: 'La inteligencia artificial y la programación son dos de las áreas más demandadas para quienes quieren aprender tecnología. Están muy conectadas, pero no son lo mismo: aquí te explicamos qué abarca cada una y cómo decidir por cuál empezar.',
+  title: 'Temas para aprender en internet',
+  intro: 'Casi cualquier tema se puede empezar a aprender en internet. Lo que cambia es el lugar que te conviene: depende de lo que quieras lograr, del tiempo que tengas y de cuánta guía necesites.',
+  empty: { title: 'Estamos preparando los primeros temas', text: 'Mientras tanto, en el blog encontrarás guías e ideas para empezar a aprender algo nuevo.', cta: { label: 'Ir al blog', to: '/blog' } },
   compare: {
-    title: '¿Por cuál empezar?',
-    text: 'Depende de lo que quieras hacer. Esta tabla resume el punto de partida más habitual para cada objetivo.',
-    caption: 'Punto de partida recomendado según tu objetivo',
+    title: '¿Dónde te conviene aprender?',
+    text: 'Esta tabla resume un buen punto de partida para cada objetivo.',
+    caption: 'Lugar recomendado para empezar según tu objetivo',
     headers: ['Si tu objetivo es…', 'Empieza por…', 'Por qué'],
     rows: [
-      ['Usar herramientas de IA para estudiar o trabajar mejor', 'Inteligencia artificial', 'No necesitas programar para aprovechar asistentes y herramientas de IA generativa con criterio.'],
-      ['Crear páginas web, aplicaciones o automatizaciones', 'Programación', 'Los fundamentos de programación son la base de cualquier proyecto de software.'],
-      ['Desarrollar productos que usen modelos de IA', 'Programación y luego IA', 'Integrar IA en una aplicación exige programar y entender cómo funcionan los modelos.'],
-      ['Trabajar en ciencia de datos o aprendizaje automático', 'Programación (Python) y luego IA', 'El aprendizaje automático se practica casi siempre con código, datos y algo de matemáticas.'],
+      ['Saber si un tema te gusta', 'Videos y artículos gratuitos', 'Pruebas sin gastar ni comprometerte con un programa largo.'],
+      ['Resolver una duda concreta', 'Guías y documentación oficial', 'Vas directo a la respuesta y la información suele estar al día.'],
+      ['Aprender una habilidad con orden', 'Un curso con temario y ejercicios', 'Alguien ya decidió la secuencia y puedes practicar en cada paso.'],
+      ['Obtener un certificado', 'Programas de instituciones o plataformas reconocidas', 'El valor del certificado depende de quién lo emite.'],
     ],
   },
   relation: {
-    title: 'Cómo se relacionan ambas áreas',
+    title: 'Cómo combinar recursos gratuitos y cursos',
     paragraphs: [
-      'La programación es la habilidad de escribir instrucciones que una computadora puede ejecutar. La inteligencia artificial es un campo que crea sistemas capaces de aprender patrones a partir de datos y generar predicciones, recomendaciones o contenido.',
-      'Muchos sistemas de IA se construyen y se usan con código, por eso programar abre la puerta a trabajar con IA en profundidad. A la vez, hoy existen herramientas de IA que ayudan a programar. Aprender las dos, en el orden que encaje con tu objetivo, es una combinación muy útil.',
+      'Lo gratuito y lo de pago no compiten. Los recursos gratuitos sirven para explorar y practicar lo básico; un curso tiene sentido cuando ya sabes qué quieres lograr y te falta orden, práctica guiada o alguien que resuelva tus dudas.',
+      'Una buena forma de avanzar es hacer primero algo pequeño por tu cuenta. Si te gusta y te quedan preguntas concretas, sabrás mucho mejor qué pedirle a un curso.',
     ],
   },
   next: 'Cuando tengas claro el tema, consulta [cómo elegir un curso](/cursos) para comparar opciones con criterios objetivos.',
@@ -254,14 +254,16 @@ export const categoryGuides = {
 }
 
 // ─────────────────────────────── CURSOS ───────────────────────────────
+export const articleDisclosure = 'Este artículo contiene enlaces de afiliado: si compras un curso desde ellos, podemos recibir una comisión sin costo adicional para ti. [Cómo funcionan](/informacion/afiliados).'
+
 export const coursesPage = {
   meta: {
-    title: 'Cursos de IA y programación: cómo elegirlos',
-    description: 'Cómo elegir un curso online de inteligencia artificial o programación: criterios para comparar temario, nivel, prácticas, precio y certificados antes de inscribirte.',
+    title: 'Cómo elegir un curso online paso a paso',
+    description: 'Cómo elegir un curso online de cualquier tema: criterios para comparar temario, nivel, prácticas, precio, garantía y certificado antes de inscribirte.',
   },
-  title: 'Cursos de inteligencia artificial y programación',
-  intro: 'Compara cursos online de IA y programación con criterios claros. Aquí encontrarás nuestros análisis de cursos y una guía para decidir si un curso, gratuito o de pago, encaja con tu objetivo y tu nivel.',
-  disclosure: 'Algunos cursos pueden incluir enlaces de afiliado: si compras desde ellos, dondeaprender puede recibir una comisión sin costo adicional para ti. Lo indicaremos junto a cada enlace. [Cómo funcionan los enlaces de afiliado](/informacion/afiliados).',
+  title: 'Cursos online: cómo elegir el adecuado',
+  intro: 'Una guía para decidir si un curso, gratuito o de pago, encaja con tu objetivo y tu nivel. Aquí publicaremos también nuestros análisis de cursos.',
+  disclosure: 'Algunos cursos pueden incluir enlaces de afiliado: si compras desde ellos, dondeaprender puede recibir una comisión sin costo adicional para ti. [Cómo funcionan los enlaces de afiliado](/informacion/afiliados).',
   emptyCatalog: { title: 'Todavía no hay análisis de cursos publicados', text: 'Estamos preparando los primeros. Mientras tanto, usa la guía de esta página para evaluar cualquier curso que estés considerando.' },
   howTo: {
     title: 'Cómo elegir un curso online paso a paso',
@@ -270,8 +272,8 @@ export const coursesPage = {
       { title: 'Define qué quieres lograr', text: 'Un objetivo concreto («automatizar informes», «crear mi primera web») te permite descartar rápidamente cursos demasiado generales o que no van en esa dirección.' },
       { title: 'Comprueba el nivel y los requisitos', text: 'Lee a quién está dirigido y qué conocimientos previos pide. Un curso demasiado avanzado frustra; uno demasiado básico hace perder tiempo.' },
       { title: 'Revisa el temario completo', text: 'Compara los módulos con lo que necesitas aprender. Desconfía de temarios vagos o que prometen dominar un área entera en muy poco tiempo.' },
-      { title: 'Busca práctica y proyectos', text: 'En programación e IA se aprende haciendo. Prioriza cursos con ejercicios, proyectos y retroalimentación.' },
-      { title: 'Verifica la fecha de actualización', text: 'La IA y muchas herramientas de programación cambian rápido. Comprueba cuándo se actualizó el contenido por última vez.' },
+      { title: 'Busca práctica y proyectos', text: 'Casi todo se aprende haciendo. Prioriza cursos con ejercicios, proyectos y retroalimentación.' },
+      { title: 'Verifica la fecha de actualización', text: 'En temas que cambian rápido, como la tecnología o las normas, importa mucho. Comprueba cuándo se actualizó el contenido por última vez.' },
       { title: 'Infórmate sobre quién lo imparte', text: 'Busca información verificable sobre la experiencia de la persona o la institución que lo imparte, más allá de la página de venta.' },
       { title: 'Confirma idioma, formato y acceso', text: 'Revisa si el curso está en español o tiene subtítulos, si es grabado o en vivo, y durante cuánto tiempo tendrás acceso.' },
       { title: 'Lee bien precio, garantía y certificado', text: 'Consulta en la plataforma el precio final, si hay pagos recurrentes, la política de reembolso y qué tipo de certificado se entrega.' },
@@ -293,14 +295,14 @@ export const coursesPage = {
   freeVsPaid: {
     title: '¿Curso gratuito o de pago?',
     paragraphs: [
-      'Los recursos gratuitos, como la documentación oficial o los cursos abiertos de universidades, son excelentes para dar los primeros pasos y comprobar si un tema te interesa. Encontrarás algunos en las guías de [inteligencia artificial](/categoria/inteligencia-artificial) y [programación](/categoria/programacion).',
+      'Los recursos gratuitos, como la documentación oficial o los cursos abiertos de universidades, son excelentes para dar los primeros pasos y comprobar si un tema te interesa. Encontrarás algunos en las guías de [nuestro blog](/blog).',
       'Un curso de pago puede tener sentido cuando necesitas una ruta estructurada, proyectos guiados, acompañamiento o un certificado concreto. Antes de pagar, comprueba que ofrezca algo que no consigues gratis.',
     ],
   },
   faq: {
     title: 'Preguntas frecuentes sobre cursos online',
     items: [
-      { question: '¿Sirven los certificados de los cursos online?', answer: 'Un certificado acredita que completaste un curso, pero su valor depende de quién lo emite y de lo que el empleador o la institución reconozca. En tecnología suele pesar más lo que puedes demostrar con proyectos propios.' },
+      { question: '¿Sirven los certificados de los cursos online?', answer: 'Un certificado acredita que completaste un curso, pero su valor depende de quién lo emite y de lo que el empleador o la institución reconozca. En muchos oficios pesa más lo que puedes demostrar con trabajos propios.' },
       { question: '¿Pago más si compro un curso desde un enlace de dondeaprender?', answer: 'No. Si el enlace es de afiliado, la comisión la paga la plataforma o el creador del curso y no se suma a tu precio. Revisa siempre el precio final, porque un curso puede tener ofertas distintas según la página de venta.' },
       { question: '¿Dónde se compra el curso?', answer: 'Siempre en la plataforma que lo ofrece. dondeaprender no cobra pagos ni gestiona inscripciones; la compra, el acceso y los reembolsos dependen de las condiciones de cada plataforma.' },
     ],
@@ -317,10 +319,10 @@ export const informationPages = {
     image: images.sobreNosotros,
     meta: { fullTitle: true, title: 'Sobre dondeaprender: propósito, criterios y financiación', description: 'Qué es dondeaprender, por qué existe, a quién ayuda, qué criterios editoriales sigue y cómo se financia. Un proyecto nuevo, independiente y transparente.' },
     title: 'Sobre dondeaprender',
-    intro: 'dondeaprender es un proyecto nuevo e independiente que ayuda a hispanohablantes a orientarse para aprender inteligencia artificial y programación: qué aprender, por dónde empezar y cómo elegir cursos y recursos.',
+    intro: 'dondeaprender es un proyecto nuevo e independiente que informa a hispanohablantes sobre los lugares de internet donde pueden aprender distintos temas: qué necesitan saber, cómo empezar y qué recursos o cursos les sirven.',
     sections: [
-      { heading: 'Por qué existe', paragraphs: ['La oferta de cursos de tecnología es enorme y cambia muy rápido. Para quien empieza, es difícil saber qué aprender primero, qué cursos valen la pena y cuáles prometen más de lo que dan. dondeaprender nace para ordenar esa información en español, con explicaciones claras y criterios explícitos.'] },
-      { heading: 'A quién ayuda', list: ['Personas que quieren empezar a aprender inteligencia artificial o programación desde cero.', 'Estudiantes que buscan complementar su formación con habilidades tecnológicas.', 'Profesionales que quieren actualizarse o aplicar la IA en su trabajo.', 'Cualquier persona que necesite comparar cursos y recursos antes de invertir tiempo o dinero.'], paragraphs: ['Escribimos en español neutro para todo el público hispanohablante y, cuando es relevante, tenemos en cuenta la realidad del Perú.'] },
+      { heading: 'Por qué existe', paragraphs: ['En internet se puede aprender casi de todo, pero la oferta es enorme y está dispersa. Al principio es difícil saber por dónde empezar, qué recursos valen la pena y cuáles prometen más de lo que dan. dondeaprender nace para ordenar esa información en español, con explicaciones claras y criterios explícitos.'] },
+      { heading: 'A quién ayuda', list: ['Personas que quieren aprender algo nuevo desde cero, por gusto o para emprender.', 'Estudiantes que buscan complementar su formación.', 'Profesionales que quieren actualizarse o sumar una habilidad.', 'Cualquier persona que necesite comparar cursos y recursos antes de invertir tiempo o dinero.'], paragraphs: ['Escribimos en español neutro para todo el público hispanohablante y, cuando es relevante, tenemos en cuenta la realidad del Perú.'] },
       { heading: 'Qué ofrecemos y qué no', list: ['Ofrecemos guías de inicio por tema, explicaciones de conceptos clave, análisis de cursos y artículos prácticos.', 'No vendemos cursos, no impartimos clases ni emitimos certificados.', 'No ofrecemos asesoría personalizada ni garantizamos resultados laborales o económicos.'] },
       { heading: 'Criterios editoriales', paragraphs: ['Recomendamos cursos y recursos según su utilidad para un objetivo concreto, no según la comisión que puedan generar. Evaluamos cada curso con los mismos criterios —temario, nivel, práctica, actualización, idioma y condiciones de la plataforma—, que explicamos en [cómo elegir un curso](/cursos).', 'Cuando hacemos una afirmación concreta, citamos la fuente. Si detectamos un error o un dato desactualizado, lo corregimos y actualizamos la fecha de la página.'] },
       { heading: 'Cómo elaboramos el contenido', paragraphs: ['Usamos herramientas de inteligencia artificial como apoyo para investigar y redactar. Todo el contenido se revisa antes de publicarse, se contrasta con fuentes fiables y se actualiza cuando cambia la información.'] },
@@ -339,7 +341,7 @@ export const informationPages = {
       { heading: 'Para qué puedes escribirnos', list: ['Avisar de un error, un enlace roto o un dato desactualizado en el sitio.', 'Hacer consultas sobre nuestros criterios editoriales o los enlaces de afiliado.', 'Ejercer tus derechos sobre tus datos personales, como se explica en la [política de privacidad](/informacion/privacidad).'] },
       { heading: 'Qué no podemos atender', list: ['Asesoría individual sobre qué curso comprar o qué carrera elegir.', 'Soporte técnico, pagos, accesos o reembolsos de cursos: esos asuntos se gestionan directamente con la plataforma donde compraste.', 'Propuestas que impliquen publicar contenido patrocinado sin identificarlo como tal.'] },
       { heading: 'Redes sociales', paragraphs: ['Por ahora dondeaprender no tiene perfiles oficiales en redes sociales. Cuando los creemos, los anunciaremos en esta página. Desconfía de cualquier perfil que diga representarnos antes de que aparezca aquí.'] },
-      { heading: 'Antes de escribir', paragraphs: ['Quizá encuentres la respuesta en el sitio: consulta las guías de [inteligencia artificial](/categoria/inteligencia-artificial) y [programación](/categoria/programacion), la guía para [elegir un curso](/cursos) o la página [sobre dondeaprender](/informacion/sobre-nosotros).'] },
+      { heading: 'Antes de escribir', paragraphs: ['Quizá encuentres la respuesta en el sitio: consulta las guías del [blog](/blog), la guía para [elegir un curso](/cursos) o la página [sobre dondeaprender](/informacion/sobre-nosotros).'] },
     ],
   },
   privacidad: {
@@ -383,7 +385,7 @@ export const informationPages = {
     title: 'Términos y condiciones',
     intro: 'Estos términos regulan el uso de dondeaprender.com. Al navegar por el sitio aceptas estas condiciones; si no estás de acuerdo, te pedimos que no lo utilices.',
     sections: [
-      { heading: 'Sobre el sitio', paragraphs: ['dondeaprender.com es un sitio informativo gratuito, gestionado como proyecto personal, que ofrece orientación sobre el aprendizaje de inteligencia artificial, programación y otras tecnologías. No es una institución educativa ni vende cursos.'] },
+      { heading: 'Sobre el sitio', paragraphs: ['dondeaprender.com es un sitio informativo gratuito, gestionado como proyecto personal, que informa sobre lugares de internet donde aprender distintos temas. No es una institución educativa ni vende cursos.'] },
       { heading: 'Carácter informativo del contenido', paragraphs: ['El contenido tiene fines exclusivamente informativos y orientativos. Procuramos que sea correcto y esté actualizado, pero no garantizamos que esté libre de errores ni que se ajuste a tu situación particular. No constituye asesoramiento profesional, académico, laboral ni financiero.', 'Los precios, condiciones, temarios y características de los cursos los fija cada plataforma y pueden cambiar en cualquier momento. Comprueba siempre la información en la plataforma antes de inscribirte o pagar.'] },
       { heading: 'Enlaces a sitios de terceros', paragraphs: ['El sitio contiene enlaces a plataformas y sitios externos, algunos de ellos de afiliado. dondeaprender no controla esos sitios y no es responsable de su contenido, sus productos, sus condiciones de compra ni sus políticas de privacidad. Cualquier compra o relación que establezcas con una plataforma es exclusivamente entre tú y esa plataforma. Consulta el [aviso de afiliados](/informacion/afiliados).'] },
       { heading: 'Propiedad del contenido', paragraphs: ['Los textos, ilustraciones y elementos de diseño propios de dondeaprender están protegidos por la normativa de propiedad intelectual. Puedes citar fragmentos breves con enlace a la página original. No está permitido reproducir, copiar de forma masiva o redistribuir el contenido sin autorización.', 'Las marcas y nombres de plataformas o productos de terceros que se mencionan pertenecen a sus respectivos titulares y se usan solo con fines descriptivos. Su mención no implica ninguna relación, patrocinio o respaldo, salvo que se indique expresamente.'] },
@@ -404,7 +406,7 @@ export const informationPages = {
       { heading: '¿Pagas más por usarlo?', paragraphs: ['No. La comisión la paga la plataforma o el creador del curso y no se suma a tu precio. Un mismo curso puede tener ofertas distintas según la página de venta, así que revisa el precio final antes de pagar.'] },
       { heading: 'Situación actual', paragraphs: ['Desde el 25 de diciembre de 2026, dondeaprender tiene enlaces de afiliado activos de Hotmart en algunos artículos.'] },
       { heading: 'Plataformas que usamos', paragraphs: ['Usamos Hotmart, una plataforma de productos digitales que permite a los afiliados promocionar cursos de distintos creadores. También podríamos solicitar la incorporación a los programas de afiliados de otras plataformas de cursos que, según su documentación oficial, tienen programas activos, como Coursera y Domestika.', 'Mencionar estas plataformas no implica ninguna alianza, patrocinio ni respaldo por su parte. Esta lista se actualizará cuando haya acuerdos activos.'] },
-      { heading: 'Cómo identificamos los enlaces de afiliado', list: ['Indicamos de forma visible, junto al enlace o al botón, que se trata de un enlace de afiliado.', 'Las páginas que incluyen este tipo de enlaces muestran un aviso breve con un enlace a esta página.', 'Técnicamente, los enlaces de afiliado llevan el atributo rel="sponsored", como recomienda Google para los enlaces con compensación económica.'] },
+      { heading: 'Cómo identificamos los enlaces de afiliado', list: ['Los artículos que incluyen este tipo de enlaces muestran, al principio y antes del primero, un aviso breve con un enlace a esta página.', 'Junto a cada uno de esos enlaces indicamos que lleva a un curso.', 'Técnicamente, los enlaces de afiliado llevan el atributo rel="sponsored", como recomienda Google para los enlaces con compensación económica.'] },
       { heading: 'Independencia editorial', list: ['La comisión no determina qué cursos analizamos ni la valoración que reciben.', 'Usamos los mismos criterios para cursos con y sin enlace de afiliado, y los explicamos en [cómo elegir un curso](/cursos).', 'Recomendamos recursos gratuitos cuando son la mejor opción para un objetivo, aunque no generen ningún ingreso.', 'No publicaremos contenido patrocinado sin identificarlo claramente como tal.'] },
       { heading: 'Preguntas o dudas', paragraphs: ['Si tienes cualquier duda sobre cómo funcionan nuestros enlaces de afiliado, escríbenos a [contacto@dondeaprender.com](mailto:contacto@dondeaprender.com).'] },
     ],
@@ -416,7 +418,7 @@ export const notFound = {
   text: 'La página que buscas no existe o ha cambiado de dirección. Estas secciones pueden ayudarte a encontrar lo que necesitas:',
   links: [
     { label: 'Inicio', to: '/' },
-    { label: 'Temas: IA y programación', to: '/categorias' },
+    { label: 'Blog', to: '/blog' },
     { label: 'Cómo elegir un curso', to: '/cursos' },
     { label: 'Sobre dondeaprender', to: '/informacion/sobre-nosotros' },
   ],

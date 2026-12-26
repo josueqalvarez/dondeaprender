@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import Link from '../common/Link'
 import { ArrowRight, Clock3 } from 'lucide-react'
 import { formatPrice } from './formatPrice'
 

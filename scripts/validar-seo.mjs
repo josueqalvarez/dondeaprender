@@ -51,6 +51,7 @@ for (const file of files.filter((f) => f.endsWith('.html'))) {
   }
   for (const [, href] of body.matchAll(/<a\b[^>]*href="(\/[^"#?]*)/g)) {
     const path = href === '/' ? '/' : href.replace(/\/$/, '')
+    if (!href.endsWith('/') && routes.has(decodeURIComponent(path))) problems.push(`${route}: enlace interno sin barra final ${href}`)
     if (!routes.has(decodeURIComponent(path)) && !existing.has(path)) problems.push(`${route}: enlace interno roto ${href}`)
   }
   if (SCOPE.includes(route) || route === '/404.html') {
@@ -71,7 +72,8 @@ for (const key of ['title']) {
 
 const sitemap = await readFile(join(dist, 'sitemap.xml'), 'utf8')
 for (const [, loc] of sitemap.matchAll(/<loc>https:\/\/dondeaprender\.com([^<]*)<\/loc>/g)) {
-  if (!routes.has(loc || '/')) problems.push(`sitemap: ruta sin HTML ${loc}`)
+  if (!loc.endsWith('/')) problems.push(`sitemap: ruta sin barra final ${loc}`)
+  if (!routes.has(loc.replace(/\/$/, '') || '/')) problems.push(`sitemap: ruta sin HTML ${loc}`)
 }
 const robotsTxt = await readFile(join(dist, 'robots.txt'), 'utf8')
 if (!/Sitemap: https:\/\/dondeaprender\.com\/sitemap\.xml/.test(robotsTxt)) problems.push('robots.txt sin Sitemap')

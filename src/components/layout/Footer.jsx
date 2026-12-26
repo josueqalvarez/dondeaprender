@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import Link from '../common/Link'
 
 const links = [
   ['Sobre nosotros', 'sobre-nosotros'],
@@ -12,8 +12,6 @@ const links = [
 const explore = [
   ['Inicio', '/'],
   ['Categorías', '/categorias'],
-  ['Inteligencia artificial', '/categoria/inteligencia-artificial'],
-  ['Programación', '/categoria/programacion'],
   ['Cursos', '/cursos'],
   ['Blog', '/blog'],
 ]
@@ -23,7 +21,7 @@ export default function Footer() {
     <div className="container footer-top">
       <div className="footer-about">
         <Link className="footer-brand" to="/">dondeaprender.com</Link>
-        <p>Guía independiente en español para aprender inteligencia artificial y programación: qué aprender, por dónde empezar y cómo elegir cursos.</p>
+        <p>Guía independiente en español para encontrar en qué lugares de internet aprender lo que te interesa, gratis o con un curso.</p>
         <p className="footer-disclosure">Algunos enlaces del sitio pueden ser de afiliado: si compras a través de ellos, podemos recibir una comisión sin costo adicional para ti. <Link to="/informacion/afiliados">Más información sobre los enlaces de afiliado</Link>.</p>
       </div>
       <nav aria-label="Explorar el sitio" className="footer-column"><h2>Explorar</h2>{explore.map(([label, to]) => <Link key={to} to={to}>{label}</Link>)}</nav>

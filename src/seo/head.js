@@ -97,7 +97,7 @@ export function buildPageHead({
   const url = canonicalUrl(pathname)
   const usesDefaultImage = !image
   const ogImage = absoluteUrl(image || DEFAULT_OG_IMAGE)
-  const ogImageAlt = imageAlt || (usesDefaultImage ? 'dondeaprender: guía para aprender inteligencia artificial y programación en español' : undefined)
+  const ogImageAlt = imageAlt || (usesDefaultImage ? 'dondeaprender: guía en español para encontrar dónde aprender en internet' : undefined)
 
   const metas = [
     ['name', 'description', description],

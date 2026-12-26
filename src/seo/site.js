@@ -6,7 +6,7 @@ export const SITE_NAME = 'dondeaprender'
 export const SITE_DOMAIN = 'dondeaprender.com'
 export const SITE_LOCALE = 'es_ES'
 export const SITE_LANGUAGE = 'es'
-export const SITE_DESCRIPTION = 'Guía independiente en español para aprender inteligencia artificial y programación: qué aprender, por dónde empezar y cómo elegir cursos y recursos.'
+export const SITE_DESCRIPTION = 'Guía independiente en español para encontrar en qué lugares de internet aprender lo que te interesa: guías, recursos gratuitos y cursos online.'
 export const CONTACT_EMAIL = 'contacto@dondeaprender.com'
 export const DEFAULT_OG_IMAGE = '/images/og/dondeaprender-og.png'
 export const LOGO_URL = '/images/marca/dondeaprender-logo.png'
@@ -20,9 +20,13 @@ export function isPublished(item) {
   return item?.isDemo === false
 }
 
+/** Añade la barra final a una ruta interna: «/blog?q=a» → «/blog/?q=a». */
+export function withSlash(path) {
+  return path.replace(/^(\/[^?#]*[^/?#])(?=[?#]|$)/, '$1/')
+}
+
 export function canonicalUrl(pathname) {
-  const path = pathname === '/' ? '/' : pathname.replace(/\/+$/, '')
-  return `${SITE_URL}${path}`
+  return `${SITE_URL}${withSlash(pathname)}`
 }
 
 export function absoluteUrl(path) {

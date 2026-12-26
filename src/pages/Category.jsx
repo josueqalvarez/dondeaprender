@@ -1,4 +1,5 @@
-import { Link, useParams } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
+import Link from '../components/common/Link'
 import { ArrowRight, ExternalLink, Sparkles } from 'lucide-react'
 import CourseCard from '../components/courses/CourseCard'
 import ArticleCard from '../components/blog/ArticleCard'

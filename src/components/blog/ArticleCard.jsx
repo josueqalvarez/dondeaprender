@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import Link from '../common/Link'
 import { ArrowRight, CalendarDays } from 'lucide-react'
 
 export function formatDate(date) {
@@ -7,7 +7,7 @@ export function formatDate(date) {
 
 export default function ArticleCard({ article, compact = false, heading: Heading = 'h2' }) {
   return <article className={`article-card ${compact ? 'article-compact' : ''}`}>
-    {article.image && <Link to={`/blog/${article.slug}`} tabIndex={-1} aria-hidden="true"><img src={article.image} alt="" loading="lazy" /></Link>}
+    {article.image && <Link to={`/blog/${article.slug}`} tabIndex={-1} aria-hidden="true"><img src={article.image} alt="" width="1280" height="720" loading="lazy" /></Link>}
     <div className="article-body">
       <time dateTime={article.date}>{compact && <CalendarDays size={13} />} {formatDate(article.date)}</time>
       <Heading><Link to={`/blog/${article.slug}`}>{article.title}</Link></Heading>

@@ -1,10 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { allRoutePaths, canonicalUrl, createSitemap, indexablePaths, isPublished } from '../src/seo/site.js'
+import { allRoutePaths, canonicalUrl, createSitemap, indexablePaths, isPublished, withSlash } from '../src/seo/site.js'
 import { fetchContent } from '../src/services/contentQueries.js'
 import { formatPrice } from '../src/components/courses/formatPrice.js'
 import { articleNode, buildPageHead, renderHeadHtml } from '../src/seo/head.js'
-import { extractFaq, hasAffiliateLinks, parseProse, plainText } from '../src/components/common/parseProse.js'
+import { extractFaq, hasAffiliateLinks, headingId, parseProse, plainText, readingMinutes, splitLead } from '../src/components/common/parseProse.js'
 
 const categories = [{ slug: 'inteligencia-artificial' }, { slug: 'programacion' }]
 const courses = [{ slug: 'curso-borrador', category: 'programacion', isDemo: true }]
@@ -31,7 +31,7 @@ test('solo el contenido aprobado explícitamente se incluye en el sitemap', () =
   assert.ok(!paths.includes('/curso/sin-aprobar'))
   assert.ok(!paths.includes('/blog'))
   assert.equal(isPublished({}), false)
-  assert.match(createSitemap(content), /\/curso\/curso%20real/)
+  assert.match(createSitemap(content), /\/curso\/curso%20real\/</)
 })
 
 test('el sitemap funciona sin cursos ni artículos', () => {
@@ -46,15 +46,18 @@ test('una categoría sin guía editorial se prerenderiza pero no entra en el sit
   assert.ok(allRoutePaths(content).includes('/categoria/sin-guia'))
 })
 
-test('las URLs canónicas usan HTTPS, dominio principal y sin barra final', () => {
+test('las URLs canónicas usan HTTPS, dominio principal y barra final', () => {
   assert.equal(canonicalUrl('/'), 'https://dondeaprender.com/')
-  assert.equal(canonicalUrl('/categorias/'), 'https://dondeaprender.com/categorias')
+  assert.equal(canonicalUrl('/categorias'), 'https://dondeaprender.com/categorias/')
+  assert.equal(canonicalUrl('/categorias/'), 'https://dondeaprender.com/categorias/')
+  assert.equal(withSlash('/cursos?q=a/b#c'), '/cursos/?q=a/b#c')
+  assert.equal(withSlash('/#ruta'), '/#ruta')
 })
 
 test('los metadatos incluyen canonical, Open Graph y JSON-LD válido', () => {
   const head = buildPageHead({ title: 'Prueba', description: 'Descripción', pathname: '/cursos', breadcrumbs: [{ name: 'Inicio', path: '/' }, { name: 'Cursos', path: '/cursos' }] })
   const html = renderHeadHtml(head)
-  assert.match(html, /<link rel="canonical" href="https:\/\/dondeaprender\.com\/cursos" \/>/)
+  assert.match(html, /<link rel="canonical" href="https:\/\/dondeaprender\.com\/cursos\/" \/>/)
   assert.match(html, /property="og:image" content="https:\/\/dondeaprender\.com\/images\/og\/dondeaprender-og\.png"/)
   const json = JSON.parse(html.match(/<script type="application\/ld\+json"[^>]*>(.*)<\/script>/)[1])
   assert.equal(json['@context'], 'https://schema.org')
@@ -108,6 +111,18 @@ test('el formato de los artículos reconoce cada tipo de bloque', () => {
   assert.equal(plainText('**[a](/b)** y [c](https://x.com "afiliado")'), 'a y c')
 })
 
+test('los artículos admiten imágenes propias, anclas y respuesta inicial', () => {
+  assert.deepEqual(parseProse('![Vela](/images/a.webp "Pie")\n\n![Vela](/images/a.webp)'), [
+    { type: 'image', alt: 'Vela', src: '/images/a.webp', caption: 'Pie' }, { type: 'image', alt: 'Vela', src: '/images/a.webp', caption: undefined },
+  ])
+  assert.equal(headingId('1. ¿Qué **diseño** elegir?'), '1-que-diseno-elegir')
+  assert.deepEqual(splitLead('Respuesta.\n\n## Uno\n\n## Dos'), ['Respuesta.\n\n', '## Uno\n\n## Dos'])
+  assert.deepEqual(splitLead('Sin títulos'), ['Sin títulos', ''])
+  assert.deepEqual(splitLead(null), ['', ''])
+  assert.equal(readingMinutes('palabra '.repeat(660)), 3)
+  assert.equal(readingMinutes(null), 1)
+})
+
 test('las preguntas frecuentes del artículo se extraen solo de su sección', () => {
   assert.deepEqual(extractFaq('## Otra\n\n### No\n\nx\n\n## Preguntas frecuentes sobre X\n\n### ¿Sí?\n\nUno [dos](/a).\n\nTres.\n\n## Fin\n\n### No\n\nx'), [{ question: '¿Sí?', answer: 'Uno dos. Tres.' }])
   assert.deepEqual(extractFaq(undefined), [])
@@ -117,5 +132,5 @@ test('el JSON-LD del artículo usa la organización cuando no hay autor', () => 
   const article = { slug: 'a', title: 'T', date: '2026-12-21', updated_at: '2026-12-22T00:00:00Z' }
   assert.equal(articleNode(article).author['@type'], 'Organization')
   assert.deepEqual(articleNode({ ...article, author: 'Ana' }).author, { '@type': 'Person', name: 'Ana' })
-  assert.equal(articleNode(article).mainEntityOfPage['@id'], 'https://dondeaprender.com/blog/a#webpage')
+  assert.equal(articleNode(article).mainEntityOfPage['@id'], 'https://dondeaprender.com/blog/a/#webpage')
 })

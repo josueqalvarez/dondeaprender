@@ -23,7 +23,7 @@ function mapEntry({ category, ...row }) {
 
 /** Descripción sin marcas de formato, para tarjetas y metadatos. */
 function summarize(text) {
-  return plainText(text || '').replace(/^(?:(?:#{2,3}|-|>|\d{1,2}\.) )+/gm, '').replace(/\|[\s:|-]*/g, ' ').replace(/\s+/g, ' ').trim()
+  return plainText((text || '').replace(/^!\[.*$/gm, '')).replace(/^(?:(?:#{2,3}|-|>|\d{1,2}\.) )+/gm, '').replace(/\|[\s:|-]*/g, ' ').replace(/\s+/g, ' ').trim()
 }
 
 export function mapCourse(row) {

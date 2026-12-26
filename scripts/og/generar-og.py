@@ -13,11 +13,11 @@ out.mkdir(parents=True, exist_ok=True)
 BOOK = '<svg viewBox="0 0 64 64" width="64" height="64"><rect width="64" height="64" rx="15" fill="#2563eb"/><g fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M32 21c-4-3-10-4-16-4v27c6 0 12 1 16 4 4-3 10-4 16-4V17c-6 0-12 1-16 4z"/><path d="M32 21v27"/></g></svg>'
 
 PAGES = {
-  'dondeaprender-og': ('Aprende IA y programación sabiendo por dónde empezar', 'aprender-ia-y-programacion-en-espanol.svg'),
-  'categorias-ia-y-programacion-og': ('Qué aprender en tecnología: IA y programación', 'proyecto-independiente-dondeaprender.svg'),
+  'dondeaprender-og': ('Descubre dónde aprender en internet lo que te interesa', 'como-elegir-un-curso-online.svg'),
+  'categorias-ia-y-programacion-og': ('Temas para aprender en internet', 'proyecto-independiente-dondeaprender.svg'),
   'aprender-inteligencia-artificial-og': ('Aprender inteligencia artificial desde cero', 'aprender-inteligencia-artificial-desde-cero.svg'),
   'aprender-programacion-og': ('Aprender programación desde cero', 'aprender-programacion-desde-cero.svg'),
-  'cursos-ia-programacion-og': ('Cómo elegir un curso de IA o programación', 'como-elegir-un-curso-online.svg'),
+  'cursos-ia-programacion-og': ('Cómo elegir un curso online paso a paso', 'como-elegir-un-curso-online.svg'),
   'sobre-dondeaprender-og': ('Un proyecto independiente y transparente', 'proyecto-independiente-dondeaprender.svg'),
 }
 

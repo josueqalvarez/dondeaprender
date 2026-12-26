@@ -4,6 +4,7 @@
  */
 export const INLINE_PATTERN = /\*\*(.+?)\*\*|\[([^\]]+)\]\(([^)\s]+)(?: "(afiliado)")?\)/g
 const AFFILIATE_LINK = /\]\([^)\s]+ "afiliado"\)/
+const IMAGE = /^!\[([^\]]+)\]\((\/[^)\s]+)(?: "([^"]+)")?\)$/
 const CTA = /^\[([^\]]+)\]\(([^)\s]+) "afiliado"\)$/
 
 /** Texto sin negritas ni enlaces, útil para metadatos y JSON-LD. */
@@ -15,6 +16,22 @@ export function hasAffiliateLinks(text) {
   return AFFILIATE_LINK.test(text || '')
 }
 
+/** Ancla de un título: «¿Qué es?» → «que-es». */
+export function headingId(text) {
+  return plainText(text).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+}
+
+export function readingMinutes(text) {
+  return Math.max(1, Math.round(plainText(text || '').split(/\s+/).length / 220))
+}
+
+/** Separa la respuesta inicial del resto, que empieza en el primer «## ». */
+export function splitLead(text) {
+  const content = text || ''
+  const start = content.search(/^## /m)
+  return start < 0 ? [content, ''] : [content.slice(0, start), content.slice(start)]
+}
+
 const tableCells = (line) => line.trim().replace(/^\||\|$/g, '').split('|').map((cell) => cell.trim())
 
 function parseBlock(block) {
@@ -22,6 +39,8 @@ function parseBlock(block) {
   if (heading) return { type: heading[1].length === 2 ? 'h2' : 'h3', text: heading[2] }
   const cta = block.match(CTA)
   if (cta) return { type: 'cta', label: cta[1], href: cta[2] }
+  const image = block.match(IMAGE)
+  if (image) return { type: 'image', alt: image[1], src: image[2], caption: image[3] }
   const lines = block.split(/\r?\n/)
   if (lines.every((line) => line.startsWith('- '))) return { type: 'ul', items: lines.map((line) => line.slice(2)) }
   if (lines.every((line) => /^\d+\. /.test(line))) return { type: 'ol', items: lines.map((line) => line.replace(/^\d+\. /, '')) }

@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import Link from '../components/common/Link'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { notFound } from '../content/editorial'
 

@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { Link, NavLink, useNavigate } from 'react-router-dom'
+import { NavLink, useNavigate } from 'react-router-dom'
+import Link from '../common/Link'
 import { BookOpen, ChevronDown, Menu, Moon, Search, Sun, X } from 'lucide-react'
 import { useTheme } from '../../context/ThemeContext'
 import { contentService } from '../../services/contentService'
@@ -15,7 +16,7 @@ export default function Header() {
 
   function search(event) {
     event.preventDefault()
-    navigate(`/cursos${query.trim() ? `?q=${encodeURIComponent(query.trim())}` : ''}`)
+    navigate(`/cursos/${query.trim() ? `?q=${encodeURIComponent(query.trim())}` : ''}`)
     setMenuOpen(false)
   }
 
@@ -31,16 +32,16 @@ export default function Header() {
         <nav className={`main-nav ${menuOpen ? 'is-open' : ''}`} aria-label="Navegación principal">
           <NavLink end to="/" onClick={closeMenus}>Inicio</NavLink>
           <div className="nav-dropdown">
-            <NavLink to="/categorias" onClick={closeMenus}>Categorías</NavLink>
-            <button type="button" className={categoriesOpen ? 'nav-active' : ''} onClick={() => setCategoriesOpen(!categoriesOpen)} aria-label={categoriesOpen ? 'Ocultar categorías' : 'Mostrar categorías'} aria-expanded={categoriesOpen} aria-controls="category-menu">
+            <NavLink to="/categorias/" onClick={closeMenus}>Categorías</NavLink>
+            {categories.length > 0 && <button type="button" className={categoriesOpen ? 'nav-active' : ''} onClick={() => setCategoriesOpen(!categoriesOpen)} aria-label={categoriesOpen ? 'Ocultar categorías' : 'Mostrar categorías'} aria-expanded={categoriesOpen} aria-controls="category-menu">
               <ChevronDown size={14} />
-            </button>
+            </button>}
             <div className="dropdown-menu" id="category-menu" hidden={!categoriesOpen}>
-              {categories.map((category) => <NavLink key={category.slug} to={`/categoria/${category.slug}`} onClick={closeMenus}>{category.name}</NavLink>)}
+              {categories.map((category) => <NavLink key={category.slug} to={`/categoria/${category.slug}/`} onClick={closeMenus}>{category.name}</NavLink>)}
             </div>
           </div>
-          <NavLink to="/cursos" onClick={closeMenus}>Cursos</NavLink>
-          <NavLink to="/blog" onClick={closeMenus}>Blog</NavLink>
+          <NavLink to="/cursos/" onClick={closeMenus}>Cursos</NavLink>
+          <NavLink to="/blog/" onClick={closeMenus}>Blog</NavLink>
           <form className="mobile-search search-form" onSubmit={search}>
             <Search size={16} /><input aria-label="Buscar cursos" placeholder="Buscar cursos, temas..." value={query} onChange={(event) => setQuery(event.target.value)} />
           </form>

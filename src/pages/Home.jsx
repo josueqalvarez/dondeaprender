@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import Link from '../components/common/Link'
 import { ArrowRight, BrainCircuit, Code2, Compass, ListChecks, ShieldCheck, Sparkles } from 'lucide-react'
 import CourseCard from '../components/courses/CourseCard'
 import ArticleCard from '../components/blog/ArticleCard'
@@ -27,7 +27,7 @@ export default function Home() {
         <p>{home.hero.text}</p>
         <div className="button-row"><Link className="button" to={home.hero.primary.to}>{home.hero.primary.label} <ArrowRight size={16} /></Link><Link className="button button-secondary" to={home.hero.secondary.to}>{home.hero.secondary.label}</Link></div>
       </div>
-      <Illustration image={images.hero} priority className="hero-illustration" />
+      <Illustration image={images.cursos} priority className="hero-illustration" />
     </div></section>
 
     <section className="section" aria-labelledby="que-es"><div className="container">
@@ -38,7 +38,7 @@ export default function Home() {
       })}</ul>
     </div></section>
 
-    <section className="section section-muted" id="categorias"><div className="container">
+    {categories.length > 0 && <section className="section section-muted" id="categorias"><div className="container">
       <SectionHeading title={home.categories.title} description={home.categories.description} to="/categorias" linkText="Ver todos los temas" />
       <div className="category-grid">{categories.map((category) => {
         const guide = categoryGuides[category.slug]
@@ -48,7 +48,7 @@ export default function Home() {
           <span className="text-link">Empezar con {(guide?.name || category.name).toLocaleLowerCase('es')} <ArrowRight size={15} /></span>
         </Link>
       })}</div>
-    </div></section>
+    </div></section>}
 
     <section className="section" aria-labelledby="como-usar"><div className="container">
       <div className="section-heading"><div><h2 id="como-usar">{home.steps.title}</h2><p>{home.steps.description}</p></div></div>

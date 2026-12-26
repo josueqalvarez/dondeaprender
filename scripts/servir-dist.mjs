@@ -1,5 +1,5 @@
 // Servidor estático mínimo para revisar dist/ como lo sirve Render:
-// 1) archivo existente, 2) carpeta/index.html (sin barra final), 3) regla de
+// 1) archivo existente, 2) carpeta/index.html (solo con barra final), 3) regla de
 // reescritura /* -> /index.html (responde 200). Con --404 responde 404.html
 // con estado 404 en el paso 3, para simular la configuración recomendada.
 // Las respuestas se comprimen con gzip para medir rendimiento de forma realista.
@@ -20,7 +20,7 @@ async function isFile(path) { try { return (await stat(path)).isFile() } catch {
 createServer(async (req, res) => {
   const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname)
   const safe = normalize(pathname).replace(/^(\.\.[/\\])+/, '')
-  const candidates = [join(dist, safe), join(dist, safe, 'index.html')]
+  const candidates = [join(dist, safe), ...(pathname.endsWith('/') ? [join(dist, safe, 'index.html')] : [])]
   let file = null
   for (const candidate of candidates) if (candidate.startsWith(dist) && await isFile(candidate)) { file = candidate; break }
   let status = 200

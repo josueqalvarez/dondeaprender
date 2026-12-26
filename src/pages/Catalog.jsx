@@ -23,7 +23,7 @@ export default function Catalog() {
     pageType: 'CollectionPage',
     breadcrumbs,
     image: ogImages.cursos,
-    imageAlt: 'Cómo elegir cursos de inteligencia artificial y programación | dondeaprender',
+    imageAlt: 'Cómo elegir un curso online | dondeaprender',
     schema: [faqSchema(coursesPage.faq.items, '/cursos')],
   })
   const [level, setLevel] = useState('Todos')
