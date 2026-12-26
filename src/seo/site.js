@@ -12,7 +12,7 @@ export const DEFAULT_OG_IMAGE = '/images/og/dondeaprender-og.png'
 export const LOGO_URL = '/images/marca/dondeaprender-logo.png'
 
 // Páginas informativas con contenido editorial completo (indexables).
-export const INFORMATION_SLUGS = ['sobre-nosotros', 'contacto', 'privacidad', 'cookies', 'terminos', 'afiliados']
+export const INFORMATION_SLUGS = ['sobre-nosotros', 'contacto', 'privacidad', 'cookies', 'terminos']
 
 const categoryPath = (category) => `/categoria/${encodeURIComponent(category.slug)}`
 

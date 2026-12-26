@@ -45,8 +45,8 @@ Requiere `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY` en `.env` y en el entorn
 - Si Supabase no responde, `npm run build` falla. Tras publicar o cambiar contenido hay que volver a compilar para que su HTML y el sitemap se actualicen.
 - `courses.description` y `articles.content` admiten bloques separados por una línea en blanco (`src/components/common/parseProse.js`): párrafos, `## ` y `### ` para títulos, `- ` y `1. ` para listas, tablas con `|`, `> ` para recuadros, `**negrita**`, `[texto](enlace)` e imágenes propias 16:9 (1280×720) `![alt](/images/articulos/archivo.webp "pie opcional")`.
 - En los artículos, lo anterior al primer `## ` es la respuesta inicial; los `## ` forman el índice, y `excerpt` se muestra como entradilla bajo el título.
-- Los enlaces de afiliado se escriben `[texto](https://… "afiliado")`: se marcan con `rel="sponsored"` y la etiqueta «(curso)», y el artículo muestra al principio el aviso de afiliados. Si el enlace ocupa él solo un bloque, se muestra como botón.
-- Una sección `## Preguntas frecuentes` con preguntas en `### ` genera el JSON-LD `FAQPage`.
+- Los enlaces de afiliado se escriben `[texto](https://… "afiliado")`: se marcan con `rel="sponsored"` y la etiqueta «(curso)». Si el enlace ocupa él solo un bloque, se muestra como botón.
+- Una sección `## Preguntas frecuentes` con preguntas en `### ` se muestra como desplegables y genera el JSON-LD `FAQPage`.
 - El comando `/articulo` de Claude Code (`.claude/skills/articulo/SKILL.md`) redacta artículos de tipo top o informativo con este formato.
 - `courses.currency` es un código ISO (`USD`, `EUR`…).
 

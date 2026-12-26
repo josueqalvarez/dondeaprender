@@ -198,9 +198,8 @@ main { flex: 1; }
 .article-detail h1 { margin: 14px 0; font-size: clamp(30px, 4vw, 42px); line-height: 1.18; }
 .article-deck { font-size: 19px; line-height: 1.55; }
 .article-byline { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 18px 0 24px; font-size: 13px; }
-.article-byline a, .article-disclosure a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+.article-byline a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
 .article-cover, .article-prose figure img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; }
-.article-disclosure { margin-top: 14px; font-size: 13px; }
 .article-toc { padding: 20px 22px; margin-top: 32px; border: 1px solid var(--border); border-radius: 10px; background: var(--muted); }
 .article-toc h2 { font-size: 15px; }
 .article-toc ul { list-style: none; margin: 10px 0 0; padding: 0; }
@@ -213,6 +212,9 @@ main { flex: 1; }
 .article-prose h2 { margin: 48px 0 14px; scroll-margin-top: 24px; }
 .article-prose h3 { margin: 30px 0 10px; font-size: 20px; }
 .article-prose h2:first-child { margin-top: 12px; }
+.article-prose .faq-list h3 { margin: 0; font-size: 17px; }
+.article-prose .faq-answer { padding: 0 18px 18px; }
+.article-prose .faq-answer p { padding: 0; font-size: 16px; }
 .article-prose small { color: var(--secondary); font-size: 12px; }
 .article-prose figure { margin: 24px 0; }
 .article-prose figcaption { margin-top: 8px; color: var(--secondary); font-size: 13px; }
@@ -252,6 +254,7 @@ main { flex: 1; }
 .editorial-section a:not(.button), .lead-block a, .feature-card a, .step-card a, .source-note a, .disclosure-note a, .information-page a:not(.button), .footer-disclosure a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
 .feature-grid, .steps-grid, .resource-list, .check-list { list-style: none; margin: 0; padding: 0; }
 .feature-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.feature-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .feature-card, .step-card, .concept-card { padding: 26px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
 .feature-card h3, .step-card h3 { margin: 16px 0 8px; font-size: 17px; }
 .feature-card h3:first-child, .step-card h3:first-child { margin-top: 0; }

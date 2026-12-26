@@ -4,14 +4,14 @@ import { allRoutePaths, canonicalUrl, createSitemap, indexablePaths, isPublished
 import { fetchContent } from '../src/services/contentQueries.js'
 import { formatPrice } from '../src/components/courses/formatPrice.js'
 import { articleNode, buildPageHead, renderHeadHtml } from '../src/seo/head.js'
-import { extractFaq, hasAffiliateLinks, headingId, parseProse, plainText, readingMinutes, splitLead } from '../src/components/common/parseProse.js'
+import { extractFaq, groupFaq, headingId, parseProse, plainText, readingMinutes, splitLead } from '../src/components/common/parseProse.js'
 
 const categories = [{ slug: 'inteligencia-artificial' }, { slug: 'programacion' }]
 const courses = [{ slug: 'curso-borrador', category: 'programacion', isDemo: true }]
 const articles = [{ slug: 'articulo-borrador', category: 'programacion', isDemo: true }]
 
 const editorialPaths = ['/', '/categorias', '/cursos', '/categoria/inteligencia-artificial', '/categoria/programacion',
-  '/informacion/sobre-nosotros', '/informacion/contacto', '/informacion/privacidad', '/informacion/cookies', '/informacion/terminos', '/informacion/afiliados']
+  '/informacion/sobre-nosotros', '/informacion/contacto', '/informacion/privacidad', '/informacion/cookies', '/informacion/terminos']
 
 test('el sitemap incluye las páginas editoriales y excluye los borradores y los filtros', () => {
   assert.deepEqual(indexablePaths({ articles, categories, courses }), editorialPaths)
@@ -106,9 +106,14 @@ test('el formato de los artículos reconoce cada tipo de bloque', () => {
     { type: 'p', text: '[Normal](/cursos)' },
   ])
   assert.deepEqual(parseProse(null), [])
-  assert.equal(hasAffiliateLinks(text), true)
-  assert.equal(hasAffiliateLinks('[Normal](https://x.com)'), false)
   assert.equal(plainText('**[a](/b)** y [c](https://x.com "afiliado")'), 'a y c')
+})
+
+test('las preguntas frecuentes se agrupan con su respuesta', () => {
+  const types = (text) => groupFaq(parseProse(text)).map((block) => block.type)
+  const text = '## Uno\n\n### Sub\n\nA\n\n## Preguntas frecuentes sobre X\n\n### ¿1?\n\nR1\n\n- a\n- b\n\n### ¿2?\n\nR2\n\n## Fin\n\nB'
+  assert.deepEqual(types(text), ['h2', 'h3', 'p', 'h2', 'faq', 'h2', 'p'])
+  assert.deepEqual(extractFaq(text), [{ question: '¿1?', answer: 'R1 a b' }, { question: '¿2?', answer: 'R2' }])
 })
 
 test('los artículos admiten imágenes propias, anclas y respuesta inicial', () => {

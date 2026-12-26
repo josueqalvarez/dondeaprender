@@ -11,7 +11,7 @@ import { usePageMeta } from '../hooks/usePageMeta'
 import { categoryGuides, home, images } from '../content/editorial'
 import { useContent } from '../hooks/useContent'
 
-const pointIcons = [Compass, ListChecks, ShieldCheck]
+const pointIcons = [Compass, ListChecks]
 
 export default function Home() {
   usePageMeta(home.meta.title, home.meta.description, { fullTitle: true, website: true, schema: [faqSchema(home.faq.items, '/')] })
@@ -32,7 +32,7 @@ export default function Home() {
 
     <section className="section" aria-labelledby="que-es"><div className="container">
       <div className="lead-block"><h2 id="que-es">{home.about.title}</h2><p>{home.about.text}</p></div>
-      <ul className="feature-grid">{home.about.points.map((point, index) => {
+      <ul className="feature-grid feature-grid-2">{home.about.points.map((point, index) => {
         const Icon = pointIcons[index]
         return <li className="feature-card" key={point.title}><span className="category-icon"><Icon size={22} aria-hidden="true" /></span><h3>{point.title}</h3><RichText text={point.text} /></li>
       })}</ul>

@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url'
 
 const dist = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'dist')
 const SCOPE = ['/', '/categorias', '/cursos', '/categoria/inteligencia-artificial', '/categoria/programacion',
-  '/informacion/sobre-nosotros', '/informacion/contacto', '/informacion/privacidad', '/informacion/cookies', '/informacion/terminos', '/informacion/afiliados']
+  '/informacion/sobre-nosotros', '/informacion/contacto', '/informacion/privacidad', '/informacion/cookies', '/informacion/terminos']
 
 async function walk(dir) {
   const out = []

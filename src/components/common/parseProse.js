@@ -3,17 +3,12 @@
  * usarse también al compilar y en los tests. La sintaxis está en el README.
  */
 export const INLINE_PATTERN = /\*\*(.+?)\*\*|\[([^\]]+)\]\(([^)\s]+)(?: "(afiliado)")?\)/g
-const AFFILIATE_LINK = /\]\([^)\s]+ "afiliado"\)/
 const IMAGE = /^!\[([^\]]+)\]\((\/[^)\s]+)(?: "([^"]+)")?\)$/
 const CTA = /^\[([^\]]+)\]\(([^)\s]+) "afiliado"\)$/
 
 /** Texto sin negritas ni enlaces, útil para metadatos y JSON-LD. */
 export function plainText(text) {
   return text.replace(INLINE_PATTERN, (_, bold, label) => plainText(bold ?? label))
-}
-
-export function hasAffiliateLinks(text) {
-  return AFFILIATE_LINK.test(text || '')
 }
 
 /** Ancla de un título: «¿Qué es?» → «que-es». */
@@ -57,17 +52,26 @@ export function parseProse(text) {
     .split(/\r?\n\s*\n/).map((block) => block.trim()).filter(Boolean).map(parseBlock)
 }
 
-/** Preguntas (###) y respuestas de la sección «## Preguntas frecuentes…». */
-export function extractFaq(text) {
-  const faqs = []
+/** Reúne cada pregunta (###) de «## Preguntas frecuentes…» con su respuesta en un bloque «faq». */
+export function groupFaq(blocks) {
+  const out = []
   let inFaq = false
-  for (const block of parseProse(text)) {
+  for (const block of blocks) {
     if (block.type === 'h2') inFaq = /^preguntas frecuentes/i.test(block.text)
-    else if (inFaq && block.type === 'h3') faqs.push({ question: plainText(block.text), answer: '' })
-    else if (inFaq && faqs.length) {
-      const answer = plainText(block.text ?? block.items?.join(' ') ?? '')
-      faqs.at(-1).answer = `${faqs.at(-1).answer} ${answer}`.trim()
-    }
+    const faq = out.at(-1)?.type === 'faq' ? out.at(-1) : null
+    if (inFaq && block.type === 'h3') {
+      const item = { question: plainText(block.text), blocks: [] }
+      if (faq) faq.items.push(item)
+      else out.push({ type: 'faq', items: [item] })
+    } else if (inFaq && faq && block.type !== 'h2') faq.items.at(-1).blocks.push(block)
+    else out.push(block)
   }
-  return faqs.filter((faq) => faq.answer)
+  return out
+}
+
+/** Preguntas y respuestas en texto plano, para el JSON-LD FAQPage. */
+export function extractFaq(text) {
+  return groupFaq(parseProse(text)).filter((block) => block.type === 'faq').flatMap((block) => block.items)
+    .map(({ question, blocks }) => ({ question, answer: blocks.map((block) => plainText(block.text ?? block.items?.join(' ') ?? '')).join(' ').trim() }))
+    .filter((faq) => faq.answer)
 }

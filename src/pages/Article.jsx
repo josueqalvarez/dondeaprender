@@ -3,10 +3,8 @@ import Link from '../components/common/Link'
 import ArticleCard, { formatDate } from '../components/blog/ArticleCard'
 import Breadcrumbs from '../components/common/Breadcrumbs'
 import Loading from '../components/common/Loading'
-import { extractFaq, hasAffiliateLinks, headingId, parseProse, plainText, readingMinutes, splitLead } from '../components/common/parseProse'
+import { extractFaq, headingId, parseProse, plainText, readingMinutes, splitLead } from '../components/common/parseProse'
 import Prose from '../components/common/Prose'
-import RichText from '../components/common/RichText'
-import { articleDisclosure } from '../content/editorial'
 import { useContent } from '../hooks/useContent'
 import { usePageMeta } from '../hooks/usePageMeta'
 import NotFound from './NotFound'
@@ -42,7 +40,6 @@ export default function Article() {
         <span>{readingMinutes(article.content)} min de lectura</span>
       </p>
       {article.image && <img className="article-cover" src={article.image} alt="" width="1280" height="720" fetchPriority="high" />}
-      {hasAffiliateLinks(article.content) && <RichText className="article-disclosure" text={articleDisclosure} />}
     </header>
     <div className="article-prose"><Prose text={lead} /></div>
     {sections.length > 2 && <nav className="article-toc" aria-labelledby="indice">

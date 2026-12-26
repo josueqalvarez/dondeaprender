@@ -6,7 +6,6 @@ const links = [
   ['Política de privacidad', 'privacidad'],
   ['Política de cookies', 'cookies'],
   ['Términos y condiciones', 'terminos'],
-  ['Aviso de afiliados', 'afiliados'],
 ]
 
 const explore = [
@@ -22,7 +21,7 @@ export default function Footer() {
       <div className="footer-about">
         <Link className="footer-brand" to="/">dondeaprender.com</Link>
         <p>Guía independiente en español para encontrar en qué lugares de internet aprender lo que te interesa, gratis o con un curso.</p>
-        <p className="footer-disclosure">Algunos enlaces del sitio pueden ser de afiliado: si compras a través de ellos, podemos recibir una comisión sin costo adicional para ti. <Link to="/informacion/afiliados">Más información sobre los enlaces de afiliado</Link>.</p>
+        <p className="footer-disclosure">Algunos enlaces del sitio pueden ser de afiliado: si compras a través de ellos, podemos recibir una comisión sin costo adicional para ti. <Link to="/informacion/sobre-nosotros">Cómo se financia el sitio</Link>.</p>
       </div>
       <nav aria-label="Explorar el sitio" className="footer-column"><h2>Explorar</h2>{explore.map(([label, to]) => <Link key={to} to={to}>{label}</Link>)}</nav>
       <nav aria-label="Enlaces de información" className="footer-column"><h2>Información</h2>{links.map(([label, slug]) => <Link key={slug} to={`/informacion/${slug}`}>{label}</Link>)}</nav>

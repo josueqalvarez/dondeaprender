@@ -76,7 +76,7 @@ Si la búsqueda pide claramente otro formato (comparativa, reseña, tutorial), d
 4. **Siguiente paso**: cómo empezar, con acciones concretas y al menos una alternativa gratuita real.
 5. **Preguntas frecuentes**: 4-6 dudas reales que el cuerpo no haya respondido ya, en 40-60 palabras cada una.
 
-El sitio añade solo el índice (con los `## `), la entradilla (`excerpt`), la firma, las fechas, el tiempo de lectura, el aviso de afiliados y los artículos relacionados. No los escribas.
+El sitio añade solo el índice (con los `## `), la entradilla (`excerpt`), la firma, las fechas, el tiempo de lectura y los artículos relacionados. No los escribas.
 
 ## Cuerpo de un top
 - Primer H2: cómo elegir, con los criterios de selección explicados y una **tabla comparativa** de todos los elementos (máximo 4 columnas).
@@ -98,7 +98,7 @@ El sitio añade solo el índice (con los `## `), la entradilla (`excerpt`), la f
 - **Un solo recuadro de curso en todo el artículo**, el del principal, y nunca antes de la mitad. En él, su enlace del cuerpo es el botón.
 - **Cierre opcional**, solo con 2 cursos o más y antes de las preguntas frecuentes: H2 "Si quieres aprender con una guía", 1-2 frases que digan cuándo compensa pagar y cuándo no, y una tabla de 3 columnas (curso con su enlace, ideal para, lo que lo diferencia). Es la única segunda aparición permitida.
 - En conjunto, los cursos ocupan como mucho un 15 % del texto.
-- Junto a cada enlace el sitio muestra "(curso)", y al principio del artículo, el aviso de afiliados. No escribas "enlace de afiliado" en el texto.
+- Junto a cada enlace el sitio muestra "(curso)". No escribas "enlace de afiliado" en el texto.
 - El texto del enlace dice lo que hay detrás ("Ver temario y precio"). Sin urgencia, escasez ni descuentos que no hayas comprobado.
 - No digas ni insinúes que alguien del sitio tomó el curso: usa "según su temario" o "lo elegimos porque". Usa "sus alumnos destacan" solo si leíste reseñas reales. No repitas como hechos las promesas de la página de venta.
 - Los precios cambian según el país: si citas uno, indica moneda y fecha. Si no es seguro, remite a la plataforma.
@@ -125,11 +125,11 @@ El sitio solo interpreta esta sintaxis. Lo demás (H1, H4, cursivas, código, HT
 - Separa cada bloque con una línea en blanco. Sin líneas en blanco entre los elementos de una lista.
 - `## ` y `### `, listas con `- ` o `1. `, `**negrita**`, tablas con `|` y recuadros con `> `.
 - Enlace normal: `[texto](/ruta/)` o `[texto](https://…)`.
-- Enlace de afiliado: `[texto](https://… "afiliado")`. La marca `"afiliado"` es **obligatoria** en todos: añade `rel="sponsored"`, la etiqueta "(curso)" y el aviso inicial. Copia la URL exactamente como la recibiste.
+- Enlace de afiliado: `[texto](https://… "afiliado")`. La marca `"afiliado"` es **obligatoria** en todos: añade `rel="sponsored"`, y la etiqueta "(curso)". Copia la URL exactamente como la recibiste.
 - Un enlace de afiliado solo en su bloque se muestra como botón. Un recuadro con botón se ve como recomendación de curso; sin botón, como resumen destacado.
 - Imagen, sola en su bloque: `![descripción](/images/articulos/archivo.webp "pie opcional")`. Solo archivos que ya existan en `public/images/articulos/`, en WebP 1280×720. La descripción cuenta lo que se ve, sin repetir la keyword.
 - Origen de las imágenes: propias o de bancos con licencia gratuita para uso comercial (Unsplash, Pexels), nunca de Google Imágenes. Abre la página de cada foto y comprueba que muestra lo que crees y su licencia. Si no está en WebP, conviértela: `ffmpeg -i foto.jpg -vf "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720" -c:v libwebp -quality 78 nombre.webp`, por debajo de 150 KB.
-- Las preguntas frecuentes van en `## Preguntas frecuentes`, con cada pregunta en `### `.
+- Las preguntas frecuentes van en `## Preguntas frecuentes`, con cada pregunta en `### `; el sitio las muestra como desplegables.
 
 Recuadro del curso principal:
 
@@ -176,7 +176,7 @@ Recuadro del curso principal:
 2. Si hay imágenes nuevas, tienen que estar desplegadas antes de publicar: el contenido de Supabase se ve al momento, los archivos no.
 3. Publica (activa la categoría solo si te lo pido; están inactivas a propósito mientras no haya cursos): `status = 'published'`, `published_at = now()`, `updated_at = now()`.
 4. Si hay imágenes nuevas, anota su origen y licencia en `docs/creditos-imagenes.md`.
-5. Si el artículo usa una plataforma de afiliados que `/informacion/afiliados` no menciona (`src/content/editorial.js`), propón el texto actualizado y aplícalo cuando lo apruebe, junto con `LAST_UPDATED`.
+5. Si el artículo usa una plataforma de afiliados que el apartado "Cómo se financia" de `/informacion/sobre-nosotros/` no menciona (`src/content/editorial.js`), propón el texto actualizado y aplícalo cuando lo apruebe, junto con `LAST_UPDATED`.
 6. Recuérdame volver a desplegar en Render: hasta entonces el artículo no está en el sitemap ni tiene HTML propio. Después del despliegue, comprueba que el HTML de su URL canónica (con barra final) contiene el título del artículo y no el de la portada.
 7. Si la categoría no tiene guía en `src/content/editorial.js`, avisa de que su página queda en `noindex`. El artículo sí se indexa.
 

@@ -41,7 +41,6 @@ export const home = {
     points: [
       { title: 'Primero, la respuesta', text: 'Cada guía resuelve la duda con la que llegas. Después te muestra dónde seguir aprendiendo, si quieres ir más lejos.' },
       { title: 'Criterios a la vista', text: 'Cuando recomendamos un curso, explicamos por qué: temario, nivel, opiniones, idioma y condiciones de la plataforma.' },
-      { title: 'Transparencia con los afiliados', text: 'Algunos enlaces a cursos son de afiliado. Lo avisamos al principio de cada artículo y nunca decide qué recomendamos. [Cómo funcionan los enlaces de afiliado](/informacion/afiliados).' },
     ],
   },
   categories: {
@@ -72,14 +71,13 @@ export const home = {
   trust: {
     title: 'Un proyecto nuevo, independiente y transparente',
     text: 'dondeaprender acaba de empezar y lo gestiona una sola persona. No tenemos acuerdos con plataformas que condicionen lo que publicamos y explicamos abiertamente cómo se financia el sitio.',
-    links: [{ label: 'Sobre dondeaprender', to: '/informacion/sobre-nosotros' }, { label: 'Aviso de afiliados', to: '/informacion/afiliados' }],
+    links: [{ label: 'Sobre dondeaprender', to: '/informacion/sobre-nosotros' }],
   },
   faq: {
     title: 'Preguntas frecuentes sobre dondeaprender',
     items: [
       { question: '¿dondeaprender vende cursos?', answer: 'No. dondeaprender no vende cursos ni imparte clases. Es una página informativa que responde dudas y señala en qué lugares de internet puedes aprender cada tema.' },
       { question: '¿Tiene algún costo usar dondeaprender?', answer: 'No. Todo el contenido del sitio es gratuito y no necesitas registrarte para leerlo.' },
-      { question: '¿Cómo se financia el sitio?', answer: 'Se financia con enlaces de afiliado: si compras un curso desde uno de esos enlaces, la plataforma puede pagarnos una comisión sin que tú pagues más. Lo avisamos al principio de cada artículo que los incluye.' },
       { question: '¿Necesito conocimientos previos para usar las guías?', answer: 'No. Las guías están pensadas para personas que empiezan desde cero y explican cada concepto clave antes de avanzar.' },
     ],
   },
@@ -253,8 +251,6 @@ export const categoryGuides = {
   },
 }
 
-// ─────────────────────────────── CURSOS ───────────────────────────────
-export const articleDisclosure = 'Este artículo contiene enlaces de afiliado: si compras un curso desde ellos, podemos recibir una comisión sin costo adicional para ti. [Cómo funcionan](/informacion/afiliados).'
 
 export const coursesPage = {
   meta: {
@@ -263,7 +259,7 @@ export const coursesPage = {
   },
   title: 'Cursos online: cómo elegir el adecuado',
   intro: 'Una guía para decidir si un curso, gratuito o de pago, encaja con tu objetivo y tu nivel. Aquí publicaremos también nuestros análisis de cursos.',
-  disclosure: 'Algunos cursos pueden incluir enlaces de afiliado: si compras desde ellos, dondeaprender puede recibir una comisión sin costo adicional para ti. [Cómo funcionan los enlaces de afiliado](/informacion/afiliados).',
+  disclosure: 'Algunos cursos pueden incluir enlaces de afiliado: si compras desde ellos, dondeaprender puede recibir una comisión sin costo adicional para ti. [Cómo se financia el sitio](/informacion/sobre-nosotros).',
   emptyCatalog: { title: 'Todavía no hay análisis de cursos publicados', text: 'Estamos preparando los primeros. Mientras tanto, usa la guía de esta página para evaluar cualquier curso que estés considerando.' },
   howTo: {
     title: 'Cómo elegir un curso online paso a paso',
@@ -326,7 +322,7 @@ export const informationPages = {
       { heading: 'Qué ofrecemos y qué no', list: ['Ofrecemos guías de inicio por tema, explicaciones de conceptos clave, análisis de cursos y artículos prácticos.', 'No vendemos cursos, no impartimos clases ni emitimos certificados.', 'No ofrecemos asesoría personalizada ni garantizamos resultados laborales o económicos.'] },
       { heading: 'Criterios editoriales', paragraphs: ['Recomendamos cursos y recursos según su utilidad para un objetivo concreto, no según la comisión que puedan generar. Evaluamos cada curso con los mismos criterios —temario, nivel, práctica, actualización, idioma y condiciones de la plataforma—, que explicamos en [cómo elegir un curso](/cursos).', 'Cuando hacemos una afirmación concreta, citamos la fuente. Si detectamos un error o un dato desactualizado, lo corregimos y actualizamos la fecha de la página.'] },
       { heading: 'Cómo elaboramos el contenido', paragraphs: ['Usamos herramientas de inteligencia artificial como apoyo para investigar y redactar. Todo el contenido se revisa antes de publicarse, se contrasta con fuentes fiables y se actualiza cuando cambia la información.'] },
-      { heading: 'Cómo se financia', paragraphs: ['El sitio es gratuito y se financia con enlaces de afiliado de plataformas de cursos: si compras desde uno de esos enlaces, la plataforma puede pagarnos una comisión sin costo adicional para ti. Lo explicamos en detalle en el [aviso de afiliados](/informacion/afiliados).'] },
+      { heading: 'Cómo se financia', paragraphs: ['El sitio es gratuito y se financia con enlaces de afiliado de plataformas de cursos, como Hotmart: si compras desde uno de esos enlaces, la plataforma puede pagarnos una comisión sin costo adicional para ti. La comisión no decide qué recomendamos ni cómo lo valoramos.'] },
       { heading: 'Quién está detrás', paragraphs: ['dondeaprender es un proyecto personal gestionado por una sola persona, sin empresa ni equipo detrás. Preferimos que el protagonismo lo tenga el contenido y que la confianza se gane con transparencia: criterios explicados, fuentes citadas y avisos claros. Puedes escribirnos a través de la página de [contacto](/informacion/contacto).'] },
     ],
   },
@@ -355,7 +351,7 @@ export const informationPages = {
       { heading: 'Qué datos tratamos', paragraphs: ['dondeaprender es un sitio informativo: no tiene registro de usuarios, no vende productos y no incluye formularios. Los datos que pueden tratarse son:'], list: ['Datos técnicos de navegación (como la dirección IP, el tipo de navegador, la página solicitada y la fecha y hora de la visita), que registran automáticamente los proveedores de alojamiento y de distribución de contenido para servir el sitio y protegerlo frente a abusos.', 'Datos técnicos que reciben los servicios externos desde los que se cargan algunos recursos del sitio, como las tipografías de Google Fonts o imágenes alojadas en servicios de terceros. Para entregar el recurso, esos servicios reciben tu dirección IP.', 'Los datos que nos facilites si nos escribes por correo electrónico (tu dirección de correo y el contenido del mensaje).'] },
       { heading: 'Para qué los usamos', list: ['Mostrar el sitio correctamente y mantener su seguridad.', 'Responder a los mensajes que nos envíes y atender tus solicitudes.', 'Cuando se active la analítica web, conocer de forma agregada cómo se usa el sitio para mejorar su contenido (ver más abajo).'], paragraphs: ['No vendemos tus datos ni los usamos para enviarte publicidad.'] },
       { heading: 'Analítica web (prevista)', paragraphs: ['Está previsto incorporar Google Analytics 4, un servicio de Google que usa cookies para medir de forma estadística las visitas. A la fecha de esta política no está activo. Antes de activarlo actualizaremos esta política y la [política de cookies](/informacion/cookies) y, cuando corresponda, te pediremos tu consentimiento.'] },
-      { heading: 'Enlaces a otras plataformas y enlaces de afiliado', paragraphs: ['El sitio enlaza a plataformas de cursos y otros sitios externos. Algunos enlaces podrán ser de afiliado. Al hacer clic, sales de dondeaprender y la plataforma de destino puede tratar tus datos y usar sus propias cookies para, entre otras cosas, registrar que llegaste desde nuestro enlace. Ese tratamiento se rige por la política de privacidad de cada plataforma. Más información en el [aviso de afiliados](/informacion/afiliados).'] },
+      { heading: 'Enlaces a otras plataformas y enlaces de afiliado', paragraphs: ['El sitio enlaza a plataformas de cursos y otros sitios externos. Algunos enlaces podrán ser de afiliado. Al hacer clic, sales de dondeaprender y la plataforma de destino puede tratar tus datos y usar sus propias cookies para, entre otras cosas, registrar que llegaste desde nuestro enlace. Ese tratamiento se rige por la política de privacidad de cada plataforma. Más información en el apartado «Cómo se financia» de [Sobre dondeaprender](/informacion/sobre-nosotros).'] },
       { heading: 'Con quién se comparten', paragraphs: ['Solo con los proveedores necesarios para que el sitio funcione (alojamiento, distribución de contenido, tipografías y, en el futuro, analítica). Algunos de estos proveedores están ubicados fuera del Perú, por lo que los datos técnicos pueden tratarse en otros países, como Estados Unidos. Elegimos proveedores reconocidos que publican sus compromisos de privacidad y seguridad.', 'No comunicamos tus datos a otros terceros, salvo obligación legal.'] },
       { heading: 'Cuánto tiempo los conservamos', paragraphs: ['Los correos que nos envíes se conservan el tiempo necesario para atender tu consulta y, después, solo mientras pueda ser necesario para responder a posibles reclamaciones. Los registros técnicos se conservan según las políticas de cada proveedor.'] },
       { heading: 'Tus derechos', paragraphs: ['Puedes ejercer tus derechos de acceso, rectificación, cancelación (supresión) y oposición, así como los demás que reconozca la normativa vigente, escribiendo a [contacto@dondeaprender.com](mailto:contacto@dondeaprender.com) e indicando qué derecho quieres ejercer. Podremos pedirte la información mínima necesaria para verificar tu identidad.', 'Si consideras que no hemos atendido adecuadamente tu solicitud, puedes presentar una reclamación ante la Autoridad Nacional de Protección de Datos Personales del Perú, adscrita al Ministerio de Justicia y Derechos Humanos.'] },
@@ -374,7 +370,7 @@ export const informationPages = {
       { heading: 'Qué usa dondeaprender actualmente', paragraphs: ['A la fecha de esta política, dondeaprender no instala cookies propias de analítica ni de publicidad. Solo usa el almacenamiento local de tu navegador para recordar tu preferencia de apariencia:'], list: ['dondeaprender-theme (almacenamiento local): guarda si prefieres el modo claro o el modo oscuro. Se crea solo cuando cambias el tema, permanece en tu dispositivo hasta que lo borras y no se envía a ningún servidor.'] },
       { heading: 'Recursos de terceros', paragraphs: ['Algunos recursos del sitio, como las tipografías de Google Fonts o imágenes alojadas en servicios externos, se cargan desde servidores de terceros, que reciben datos técnicos como tu dirección IP para poder entregarlos. Puedes consultar el tratamiento que hacen en sus respectivas políticas de privacidad.'] },
       { heading: 'Cookies de analítica (previstas)', paragraphs: ['Está previsto incorporar Google Analytics 4 para medir de forma estadística el uso del sitio. Cuando se active, usará cookies propias como las siguientes, según la documentación de Google:'], list: ['_ga: distingue a los usuarios. Duración predeterminada: 2 años.', '_ga_<identificador>: mantiene el estado de la sesión. Duración predeterminada: 2 años.'], paragraphsAfter: ['Antes de activarlas actualizaremos esta política y, cuando corresponda, te pediremos tu consentimiento mediante un aviso que te permitirá aceptarlas o rechazarlas. Fuente: [Google Analytics: uso de cookies](https://support.google.com/analytics/answer/11397207?hl=es).'] },
-      { heading: 'Cookies de plataformas de afiliados', paragraphs: ['Si haces clic en un enlace de afiliado, la plataforma de destino puede instalar sus propias cookies en su dominio para registrar que llegaste desde dondeaprender y, si compras, asignarnos la comisión. Esas cookies no las controla dondeaprender y se rigen por las políticas de cada plataforma. Más información en el [aviso de afiliados](/informacion/afiliados).'] },
+      { heading: 'Cookies de plataformas de afiliados', paragraphs: ['Si haces clic en un enlace de afiliado, la plataforma de destino puede instalar sus propias cookies en su dominio para registrar que llegaste desde dondeaprender y, si compras, asignarnos la comisión. Esas cookies no las controla dondeaprender y se rigen por las políticas de cada plataforma. Más información en el apartado «Cómo se financia» de [Sobre dondeaprender](/informacion/sobre-nosotros).'] },
       { heading: 'Cómo gestionar las cookies', paragraphs: ['Puedes ver, bloquear o eliminar las cookies y el almacenamiento local desde la configuración de tu navegador. Si borras los datos del sitio, se perderá tu preferencia de tema. Bloquear las cookies de terceros puede impedir que las plataformas registren las visitas procedentes de enlaces de afiliado, sin afectar al uso de dondeaprender.'] },
     ],
   },
@@ -387,28 +383,12 @@ export const informationPages = {
     sections: [
       { heading: 'Sobre el sitio', paragraphs: ['dondeaprender.com es un sitio informativo gratuito, gestionado como proyecto personal, que informa sobre lugares de internet donde aprender distintos temas. No es una institución educativa ni vende cursos.'] },
       { heading: 'Carácter informativo del contenido', paragraphs: ['El contenido tiene fines exclusivamente informativos y orientativos. Procuramos que sea correcto y esté actualizado, pero no garantizamos que esté libre de errores ni que se ajuste a tu situación particular. No constituye asesoramiento profesional, académico, laboral ni financiero.', 'Los precios, condiciones, temarios y características de los cursos los fija cada plataforma y pueden cambiar en cualquier momento. Comprueba siempre la información en la plataforma antes de inscribirte o pagar.'] },
-      { heading: 'Enlaces a sitios de terceros', paragraphs: ['El sitio contiene enlaces a plataformas y sitios externos, algunos de ellos de afiliado. dondeaprender no controla esos sitios y no es responsable de su contenido, sus productos, sus condiciones de compra ni sus políticas de privacidad. Cualquier compra o relación que establezcas con una plataforma es exclusivamente entre tú y esa plataforma. Consulta el [aviso de afiliados](/informacion/afiliados).'] },
+      { heading: 'Enlaces a sitios de terceros', paragraphs: ['El sitio contiene enlaces a plataformas y sitios externos, algunos de ellos de afiliado. dondeaprender no controla esos sitios y no es responsable de su contenido, sus productos, sus condiciones de compra ni sus políticas de privacidad. Cualquier compra o relación que establezcas con una plataforma es exclusivamente entre tú y esa plataforma. Consulta el apartado «Cómo se financia» de [Sobre dondeaprender](/informacion/sobre-nosotros).'] },
       { heading: 'Propiedad del contenido', paragraphs: ['Los textos, ilustraciones y elementos de diseño propios de dondeaprender están protegidos por la normativa de propiedad intelectual. Puedes citar fragmentos breves con enlace a la página original. No está permitido reproducir, copiar de forma masiva o redistribuir el contenido sin autorización.', 'Las marcas y nombres de plataformas o productos de terceros que se mencionan pertenecen a sus respectivos titulares y se usan solo con fines descriptivos. Su mención no implica ninguna relación, patrocinio o respaldo, salvo que se indique expresamente.'] },
       { heading: 'Uso adecuado', paragraphs: ['Te comprometes a usar el sitio de forma lícita y a no realizar acciones que puedan dañarlo, sobrecargarlo o impedir su uso por otras personas, como el acceso automatizado abusivo o los intentos de vulnerar su seguridad.'] },
       { heading: 'Limitación de responsabilidad', paragraphs: ['En la medida en que lo permita la ley, dondeaprender no será responsable de los daños derivados del uso del sitio o de las decisiones tomadas a partir de su contenido, ni de las interrupciones o errores técnicos que puedan producirse. Tampoco garantiza resultados académicos, laborales o económicos por seguir sus recomendaciones.'] },
       { heading: 'Cambios en los términos', paragraphs: ['Podemos modificar estos términos para adaptarlos a cambios en el sitio o en la normativa. La versión vigente es siempre la publicada en esta página, con su fecha de última actualización.'] },
       { heading: 'Legislación aplicable y contacto', paragraphs: ['Estos términos se rigen por la legislación de la República del Perú. Para cualquier consulta, escríbenos a [contacto@dondeaprender.com](mailto:contacto@dondeaprender.com).'] },
-    ],
-  },
-  afiliados: {
-    label: 'Aviso de afiliados',
-    legal: true,
-    meta: { title: 'Aviso de afiliados', description: 'Qué es un enlace de afiliado, cómo puede recibir dondeaprender una comisión sin costo adicional para ti, qué plataformas usamos y cómo protegemos la independencia editorial.' },
-    title: 'Aviso de afiliados',
-    intro: 'dondeaprender se financia mediante enlaces de afiliado. Queremos que sepas exactamente qué significa, cómo te afecta y cómo cuidamos que no influya en nuestras recomendaciones.',
-    sections: [
-      { heading: 'Qué es un enlace de afiliado', paragraphs: ['Un enlace de afiliado es un enlace a un producto —en nuestro caso, cursos online— que permite a la plataforma saber que llegaste desde dondeaprender. Si compras después de hacer clic, la plataforma puede pagarnos una comisión por haberte recomendado el curso.'] },
-      { heading: '¿Pagas más por usarlo?', paragraphs: ['No. La comisión la paga la plataforma o el creador del curso y no se suma a tu precio. Un mismo curso puede tener ofertas distintas según la página de venta, así que revisa el precio final antes de pagar.'] },
-      { heading: 'Situación actual', paragraphs: ['Desde el 25 de diciembre de 2026, dondeaprender tiene enlaces de afiliado activos de Hotmart en algunos artículos.'] },
-      { heading: 'Plataformas que usamos', paragraphs: ['Usamos Hotmart, una plataforma de productos digitales que permite a los afiliados promocionar cursos de distintos creadores. También podríamos solicitar la incorporación a los programas de afiliados de otras plataformas de cursos que, según su documentación oficial, tienen programas activos, como Coursera y Domestika.', 'Mencionar estas plataformas no implica ninguna alianza, patrocinio ni respaldo por su parte. Esta lista se actualizará cuando haya acuerdos activos.'] },
-      { heading: 'Cómo identificamos los enlaces de afiliado', list: ['Los artículos que incluyen este tipo de enlaces muestran, al principio y antes del primero, un aviso breve con un enlace a esta página.', 'Junto a cada uno de esos enlaces indicamos que lleva a un curso.', 'Técnicamente, los enlaces de afiliado llevan el atributo rel="sponsored", como recomienda Google para los enlaces con compensación económica.'] },
-      { heading: 'Independencia editorial', list: ['La comisión no determina qué cursos analizamos ni la valoración que reciben.', 'Usamos los mismos criterios para cursos con y sin enlace de afiliado, y los explicamos en [cómo elegir un curso](/cursos).', 'Recomendamos recursos gratuitos cuando son la mejor opción para un objetivo, aunque no generen ningún ingreso.', 'No publicaremos contenido patrocinado sin identificarlo claramente como tal.'] },
-      { heading: 'Preguntas o dudas', paragraphs: ['Si tienes cualquier duda sobre cómo funcionan nuestros enlaces de afiliado, escríbenos a [contacto@dondeaprender.com](mailto:contacto@dondeaprender.com).'] },
     ],
   },
 }
