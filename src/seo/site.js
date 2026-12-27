@@ -8,6 +8,7 @@ export const SITE_LOCALE = 'es_ES'
 export const SITE_LANGUAGE = 'es'
 export const SITE_DESCRIPTION = 'Guía independiente en español para encontrar en qué lugares de internet aprender lo que te interesa: guías, recursos gratuitos y cursos online.'
 export const CONTACT_EMAIL = 'contacto@dondeaprender.com'
+export const INSTAGRAM_URL = 'https://www.instagram.com/donde_aprender/'
 export const DEFAULT_OG_IMAGE = '/images/og/dondeaprender-og.png'
 export const LOGO_URL = '/images/marca/dondeaprender-logo.png'
 

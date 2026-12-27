@@ -128,6 +128,7 @@ El sitio solo interpreta esta sintaxis. Lo demás (H1, H4, cursivas, código, HT
 - Enlace de afiliado: `[texto](https://… "afiliado")`. La marca `"afiliado"` es **obligatoria** en todos: añade `rel="sponsored"`, y la etiqueta "(curso)". Copia la URL exactamente como la recibiste.
 - Un enlace de afiliado solo en su bloque se muestra como botón. Un recuadro con botón se ve como recomendación de curso; sin botón, como resumen destacado.
 - Imagen, sola en su bloque: `![descripción](/images/articulos/archivo.webp "pie opcional")`. Solo archivos que ya existan en `public/images/articulos/`, en WebP 1280×720. La descripción cuenta lo que se ve, sin repetir la keyword.
+- Video vertical de YouTube, solo en su bloque: `![título](https://youtu.be/ID "https://www.instagram.com/reel/…/")`. La segunda dirección es opcional y añade el botón "Ver en Instagram". Va tras la respuesta inicial, antes del primer `## `.
 - Origen de las imágenes: propias o de bancos con licencia gratuita para uso comercial (Unsplash, Pexels), nunca de Google Imágenes. Abre la página de cada foto y comprueba que muestra lo que crees y su licencia. Si no está en WebP, conviértela: `ffmpeg -i foto.jpg -vf "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720" -c:v libwebp -quality 78 nombre.webp`, por debajo de 150 KB.
 - Las preguntas frecuentes van en `## Preguntas frecuentes`, con cada pregunta en `### `; el sitio las muestra como desplegables.
 

@@ -139,6 +139,13 @@ test('los artículos admiten imágenes propias, anclas y respuesta inicial', () 
   assert.equal(readingMinutes(null), 1)
 })
 
+test('los artículos admiten videos de YouTube con enlace opcional a Instagram', () => {
+  assert.deepEqual(parseProse('![Título](https://youtu.be/uCd4-_Dqo4 "https://www.instagram.com/reel/abc/")\n\n![Título](https://youtu.be/uCd4)'), [
+    { type: 'video', title: 'Título', id: 'uCd4-_Dqo4', instagram: 'https://www.instagram.com/reel/abc/' }, { type: 'video', title: 'Título', id: 'uCd4', instagram: undefined },
+  ])
+  assert.equal(parseProse('![Título](https://otro.com/uCd4)')[0].type, 'p')
+})
+
 test('las preguntas frecuentes del artículo se extraen solo de su sección', () => {
   assert.deepEqual(extractFaq('## Otra\n\n### No\n\nx\n\n## Preguntas frecuentes sobre X\n\n### ¿Sí?\n\nUno [dos](/a).\n\nTres.\n\n## Fin\n\n### No\n\nx'), [{ question: '¿Sí?', answer: 'Uno dos. Tres.' }])
   assert.deepEqual(extractFaq(undefined), [])

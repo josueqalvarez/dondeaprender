@@ -63,6 +63,21 @@ Descargadas el 25 de diciembre de 2026, recortadas a 1280×720 y convertidas a W
 | `cajas-con-flores-eternas.webp` | Caja con rosas | @nathanfr | https://unsplash.com/photos/EPDJv908ywI |
 | `decoracion-con-globos.webp` | Arco de globos | @happyfilms | https://unsplash.com/photos/wrcGYRgGzmw |
 
+### Artículo «¿Qué pasa cuando estudias a doble velocidad?»
+
+Fotos descargadas el 27 de diciembre de 2026, recortadas a 1280×720 y convertidas a WebP. Dominio público o [CC0](https://creativecommons.org/publicdomain/zero/1.0/): uso gratuito, también comercial, sin atribución obligatoria.
+
+| Archivo en `public/images/articulos/` | Contenido | Autor | Origen |
+|---|---|---|---|
+| `estudiar-a-doble-velocidad.webp` | Joven con portátil y bolígrafo (portada) | Tran Mau Tri Tam | https://stocksnap.io/photo/laptop-apple-DT4AR42MPF |
+| `pausa-para-recordar.webp` | Mujer con una taza junto a la ventana | Kristin Hardwick | https://stocksnap.io/photo/woman-cup-7JTOLHNSDI |
+| `responder-un-examen.webp` | Manos que escriben un examen | UNSomalia | https://www.flickr.com/photos/unsom/27407843427/ |
+| `explicar-con-tus-palabras.webp` | Manos que escriben en un cuaderno | Cathryn Lavery | https://stocksnap.io/photo/journal-notepad-DPKNIIN5X3 |
+| `escribir-preguntas.webp` | Persona que escribe en el césped | Negative Space | https://stocksnap.io/photo/writing-writer-9QEVP5YHO3 |
+| `aprender-en-linea-en-casa.webp` | Dos personas con tableta y portátil | Rawpixel Ltd | https://www.flickr.com/photos/147875007@N03/32851415932 |
+
+Ilustraciones y gráficos creados para el proyecto (propiedad de dondeaprender): `mesa-y-cajon-de-la-memoria.webp`, `palabras-por-minuto-a-doble-velocidad.webp`, `juntar-ideas-en-una-imagen.webp`, `resultados-ucla-por-velocidad.webp`, `releer-o-recordar-sin-mirar.webp`, `que-velocidad-usar.webp`, `veinte-minutos-de-estudio.webp`, `tarjeta-de-repaso.webp` y `calendario-de-repaso.webp`.
+
 ## Cómo regenerar las imágenes Open Graph
 
 1. `python3 scripts/og/generar-og.py <carpeta>` genera una plantilla HTML por imagen (usa las ilustraciones SVG y las tipografías del sitio).

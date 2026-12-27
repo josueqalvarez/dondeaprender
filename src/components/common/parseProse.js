@@ -4,6 +4,7 @@
  */
 export const INLINE_PATTERN = /\*\*(.+?)\*\*|\[([^\]]+)\]\(([^)\s]+)(?: "(afiliado)")?\)/g
 const IMAGE = /^!\[([^\]]+)\]\((\/[^)\s]+)(?: "([^"]+)")?\)$/
+const VIDEO = /^!\[([^\]]+)\]\(https:\/\/youtu\.be\/([\w-]+)(?: "(https:\/\/www\.instagram\.com\/[^"\s]+)")?\)$/
 const CTA = /^\[([^\]]+)\]\(([^)\s]+) "afiliado"\)$/
 
 /** Texto sin negritas ni enlaces, útil para metadatos y JSON-LD. */
@@ -36,6 +37,8 @@ function parseBlock(block) {
   if (cta) return { type: 'cta', label: cta[1], href: cta[2] }
   const image = block.match(IMAGE)
   if (image) return { type: 'image', alt: image[1], src: image[2], caption: image[3] }
+  const video = block.match(VIDEO)
+  if (video) return { type: 'video', title: video[1], id: video[2], instagram: video[3] }
   const lines = block.split(/\r?\n/)
   if (lines.every((line) => line.startsWith('- '))) return { type: 'ul', items: lines.map((line) => line.slice(2)) }
   if (lines.every((line) => /^\d+\. /.test(line))) return { type: 'ol', items: lines.map((line) => line.replace(/^\d+\. /, '')) }

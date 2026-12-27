@@ -219,6 +219,8 @@ main { flex: 1; }
 .article-prose small { color: var(--secondary); font-size: 12px; }
 .article-prose figure { margin: 24px 0; }
 .article-prose figcaption { margin-top: 8px; color: var(--secondary); font-size: 13px; }
+.article-prose .article-video { display: grid; justify-items: center; gap: 14px; }
+.article-video iframe { width: min(100%, 340px); aspect-ratio: 9 / 16; border: 0; border-radius: 10px; }
 .article-prose aside :is(p, li) { font-size: 15px; line-height: 1.65; }
 .article-prose p + p, .article-prose ul + p, .article-prose ol + p, .information-page p + p { margin-top: 16px; }
 .article-prose a:not(.button) { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }

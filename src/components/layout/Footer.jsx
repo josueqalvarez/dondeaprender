@@ -1,4 +1,5 @@
 import Link from '../common/Link'
+import { INSTAGRAM_URL } from '../../seo/site'
 
 const links = [
   ['Sobre nosotros', 'sobre-nosotros'],
@@ -28,6 +29,7 @@ export default function Footer() {
     </div>
     <div className="container footer-inner">
       <p>© {new Date().getFullYear()} dondeaprender. Todos los derechos reservados.</p>
+      <p><a href={INSTAGRAM_URL} target="_blank" rel="me noopener noreferrer">Instagram: @donde_aprender</a></p>
       <p><a href="mailto:contacto@dondeaprender.com">contacto@dondeaprender.com</a></p>
     </div>
   </footer>

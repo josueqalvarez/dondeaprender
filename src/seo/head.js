@@ -1,11 +1,11 @@
-import { absoluteUrl, canonicalUrl, DEFAULT_OG_IMAGE, LOGO_URL, SITE_DESCRIPTION, SITE_DOMAIN, SITE_LANGUAGE, SITE_NAME, SITE_URL, CONTACT_EMAIL } from './site.js'
+import { absoluteUrl, canonicalUrl, DEFAULT_OG_IMAGE, INSTAGRAM_URL, LOGO_URL, SITE_DESCRIPTION, SITE_DOMAIN, SITE_LANGUAGE, SITE_NAME, SITE_URL, CONTACT_EMAIL } from './site.js'
 
 export const ORGANIZATION_ID = `${SITE_URL}/#organization`
 export const WEBSITE_ID = `${SITE_URL}/#website`
 
 export const DEFAULT_DESCRIPTION = SITE_DESCRIPTION
 
-/** Nodo Organization: solo datos visibles y verificables en el sitio (sin sameAs mientras no existan redes). */
+/** Nodo Organization: solo datos visibles y verificables en el sitio. */
 export function organizationNode() {
   return {
     '@type': 'Organization',
@@ -15,6 +15,7 @@ export function organizationNode() {
     url: `${SITE_URL}/`,
     logo: { '@type': 'ImageObject', url: absoluteUrl(LOGO_URL), width: 512, height: 512 },
     email: CONTACT_EMAIL,
+    sameAs: [INSTAGRAM_URL],
     description: SITE_DESCRIPTION,
   }
 }
