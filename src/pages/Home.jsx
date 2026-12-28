@@ -30,15 +30,7 @@ export default function Home() {
       <Illustration image={images.inicio} priority className="hero-illustration" />
     </div></section>
 
-    <section className="section" aria-labelledby="que-es"><div className="container">
-      <div className="lead-block"><h2 id="que-es">{home.about.title}</h2><p>{home.about.text}</p></div>
-      <ul className="feature-grid feature-grid-2">{home.about.points.map((point, index) => {
-        const Icon = pointIcons[index]
-        return <li className="feature-card" key={point.title}><span className="category-icon"><Icon size={22} aria-hidden="true" /></span><h3>{point.title}</h3><RichText text={point.text} /></li>
-      })}</ul>
-    </div></section>
-
-    {categories.length > 0 && <section className="section section-muted" id="categorias"><div className="container">
+    {categories.length > 0 && <section className="section" id="categorias"><div className="container">
       <SectionHeading title={home.categories.title} description={home.categories.description} to="/categorias" linkText="Ver todos los temas" />
       <div className="category-grid">{categories.map((category) => {
         const guide = categoryGuides[category.slug]
@@ -49,6 +41,14 @@ export default function Home() {
         </Link>
       })}</div>
     </div></section>}
+
+    <section className="section section-muted" aria-labelledby="que-es"><div className="container">
+      <div className="lead-block"><h2 id="que-es">{home.about.title}</h2><p>{home.about.text}</p></div>
+      <ul className="feature-grid feature-grid-2">{home.about.points.map((point, index) => {
+        const Icon = pointIcons[index]
+        return <li className="feature-card" key={point.title}><span className="category-icon"><Icon size={22} aria-hidden="true" /></span><h3>{point.title}</h3><RichText text={point.text} /></li>
+      })}</ul>
+    </div></section>
 
     <section className="section" aria-labelledby="como-usar"><div className="container">
       <div className="section-heading"><div><h2 id="como-usar">{home.steps.title}</h2><p>{home.steps.description}</p></div></div>
