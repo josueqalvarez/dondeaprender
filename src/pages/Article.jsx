@@ -1,9 +1,10 @@
 import { useParams } from 'react-router-dom'
 import Link from '../components/common/Link'
 import ArticleCard, { formatDate } from '../components/blog/ArticleCard'
+import ArticleToc from '../components/blog/ArticleToc'
 import Breadcrumbs from '../components/common/Breadcrumbs'
 import Loading from '../components/common/Loading'
-import { extractFaq, headingId, parseProse, plainText, readingMinutes, splitLead } from '../components/common/parseProse'
+import { extractFaq, parseProse, plainText, readingMinutes, splitLead } from '../components/common/parseProse'
 import Prose from '../components/common/Prose'
 import { useContent } from '../hooks/useContent'
 import { usePageMeta } from '../hooks/usePageMeta'
@@ -42,10 +43,7 @@ export default function Article() {
       {article.image && <img className="article-cover" src={article.image} alt="" width="1280" height="720" fetchPriority="high" />}
     </header>
     <div className="article-prose"><Prose text={lead} /></div>
-    {sections.length > 2 && <nav className="article-toc" aria-labelledby="indice">
-      <h2 id="indice">En este artículo</h2>
-      <ul>{sections.map((title) => <li key={title}><a href={`#${headingId(title)}`}>{title}</a></li>)}</ul>
-    </nav>}
+    {sections.length > 2 && <ArticleToc sections={sections} />}
     <div className="article-prose"><Prose text={body} /></div>
     {related.length > 0 && <section className="article-related" aria-labelledby="relacionados">
       <h2 id="relacionados">Sigue leyendo</h2>

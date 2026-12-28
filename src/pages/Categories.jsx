@@ -21,7 +21,7 @@ export default function Categories() {
         <Illustration image={images.categorias} priority className="hero-illustration" />
       </div>
       {!categories.length && <EmptyState heading="h2" {...categoriesPage.empty} />}
-      <div className="article-grid blog-grid">{categories.map((category) => {
+      <div className="course-grid">{categories.map((category) => {
         const guide = categoryGuides[category.slug]
         return <article className="article-card" key={category.slug}>
           {(guide || category.image) && <Link to={`/categoria/${category.slug}`} tabIndex={-1} aria-hidden="true" className="card-illustration">
