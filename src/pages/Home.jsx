@@ -30,16 +30,6 @@ export default function Home() {
       <Illustration image={images.inicio} priority className="hero-illustration" />
     </div></section>
 
-    <section className="section section-muted" aria-labelledby="donde-aprender"><div className="container">
-      <div className="lead-block"><h2 id="donde-aprender">{home.places.title}</h2><p>{home.places.text}</p></div>
-      <div className="table-wrap"><table className="compare-table">
-        <caption>{home.places.caption}</caption>
-        <thead><tr>{home.places.headers.map((header) => <th scope="col" key={header}>{header}</th>)}</tr></thead>
-        <tbody>{home.places.rows.map(([goal, place, detail]) => <tr key={goal}><th scope="row">{goal}</th><RichText as="td" text={place} /><RichText as="td" text={detail} /></tr>)}</tbody>
-      </table></div>
-      <p className="source-note">{home.places.note}</p>
-    </div></section>
-
     {categories.length > 0 && <section className="section" id="categorias"><div className="container">
       <SectionHeading title={home.categories.title} description={home.categories.description} to="/categorias" linkText="Ver todos los temas" />
       <div className="category-grid">{categories.map((category) => {

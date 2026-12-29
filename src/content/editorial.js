@@ -49,22 +49,6 @@ export const home = {
     primary: { label: 'Leer las guías', to: '/blog' },
     secondary: { label: 'Cómo elegir un curso', to: '/cursos' },
   },
-  places: {
-    title: 'Dónde aprender según lo que buscas',
-    text: 'Sitios para empezar hoy. Todos se pueden usar gratis, salvo los talleres presenciales, que tienen su propio precio.',
-    caption: 'Dónde aprender según tu objetivo',
-    headers: ['Quieres…', 'Dónde aprender', 'Qué encontrarás'],
-    rows: [
-      ['Reforzar materias del colegio', '[Khan Academy](https://es.khanacademy.org/)', 'Lecciones y ejercicios de matemáticas, ciencias y otras materias, en español.'],
-      ['Mejorar tu perfil laboral en el Perú', '[Capacíta-T](https://capacitacionlaboral.trabajo.gob.pe/)', 'Más de 200 cursos virtuales del Ministerio de Trabajo, con certificado gratuito si apruebas. Compara [siete sitios con certificado gratis](/blog/cursos-gratis-con-certificado-peru/).'],
-      ['Aprender un oficio o emprender', '[Capacítate para el empleo](https://capacitateparaelempleo.org/)', 'Cursos en línea de la Fundación Carlos Slim. Compleméntalos con nuestra [guía para emprender](/categoria/emprendimiento).'],
-      ['Empezar un idioma', '[Duolingo](https://es.duolingo.com/)', 'Lecciones cortas en forma de juego, útiles para crear el hábito.'],
-      ['Entender la inteligencia artificial', '[Elements of AI](https://www.elementsofai.com/es)', 'Curso introductorio de la Universidad de Helsinki, sin programar. Mira también nuestra [guía de IA](/categoria/inteligencia-artificial).'],
-      ['Crear páginas web', '[MDN](https://developer.mozilla.org/es/docs/Learn_web_development)', 'Ruta de HTML, CSS y JavaScript, con parte del contenido en español. Antes, lee nuestra [guía de programación](/categoria/programacion).'],
-      ['Tomar clases de arte en Lima', '[MALI Educación](https://educacion.mali.pe/)', 'Talleres del Museo de Arte de Lima. Revisa sede, horario y precio en su web.'],
-    ],
-    note: 'Enlaces consultados el 27 de diciembre de 2026. Ninguno es de afiliado.',
-  },
   about: {
     title: '¿Qué es dondeaprender?',
     text: 'dondeaprender es una página informativa sobre los lugares de internet donde puedes aprender distintos temas. No vendemos cursos ni damos clases: resolvemos tus dudas con guías claras y te mostramos dónde seguir, desde recursos gratuitos hasta cursos online.',

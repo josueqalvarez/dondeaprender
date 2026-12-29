@@ -57,13 +57,9 @@ test('cada guía de categoría tiene los bloques que muestra la página y sus im
   }
 })
 
-test('la portada responde a «dónde aprender» con sitios enlazados', () => {
+test('la portada apunta a «dónde aprender» sin pasarse de largo', () => {
   assert.match(home.meta.title, /^Dónde aprender/)
   assert.ok(home.meta.title.length <= 60 && home.meta.description.length <= 160)
-  for (const row of home.places.rows) {
-    assert.equal(row.length, home.places.headers.length)
-    assert.match(row[1], /^\[[^\]]+\]\(https:\/\/[^)]+\)$/)
-  }
 })
 
 test('las URLs canónicas usan HTTPS, dominio principal y barra final', () => {
