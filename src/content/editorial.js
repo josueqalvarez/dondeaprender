@@ -39,15 +39,31 @@ export const ogImages = {
 // ─────────────────────────────── INICIO ───────────────────────────────
 export const home = {
   meta: {
-    title: 'dondeaprender: dónde aprender en internet lo que quieras',
-    description: 'Encuentra en qué lugares de internet aprender lo que te interesa: ideas, guías paso a paso, recursos gratuitos y cursos online. Guía independiente en español.',
+    title: 'Dónde aprender gratis o con cursos online | dondeaprender',
+    description: '¿Dónde aprender lo que te interesa? Sitios gratuitos según tu objetivo: estudios, trabajo, idiomas, IA o emprender, con opciones del Perú y guías para empezar.',
   },
   hero: {
     eyebrow: 'Guía independiente en español',
-    title: 'Descubre dónde aprender en internet lo que te interesa',
+    title: 'Dónde aprender en internet lo que te interesa',
     text: 'Un oficio creativo, una habilidad para tu trabajo o un tema que te da curiosidad: te contamos qué necesitas saber, cómo empezar y en qué lugares de internet puedes aprenderlo.',
     primary: { label: 'Leer las guías', to: '/blog' },
     secondary: { label: 'Cómo elegir un curso', to: '/cursos' },
+  },
+  places: {
+    title: 'Dónde aprender según lo que buscas',
+    text: 'Sitios para empezar hoy. Todos se pueden usar gratis, salvo los talleres presenciales, que tienen su propio precio.',
+    caption: 'Dónde aprender según tu objetivo',
+    headers: ['Quieres…', 'Dónde aprender', 'Qué encontrarás'],
+    rows: [
+      ['Reforzar materias del colegio', '[Khan Academy](https://es.khanacademy.org/)', 'Lecciones y ejercicios de matemáticas, ciencias y otras materias, en español.'],
+      ['Mejorar tu perfil laboral en el Perú', '[Capacíta-T](https://capacitacionlaboral.trabajo.gob.pe/)', 'Más de 200 cursos virtuales del Ministerio de Trabajo, con certificado gratuito si apruebas. Compara [siete sitios con certificado gratis](/blog/cursos-gratis-con-certificado-peru/).'],
+      ['Aprender un oficio o emprender', '[Capacítate para el empleo](https://capacitateparaelempleo.org/)', 'Cursos en línea de la Fundación Carlos Slim. Compleméntalos con nuestra [guía para emprender](/categoria/emprendimiento).'],
+      ['Empezar un idioma', '[Duolingo](https://es.duolingo.com/)', 'Lecciones cortas en forma de juego, útiles para crear el hábito.'],
+      ['Entender la inteligencia artificial', '[Elements of AI](https://www.elementsofai.com/es)', 'Curso introductorio de la Universidad de Helsinki, sin programar. Mira también nuestra [guía de IA](/categoria/inteligencia-artificial).'],
+      ['Crear páginas web', '[MDN](https://developer.mozilla.org/es/docs/Learn_web_development)', 'Ruta de HTML, CSS y JavaScript, con parte del contenido en español. Antes, lee nuestra [guía de programación](/categoria/programacion).'],
+      ['Tomar clases de arte en Lima', '[MALI Educación](https://educacion.mali.pe/)', 'Talleres del Museo de Arte de Lima. Revisa sede, horario y precio en su web.'],
+    ],
+    note: 'Enlaces consultados el 27 de diciembre de 2026. Ninguno es de afiliado.',
   },
   about: {
     title: '¿Qué es dondeaprender?',
@@ -90,6 +106,8 @@ export const home = {
   faq: {
     title: 'Preguntas frecuentes sobre dondeaprender',
     items: [
+      { question: '¿Dónde puedo aprender gratis por internet?', answer: 'Depende de tu objetivo. Khan Academy sirve para materias escolares; Capacítate para el empleo, para oficios y negocios; Duolingo, para idiomas; Elements of AI, para inteligencia artificial, y MDN, para crear páginas web. Todos permiten empezar sin pagar.' },
+      { question: '¿Dónde estudiar gratis con certificado en el Perú?', answer: 'En Capacíta-T, la plataforma virtual del Ministerio de Trabajo y Promoción del Empleo. Ofrece más de 200 cursos, y tanto la formación como el certificado son gratuitos. Debes crear una cuenta y aprobar el curso.' },
       { question: '¿dondeaprender vende cursos?', answer: 'No. dondeaprender no vende cursos ni imparte clases. Es una página informativa que responde dudas y señala en qué lugares de internet puedes aprender cada tema.' },
       { question: '¿Tiene algún costo usar dondeaprender?', answer: 'No. Todo el contenido del sitio es gratuito y no necesitas registrarte para leerlo.' },
       { question: '¿Necesito conocimientos previos para usar las guías?', answer: 'No. Las guías están pensadas para personas que empiezan desde cero y explican cada concepto clave antes de avanzar.' },

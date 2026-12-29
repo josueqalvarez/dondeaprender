@@ -255,7 +255,7 @@ main { flex: 1; }
 .editorial-section h2:not(:first-child) { margin-top: 44px; }
 .editorial-section p { font-size: 15px; line-height: 1.8; }
 .editorial-section p + p { margin-top: 14px; }
-.editorial-section a:not(.button), .lead-block a, .feature-card a, .step-card a, .source-note a, .disclosure-note a, .information-page a:not(.button), .footer-disclosure a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+.editorial-section a:not(.button), .lead-block a, .feature-card a, .step-card a, .source-note a, .compare-table a, .disclosure-note a, .information-page a:not(.button), .footer-disclosure a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
 .feature-grid, .steps-grid, .resource-list, .check-list { list-style: none; margin: 0; padding: 0; }
 .feature-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 .feature-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -343,6 +343,7 @@ main { flex: 1; }
   .hero-grid, .hero-grid-compact { grid-template-columns: 1fr; }
   .hero-grid .hero-illustration { max-width: 460px; justify-self: start; }
   .feature-grid, .concept-grid, .steps-grid, .steps-grid-4 { grid-template-columns: 1fr; gap: 16px; }
+  .compare-table th, .compare-table td { padding: 12px 10px; }
   .trust-band { grid-template-columns: 1fr; }
   .trust-links { grid-column: auto; }
   .footer-top { grid-template-columns: 1fr 1fr; gap: 28px; }

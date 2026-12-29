@@ -1,4 +1,4 @@
-import { absoluteUrl, canonicalUrl, DEFAULT_OG_IMAGE, INSTAGRAM_URL, LOGO_URL, SITE_DESCRIPTION, SITE_DOMAIN, SITE_LANGUAGE, SITE_NAME, SITE_URL, CONTACT_EMAIL } from './site.js'
+import { absoluteUrl, canonicalUrl, DEFAULT_OG_IMAGE, INSTAGRAM_URL, LOGO_URL, SITE_ALTERNATE_NAMES, SITE_DESCRIPTION, SITE_LANGUAGE, SITE_NAME, SITE_URL, CONTACT_EMAIL } from './site.js'
 
 export const ORGANIZATION_ID = `${SITE_URL}/#organization`
 export const WEBSITE_ID = `${SITE_URL}/#website`
@@ -11,7 +11,7 @@ export function organizationNode() {
     '@type': 'Organization',
     '@id': ORGANIZATION_ID,
     name: SITE_NAME,
-    alternateName: SITE_DOMAIN,
+    alternateName: SITE_ALTERNATE_NAMES,
     url: `${SITE_URL}/`,
     logo: { '@type': 'ImageObject', url: absoluteUrl(LOGO_URL), width: 512, height: 512 },
     email: CONTACT_EMAIL,
@@ -25,7 +25,7 @@ export function websiteNode() {
     '@type': 'WebSite',
     '@id': WEBSITE_ID,
     name: SITE_NAME,
-    alternateName: SITE_DOMAIN,
+    alternateName: SITE_ALTERNATE_NAMES,
     url: `${SITE_URL}/`,
     inLanguage: SITE_LANGUAGE,
     description: SITE_DESCRIPTION,

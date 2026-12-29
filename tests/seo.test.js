@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { allRoutePaths, canonicalUrl, createSitemap, indexablePaths, isPublished, withSlash } from '../src/seo/site.js'
 import { existsSync } from 'node:fs'
-import { categoryGuides } from '../src/content/editorial.js'
+import { categoryGuides, home } from '../src/content/editorial.js'
 import { fetchContent } from '../src/services/contentQueries.js'
 import { formatPrice } from '../src/components/courses/formatPrice.js'
 import { articleNode, buildPageHead, renderHeadHtml } from '../src/seo/head.js'
@@ -54,6 +54,15 @@ test('cada guía de categoría tiene los bloques que muestra la página y sus im
     assert.ok(guide.meta.title && guide.meta.description.length <= 160, `${slug}: metadatos`)
     assert.ok(guide.faq.length && guide.resources.items.every((item) => item.href.startsWith('https://')), `${slug}: preguntas o recursos`)
     for (const src of [guide.image?.src, guide.og, ...(guide.goals?.items || []).map((item) => item.image?.src)]) assert.ok(src && existsSync(new URL(`../public${src}`, import.meta.url)), `${slug}: no existe ${src}`)
+  }
+})
+
+test('la portada responde a «dónde aprender» con sitios enlazados', () => {
+  assert.match(home.meta.title, /^Dónde aprender/)
+  assert.ok(home.meta.title.length <= 60 && home.meta.description.length <= 160)
+  for (const row of home.places.rows) {
+    assert.equal(row.length, home.places.headers.length)
+    assert.match(row[1], /^\[[^\]]+\]\(https:\/\/[^)]+\)$/)
   }
 })
 

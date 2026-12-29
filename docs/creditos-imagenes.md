@@ -78,6 +78,8 @@ Fotos descargadas el 27 de diciembre de 2026, recortadas a 1280×720 y convertid
 
 Ilustraciones y gráficos creados para el proyecto (propiedad de dondeaprender): `mesa-y-cajon-de-la-memoria.webp`, `palabras-por-minuto-a-doble-velocidad.webp`, `juntar-ideas-en-una-imagen.webp`, `resultados-ucla-por-velocidad.webp`, `releer-o-recordar-sin-mirar.webp`, `que-velocidad-usar.webp`, `veinte-minutos-de-estudio.webp`, `tarjeta-de-repaso.webp` y `calendario-de-repaso.webp`.
 
+Fotografías generadas con IA para el proyecto (ElevenLabs, modelo `gpt-image-2.5-sunburst`, diciembre de 2026; no muestran a personas reales): `estudiar-gestion-publica.webp` y `conversar-sobre-ciudadania.webp`.
+
 ## Cómo regenerar las imágenes Open Graph
 
 1. `python3 scripts/og/generar-og.py <carpeta>` genera una plantilla HTML por imagen (usa las ilustraciones SVG y las tipografías del sitio).

@@ -4,6 +4,8 @@ export const SITE_URL = 'https://dondeaprender.com'
 // Nombre de marca (se usa en títulos, Open Graph y datos estructurados).
 export const SITE_NAME = 'dondeaprender'
 export const SITE_DOMAIN = 'dondeaprender.com'
+// Otras formas del nombre: ayudan a Google a asociar la marca con «donde aprender».
+export const SITE_ALTERNATE_NAMES = ['Dónde Aprender', SITE_DOMAIN]
 export const SITE_LOCALE = 'es_ES'
 export const SITE_LANGUAGE = 'es'
 export const SITE_DESCRIPTION = 'Guía independiente en español para encontrar en qué lugares de internet aprender lo que te interesa: guías, recursos gratuitos y cursos online.'
