@@ -1,5 +1,5 @@
 import Link from '../common/Link'
-import { INSTAGRAM_URL } from '../../seo/site'
+import { INSTAGRAM_URL, SITE_DESCRIPTION } from '../../seo/site'
 
 const links = [
   ['Sobre nosotros', 'sobre-nosotros'],
@@ -21,7 +21,7 @@ export default function Footer() {
     <div className="container footer-top">
       <div className="footer-about">
         <Link className="footer-brand" to="/">dondeaprender.com</Link>
-        <p>Guía independiente en español para encontrar en qué lugares de internet aprender lo que te interesa, gratis o con un curso.</p>
+        <p>{SITE_DESCRIPTION}</p>
         <p className="footer-disclosure">Algunos enlaces del sitio pueden ser de afiliado: si compras a través de ellos, podemos recibir una comisión sin costo adicional para ti. <Link to="/informacion/sobre-nosotros">Cómo se financia el sitio</Link>.</p>
       </div>
       <nav aria-label="Explorar el sitio" className="footer-column"><h2>Explorar</h2>{explore.map(([label, to]) => <Link key={to} to={to}>{label}</Link>)}</nav>

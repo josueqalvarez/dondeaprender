@@ -14,11 +14,11 @@ out.mkdir(parents=True, exist_ok=True)
 BOOK = '<svg viewBox="0 0 64 64" width="64" height="64"><rect width="64" height="64" rx="15" fill="#2563eb"/><g fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M32 21c-4-3-10-4-16-4v27c6 0 12 1 16 4 4-3 10-4 16-4V17c-6 0-12 1-16 4z"/><path d="M32 21v27"/></g></svg>'
 
 PAGES = {
-  'dondeaprender-og': ('Descubre dónde aprender en internet lo que te interesa', 'como-elegir-un-curso-online.svg'),
+  'dondeaprender-og': ('Te decimos dónde aprender y cómo estudiar mejor', 'como-elegir-un-curso-online.svg'),
   'categorias-ia-y-programacion-og': ('Temas para aprender en internet', 'aprender-en-grupo-con-portatiles.webp'),
-  'aprender-inteligencia-artificial-og': ('Aprender inteligencia artificial desde cero', 'usar-inteligencia-artificial-en-el-portatil.webp'),
-  'aprender-programacion-og': ('Aprender programación desde cero', 'programadora-escribiendo-codigo.webp'),
-  'aprender-a-emprender-og': ('Aprender a emprender desde cero', 'emprender-preparando-pedidos.webp'),
+  'aprender-inteligencia-artificial-og': ('Dónde aprender inteligencia artificial desde cero', 'usar-inteligencia-artificial-en-el-portatil.webp'),
+  'aprender-programacion-og': ('Dónde aprender programación desde cero', 'programadora-escribiendo-codigo.webp'),
+  'aprender-a-emprender-og': ('Dónde aprender a emprender desde cero', 'emprender-preparando-pedidos.webp'),
   'cursos-ia-programacion-og': ('Cómo elegir un curso online paso a paso', 'estudiar-un-curso-online-en-casa.webp'),
   'sobre-dondeaprender-og': ('Un proyecto independiente y transparente', 'proyecto-independiente-dondeaprender.svg'),
 }

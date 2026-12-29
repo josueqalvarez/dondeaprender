@@ -4,7 +4,7 @@
 // estos textos. Los enlaces usan la sintaxis [texto](/ruta) y se renderizan
 // con el componente RichText (rutas internas con <Link>, externas con <a>).
 
-export const LAST_UPDATED = { iso: '2026-12-27', label: '27 de diciembre de 2026' }
+export const LAST_UPDATED = { iso: '2026-12-29', label: '29 de diciembre de 2026' }
 
 export const images = {
   inicio: { src: '/images/fotos/aprender-en-internet-a-cualquier-edad.webp', width: 1120, height: 840, alt: 'Un niño y una mujer mayor sonríen mientras miran juntos una tablet, con un cuaderno y lápices de colores sobre la mesa' },
@@ -39,19 +39,19 @@ export const ogImages = {
 // ─────────────────────────────── INICIO ───────────────────────────────
 export const home = {
   meta: {
-    title: 'Dónde aprender gratis o con cursos online | dondeaprender',
-    description: '¿Dónde aprender lo que te interesa? Sitios gratuitos según tu objetivo: estudios, trabajo, idiomas, IA o emprender, con opciones del Perú y guías para empezar.',
+    title: 'Dónde aprender de todo y estudiar mejor | dondeaprender',
+    description: 'Te recomendamos los mejores lugares para aprender cualquier tema y te contamos cómo estudiar mejor. No damos clases: te ayudamos a elegir.',
   },
   hero: {
-    eyebrow: 'Guía independiente en español',
-    title: 'Dónde aprender en internet lo que te interesa',
-    text: 'Un oficio creativo, una habilidad para tu trabajo o un tema que te da curiosidad: te contamos qué necesitas saber, cómo empezar y en qué lugares de internet puedes aprenderlo.',
+    eyebrow: 'No dictamos clases: recomendamos',
+    title: 'Te decimos dónde aprender cualquier tema y cómo estudiar mejor',
+    text: 'Buscamos las mejores opciones que ya existen, gratuitas y de pago, y te contamos cuál te conviene según tu objetivo. También compartimos consejos para estudiar mejor. No dictamos clases ni creamos cursos.',
     primary: { label: 'Leer las guías', to: '/blog' },
     secondary: { label: 'Cómo elegir un curso', to: '/cursos' },
   },
   about: {
     title: '¿Qué es dondeaprender?',
-    text: 'dondeaprender es una página informativa sobre los lugares de internet donde puedes aprender distintos temas. No vendemos cursos ni damos clases: resolvemos tus dudas con guías claras y te mostramos dónde seguir, desde recursos gratuitos hasta cursos online.',
+    text: 'dondeaprender es una página informativa que recomienda los mejores lugares para aprender cualquier tema y comparte consejos para estudiar mejor. Resolvemos tus dudas con guías claras y te mostramos dónde seguir, desde recursos gratuitos hasta cursos online. No dictamos clases ni creamos o vendemos cursos.',
     points: [
       { title: 'Primero, la respuesta', text: 'Cada guía resuelve la duda con la que llegas. Después te muestra dónde seguir aprendiendo, si quieres ir más lejos.' },
       { title: 'Criterios a la vista', text: 'Cuando recomendamos un curso, explicamos por qué: temario, nivel, opiniones, idioma y condiciones de la plataforma.' },
@@ -78,7 +78,7 @@ export const home = {
   },
   articles: {
     title: 'Del blog',
-    description: 'Explicaciones, comparativas y guías prácticas para seguir aprendiendo.',
+    description: 'Guías para saber dónde aprender cada tema y cómo estudiar mejor.',
     linkText: 'Ir al blog',
     empty: { title: 'Pronto publicaremos los primeros artículos', text: 'Mientras tanto, puedes leer cómo elegir un curso online con criterios claros.', cta: { label: 'Cómo elegir un curso', to: '/cursos' } },
   },
@@ -90,9 +90,8 @@ export const home = {
   faq: {
     title: 'Preguntas frecuentes sobre dondeaprender',
     items: [
-      { question: '¿Dónde puedo aprender gratis por internet?', answer: 'Depende de tu objetivo. Khan Academy sirve para materias escolares; Capacítate para el empleo, para oficios y negocios; Duolingo, para idiomas; Elements of AI, para inteligencia artificial, y MDN, para crear páginas web. Todos permiten empezar sin pagar.' },
-      { question: '¿Dónde estudiar gratis con certificado en el Perú?', answer: 'En Capacíta-T, la plataforma virtual del Ministerio de Trabajo y Promoción del Empleo. Ofrece más de 200 cursos, y tanto la formación como el certificado son gratuitos. Debes crear una cuenta y aprobar el curso.' },
-      { question: '¿dondeaprender vende cursos?', answer: 'No. dondeaprender no vende cursos ni imparte clases. Es una página informativa que responde dudas y señala en qué lugares de internet puedes aprender cada tema.' },
+      { question: '¿Dónde puedo aprender por internet?', answer: 'Depende de tu objetivo. Khan Academy sirve para materias escolares; Capacítate para el empleo, para oficios y negocios; Duolingo, para idiomas; Elements of AI, para inteligencia artificial, y MDN, para crear páginas web. Todos permiten empezar sin pagar.' },
+      { question: '¿dondeaprender dicta clases o vende cursos?', answer: 'No. dondeaprender no dicta clases ni crea o vende cursos. Es una página informativa que recomienda dónde aprender cada tema y comparte consejos para estudiar mejor. Si eliges un curso, te inscribes directamente en la plataforma que lo ofrece.' },
       { question: '¿Tiene algún costo usar dondeaprender?', answer: 'No. Todo el contenido del sitio es gratuito y no necesitas registrarte para leerlo.' },
       { question: '¿Necesito conocimientos previos para usar las guías?', answer: 'No. Las guías están pensadas para personas que empiezan desde cero y explican cada concepto clave antes de avanzar.' },
     ],
@@ -134,15 +133,15 @@ export const categoriesPage = {
 export const categoryGuides = {
   'inteligencia-artificial': {
     name: 'Inteligencia artificial',
-    summary: 'Qué es la IA, conceptos clave como el aprendizaje automático y la IA generativa, y una ruta para empezar desde cero.',
+    summary: 'Dónde aprender IA según tu objetivo, qué conceptos conocer primero y una ruta para empezar desde cero.',
     image: images.ia,
     og: ogImages['inteligencia-artificial'],
     meta: {
-      title: 'Aprender inteligencia artificial desde cero',
-      description: 'Qué es la inteligencia artificial, conceptos clave (aprendizaje automático, IA generativa, LLM) y una ruta en cuatro etapas para aprender IA desde cero.',
+      title: 'Dónde aprender inteligencia artificial',
+      description: 'Dónde aprender inteligencia artificial según tu objetivo: recursos recomendados, conceptos clave y una ruta en cuatro etapas para empezar desde cero.',
     },
-    title: 'Aprender inteligencia artificial desde cero',
-    intro: 'Una guía para entender qué es la inteligencia artificial, qué conceptos conviene dominar primero y qué camino seguir según lo que quieras hacer con ella, aunque nunca hayas programado.',
+    title: 'Dónde aprender inteligencia artificial desde cero',
+    intro: 'Una guía para saber dónde aprender inteligencia artificial, qué conceptos conviene dominar primero y qué camino seguir según lo que quieras hacer con ella, aunque nunca hayas programado.',
     definition: {
       title: '¿Qué es la inteligencia artificial?',
       paragraphs: [
@@ -200,15 +199,15 @@ export const categoryGuides = {
   },
   programacion: {
     name: 'Programación',
-    summary: 'Qué es programar, qué lenguaje aprender primero según tu objetivo y una ruta práctica para empezar desde cero.',
+    summary: 'Dónde aprender a programar, qué lenguaje elegir primero según tu objetivo y una ruta práctica para empezar desde cero.',
     image: images.programacion,
     og: ogImages.programacion,
     meta: {
-      title: 'Aprender programación desde cero',
-      description: 'Qué es programar, conceptos básicos, qué lenguaje aprender primero (Python, JavaScript o SQL) según tu objetivo y una ruta práctica para empezar desde cero.',
+      title: 'Dónde aprender programación desde cero',
+      description: 'Dónde aprender a programar: recursos recomendados, qué lenguaje elegir primero (Python, JavaScript o SQL) según tu objetivo y una ruta para empezar.',
     },
-    title: 'Aprender programación desde cero',
-    intro: 'Una guía para entender qué significa programar, elegir tu primer lenguaje según lo que quieras construir y seguir una ruta práctica, paso a paso, sin conocimientos previos.',
+    title: 'Dónde aprender programación desde cero',
+    intro: 'Una guía para saber dónde aprender a programar, elegir tu primer lenguaje según lo que quieras construir y seguir una ruta práctica, paso a paso, sin conocimientos previos.',
     definition: {
       title: '¿Qué es programar?',
       paragraphs: [
@@ -267,15 +266,15 @@ export const categoryGuides = {
   },
   emprendimiento: {
     name: 'Emprendimiento',
-    summary: 'Cómo pasar de una idea a tus primeras ventas: conceptos básicos, cómo calcular tu precio y una ruta para empezar en pequeño.',
+    summary: 'Dónde aprender a emprender, qué números entender y una ruta para pasar de una idea a tus primeras ventas.',
     image: images.emprendimiento,
     og: ogImages.emprendimiento,
     meta: {
-      title: 'Aprender a emprender desde cero',
-      description: 'Qué es emprender, conceptos básicos (costo, margen, punto de equilibrio) y una ruta en cuatro etapas para probar tu idea y conseguir tus primeras ventas.',
+      title: 'Dónde aprender a emprender desde cero',
+      description: 'Dónde aprender a emprender: cursos y recursos recomendados, conceptos básicos y una ruta en cuatro etapas para conseguir tus primeras ventas.',
     },
-    title: 'Aprender a emprender desde cero',
-    intro: 'Una guía para convertir una idea en algo que puedas vender: qué significa emprender, qué números necesitas entender y qué pasos seguir para probar tu producto o servicio antes de gastar de más.',
+    title: 'Dónde aprender a emprender desde cero',
+    intro: 'Una guía para convertir una idea en algo que puedas vender: dónde aprender a emprender, qué números necesitas entender y qué pasos seguir para probar tu producto o servicio antes de gastar de más.',
     definition: {
       title: '¿Qué es emprender?',
       paragraphs: [
@@ -398,11 +397,11 @@ export const informationPages = {
     image: images.sobreNosotros,
     meta: { fullTitle: true, title: 'Sobre dondeaprender: propósito, criterios y financiación', description: 'Qué es dondeaprender, por qué existe, a quién ayuda, qué criterios editoriales sigue y cómo se financia. Un proyecto nuevo, independiente y transparente.' },
     title: 'Sobre dondeaprender',
-    intro: 'dondeaprender es un proyecto nuevo e independiente que informa a hispanohablantes sobre los lugares de internet donde pueden aprender distintos temas: qué necesitan saber, cómo empezar y qué recursos o cursos les sirven.',
+    intro: 'dondeaprender es un proyecto nuevo e independiente que recomienda a hispanohablantes los mejores lugares para aprender cualquier tema y comparte consejos para estudiar mejor. No dictamos clases ni creamos cursos: te ayudamos a elegir entre lo que ya existe.',
     sections: [
       { heading: 'Por qué existe', paragraphs: ['En internet se puede aprender casi de todo, pero la oferta es enorme y está dispersa. Al principio es difícil saber por dónde empezar, qué recursos valen la pena y cuáles prometen más de lo que dan. dondeaprender nace para ordenar esa información en español, con explicaciones claras y criterios explícitos.'] },
-      { heading: 'A quién ayuda', list: ['Personas que quieren aprender algo nuevo desde cero, por gusto o para emprender.', 'Estudiantes que buscan complementar su formación.', 'Profesionales que quieren actualizarse o sumar una habilidad.', 'Cualquier persona que necesite comparar cursos y recursos antes de invertir tiempo o dinero.'], paragraphs: ['Escribimos en español neutro para todo el público hispanohablante y, cuando es relevante, tenemos en cuenta la realidad del Perú.'] },
-      { heading: 'Qué ofrecemos y qué no', list: ['Ofrecemos guías de inicio por tema, explicaciones de conceptos clave, análisis de cursos y artículos prácticos.', 'No vendemos cursos, no impartimos clases ni emitimos certificados.', 'No ofrecemos asesoría personalizada ni garantizamos resultados laborales o económicos.'] },
+      { heading: 'A quién ayuda', list: ['Personas que quieren aprender algo nuevo desde cero, por gusto o para emprender.', 'Estudiantes que buscan complementar su formación o estudiar mejor.', 'Profesionales que quieren actualizarse o sumar una habilidad.', 'Cualquier persona que necesite comparar cursos y recursos antes de invertir tiempo o dinero.'], paragraphs: ['Escribimos en español neutro para todo el público hispanohablante.'] },
+      { heading: 'Qué ofrecemos y qué no', list: ['Ofrecemos recomendaciones de lugares donde aprender, guías de inicio por tema, análisis de cursos y consejos para estudiar mejor.', 'No dictamos clases, no creamos ni vendemos cursos y no emitimos certificados.', 'No ofrecemos asesoría personalizada ni garantizamos resultados laborales o económicos.'] },
       { heading: 'Criterios editoriales', paragraphs: ['Recomendamos cursos y recursos según su utilidad para un objetivo concreto, no según la comisión que puedan generar. Evaluamos cada curso con los mismos criterios —temario, nivel, práctica, actualización, idioma y condiciones de la plataforma—, que explicamos en [cómo elegir un curso](/cursos).', 'Cuando hacemos una afirmación concreta, citamos la fuente. Si detectamos un error o un dato desactualizado, lo corregimos y actualizamos la fecha de la página.'] },
       { heading: 'Cómo elaboramos el contenido', paragraphs: ['Usamos herramientas de inteligencia artificial como apoyo para investigar y redactar. Todo el contenido se revisa antes de publicarse, se contrasta con fuentes fiables y se actualiza cuando cambia la información.'] },
       { heading: 'Cómo se financia', paragraphs: ['El sitio es gratuito y se financia con enlaces de afiliado de plataformas de cursos, como Hotmart: si compras desde uno de esos enlaces, la plataforma puede pagarnos una comisión sin costo adicional para ti. La comisión no decide qué recomendamos ni cómo lo valoramos.'] },
@@ -426,7 +425,7 @@ export const informationPages = {
   privacidad: {
     label: 'Política de privacidad',
     legal: true,
-    meta: { title: 'Política de privacidad', description: 'Qué datos personales trata dondeaprender, con qué finalidad, con quién se comparten y cómo ejercer tus derechos según la Ley N.º 29733 de Protección de Datos Personales del Perú.' },
+    meta: { title: 'Política de privacidad', description: 'Qué datos personales trata dondeaprender, con qué finalidad, con quién se comparten y cómo ejercer tus derechos sobre ellos.' },
     title: 'Política de privacidad',
     intro: 'Esta política explica qué datos personales se tratan cuando visitas dondeaprender.com, para qué se usan y cómo puedes ejercer tus derechos. Se ha redactado teniendo en cuenta la Ley N.º 29733 de Protección de Datos Personales del Perú y su reglamento.',
     sections: [

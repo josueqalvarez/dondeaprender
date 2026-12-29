@@ -7,9 +7,9 @@ import { isPublished } from '../seo/site'
 
 export default function Blog() {
   const { articles } = useContent()
-  usePageMeta('Blog: guías e ideas para aprender', 'Guías, ideas y listas para aprender algo nuevo: qué necesitas, cómo empezar y en qué lugares de internet puedes aprenderlo, gratis o con un curso.', { noindex: !articles.some(isPublished) })
+  usePageMeta('Blog: dónde aprender y cómo estudiar mejor', 'Guías para saber dónde aprender cada tema, qué necesitas y cómo empezar, con consejos para estudiar mejor y recordar más.', { noindex: !articles.some(isPublished) })
   return <section className="page-section"><div className="container">
-    <div className="page-intro"><h1>Blog</h1><p>Guías e ideas para aprender algo nuevo, con los lugares de internet donde puedes hacerlo.</p></div>
+    <div className="page-intro"><h1>Blog</h1><p>Guías para saber dónde aprender cada tema, cómo empezar y cómo estudiar mejor.</p></div>
     {articles.length ? <div className="article-grid blog-grid">{articles.map((article) => <ArticleCard key={article.slug} article={article} />)}</div> : <EmptyState heading="h2" {...home.articles.empty} />}
   </div></section>
 }
