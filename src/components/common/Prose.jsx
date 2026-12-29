@@ -19,6 +19,7 @@ function Block({ block }) {
     <iframe src={`https://www.youtube-nocookie.com/embed/${block.id}`} title={block.title} loading="lazy" allow="encrypted-media; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />
     {block.instagram && <a className="button button-secondary" href={block.instagram} target="_blank" rel="noopener noreferrer">Ver en Instagram</a>}
   </figure>
+  if (type === 'code') return <pre tabIndex="0"><code>{block.text}</code></pre>
   if (type === 'faq') return <div className="accordion faq-list">{block.items.map((item) => <details key={item.question}>
     <summary><h3>{item.question}</h3><ChevronDown size={16} aria-hidden="true" /></summary>
     <div className="faq-answer">{item.blocks.map((child, i) => <Block key={i} block={child} />)}</div>

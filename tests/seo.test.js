@@ -125,6 +125,12 @@ test('el formato de los artículos reconoce cada tipo de bloque', () => {
   assert.equal(plainText('**[a](/b)** y [c](https://x.com "afiliado")'), 'a y c')
 })
 
+test('el código de los artículos conserva líneas en blanco y almohadillas', () => {
+  assert.deepEqual(parseProse('Antes\n\n```python\na = 1\n\n## nota\nprint(a)\n```\n\nDespués\n\n```text\nb\n```'), [
+    { type: 'p', text: 'Antes' }, { type: 'code', text: 'a = 1\n\n## nota\nprint(a)' }, { type: 'p', text: 'Después' }, { type: 'code', text: 'b' },
+  ])
+})
+
 test('las preguntas frecuentes se agrupan con su respuesta', () => {
   const types = (text) => groupFaq(parseProse(text)).map((block) => block.type)
   const text = '## Uno\n\n### Sub\n\nA\n\n## Preguntas frecuentes sobre X\n\n### ¿1?\n\nR1\n\n- a\n- b\n\n### ¿2?\n\nR2\n\n## Fin\n\nB'

@@ -50,9 +50,10 @@ function parseBlock(block) {
 }
 
 export function parseProse(text) {
-  return (text || '')
+  // El código va aparte: puede llevar líneas en blanco y almohadillas.
+  return (text || '').split(/^```\w*\r?\n([\s\S]*?)\r?\n```$/m).flatMap((part, i) => i % 2 ? { type: 'code', text: part } : part
     .replace(/^#{2,3} .+$/gm, '\n$&\n')
-    .split(/\r?\n\s*\n/).map((block) => block.trim()).filter(Boolean).map(parseBlock)
+    .split(/\r?\n\s*\n/).map((block) => block.trim()).filter(Boolean).map(parseBlock))
 }
 
 /** Reúne cada pregunta (###) de «## Preguntas frecuentes…» con su respuesta en un bloque «faq». */

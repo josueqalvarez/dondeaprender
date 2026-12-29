@@ -80,6 +80,10 @@ Ilustraciones y gráficos creados para el proyecto (propiedad de dondeaprender):
 
 Fotografías generadas con IA para el proyecto (ElevenLabs, modelo `gpt-image-2.5-sunburst`, diciembre de 2026; no muestran a personas reales): `estudiar-gestion-publica.webp` y `conversar-sobre-ciudadania.webp`.
 
+### Artículo «Cómo aprender a programar desde cero en 7 pasos»
+
+Gráficos creados para el proyecto en diciembre de 2026 (propiedad de dondeaprender): `gestor-de-tareas-en-la-terminal.webp`, `guardar-y-leer-un-archivo.webp`, `versiones-con-git-y-github.webp`, `cursos-a-medias-o-uno-terminado.webp` y `cambiar-de-lenguaje-o-seguir-con-uno.webp`. El resto de sus imágenes son fotos ya incluidas en las tablas anteriores.
+
 ## Cómo regenerar las imágenes Open Graph
 
 1. `python3 scripts/og/generar-og.py <carpeta>` genera una plantilla HTML por imagen (usa las ilustraciones SVG y las tipografías del sitio).

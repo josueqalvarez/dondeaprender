@@ -43,7 +43,7 @@ Requiere `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY` en `.env` y en el entorn
 
 - Las tablas `categories` (con `is_active`), `courses` y `articles` (con `status = 'published'`) se consultan al compilar, para el prerenderizado y el sitemap, y de nuevo en el navegador (`src/hooks/useContent.js`).
 - Si Supabase no responde, `npm run build` falla. Tras publicar o cambiar contenido hay que volver a compilar para que su HTML y el sitemap se actualicen.
-- `courses.description` y `articles.content` admiten bloques separados por una línea en blanco (`src/components/common/parseProse.js`): párrafos, `## ` y `### ` para títulos, `- ` y `1. ` para listas, tablas con `|`, `> ` para recuadros, `**negrita**`, `[texto](enlace)` e imágenes propias 16:9 (1280×720) `![alt](/images/articulos/archivo.webp "pie opcional")`.
+- `courses.description` y `articles.content` admiten bloques separados por una línea en blanco (`src/components/common/parseProse.js`): párrafos, `## ` y `### ` para títulos, `- ` y `1. ` para listas, tablas con `|`, `> ` para recuadros, `**negrita**`, `[texto](enlace)`, código entre líneas ` ``` ` e imágenes propias 16:9 (1280×720) `![alt](/images/articulos/archivo.webp "pie opcional")`.
 - Video vertical de YouTube, solo en su bloque: `![título](https://youtu.be/ID "https://www.instagram.com/reel/…/")`. La segunda dirección es opcional y añade el botón «Ver en Instagram».
 - En los artículos, lo anterior al primer `## ` es la respuesta inicial; los `## ` forman el índice, y `excerpt` se muestra como entradilla bajo el título.
 - Los enlaces de afiliado se escriben `[texto](https://… "afiliado")`: se marcan con `rel="sponsored"` y la etiqueta «(curso)». Si el enlace ocupa él solo un bloque, se muestra como botón.

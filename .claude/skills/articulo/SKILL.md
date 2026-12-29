@@ -121,9 +121,10 @@ El sitio añade solo el índice (con los `## `), la entradilla (`excerpt`), la f
 - Evita: "en el mundo actual", "en la era digital", "sumérgete", "desbloquea", "es importante destacar", "en conclusión", "un viaje", "panorama", "sin lugar a dudas", "potenciar".
 
 ## Formato del campo `content`
-El sitio solo interpreta esta sintaxis. Lo demás (H1, H4, cursivas, código, HTML, listas anidadas) se vería como texto.
+El sitio solo interpreta esta sintaxis. Lo demás (H1, H4, cursivas, código dentro de una frase, HTML, listas anidadas) se vería como texto.
 - Separa cada bloque con una línea en blanco. Sin líneas en blanco entre los elementos de una lista.
 - `## ` y `### `, listas con `- ` o `1. `, `**negrita**`, tablas con `|` y recuadros con `> `.
+- Bloque de código: entre una línea ` ```python ` y otra ` ``` `. Solo en artículos de programación.
 - Enlace normal: `[texto](/ruta/)` o `[texto](https://…)`.
 - Enlace de afiliado: `[texto](https://… "afiliado")`. La marca `"afiliado"` es **obligatoria** en todos: añade `rel="sponsored"`, y la etiqueta "(curso)". Copia la URL exactamente como la recibiste.
 - Un enlace de afiliado solo en su bloque se muestra como botón. Un recuadro con botón se ve como recomendación de curso; sin botón, como resumen destacado.
