@@ -211,10 +211,10 @@ main { flex: 1; }
 .article-prose { margin-top: 28px; }
 .article-prose p, .article-prose li { color: var(--text); font-size: 17px; line-height: 1.75; }
 /* 24px de separación + 24px que el título sube al aparecer (reveal). */
-.article-prose h2 { margin: 48px 0 14px; scroll-margin-top: 48px; }
-.article-prose h3 { margin: 30px 0 10px; font-size: 20px; }
+.article-prose h2 { margin: 56px 0 14px; font-size: clamp(24px, 2vw, 28px); scroll-margin-top: 48px; }
+.article-prose h3 { margin: 40px 0 10px; color: var(--accent); font-size: 21px; font-weight: 700; }
 .article-prose h2:first-child { margin-top: 12px; }
-.article-prose .faq-list h3 { margin: 0; font-size: 17px; }
+.article-prose .faq-list h3 { margin: 0; color: var(--text); font-size: 17px; font-weight: 600; }
 .article-prose .faq-answer { padding: 0 18px 18px; }
 .article-prose .faq-answer p { padding: 0; font-size: 16px; }
 .article-prose small { color: var(--secondary); font-size: 12px; }
@@ -341,6 +341,9 @@ main { flex: 1; }
   .footer-inner nav { margin-left: 0; }
 }
 @media (max-width: 720px) {
+  .article-prose h3 { text-align: center; text-wrap: balance; }
+  .article-prose .faq-list h3 { text-align: left; text-wrap: wrap; }
+  .button-row, .affiliate-cta { justify-content: center; }
   .hero-grid, .hero-grid-compact { grid-template-columns: 1fr; }
   .hero-grid .hero-illustration { max-width: 460px; justify-self: start; }
   .feature-grid, .concept-grid, .steps-grid, .steps-grid-4 { grid-template-columns: 1fr; gap: 16px; }
