@@ -34,6 +34,14 @@ export function mapArticle(row) {
   return { ...mapEntry(row), date: (row.published_at || row.created_at).slice(0, 10) }
 }
 
+/**
+ * Artículo destacado del blog: el más visto según `articles.views` o, mientras
+ * no haya visitas registradas, el último publicado (la lista llega ordenada).
+ */
+export function featuredArticle(articles) {
+  return articles.reduce((best, article) => (article.views || 0) > (best.views || 0) ? article : best, articles[0])
+}
+
 async function rows(query) {
   const { data, error } = await query
   if (error) throw error

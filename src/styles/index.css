@@ -123,10 +123,19 @@ main { flex: 1; }
 .course-card-padded .button-block { margin-top: 16px; }
 .article-grid { display: grid; gap: 24px; }
 .home-articles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.blog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.blog-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .article-card time { display: flex; align-items: center; gap: 7px; color: var(--secondary); font-size: 11px; }
-.blog-grid time { color: var(--accent); }
+.blog-grid time, .article-featured time { color: var(--accent); }
 .article-card h2, .article-card h3 { font-size: 17px; margin: 10px 0; }
+.blog-heading { margin-bottom: 20px; }
+.article-featured + .blog-heading { margin-top: 56px; }
+.article-featured { display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; }
+.article-featured > a { align-self: stretch; }
+.article-featured img { height: 100%; aspect-ratio: 16 / 9; }
+.article-featured .article-body { padding: 32px 40px; }
+.article-featured h3 { margin: 12px 0; font-size: clamp(21px, 2.2vw, 28px); font-weight: 700; }
+.article-featured p { font-size: 15px; -webkit-line-clamp: 4; line-clamp: 4; }
+.article-featured .text-link { margin-top: 20px; }
 .article-compact { display: grid; grid-template-columns: 32% 1fr; padding: 24px; gap: 24px; }
 .article-compact img { height: 100%; min-height: 150px; aspect-ratio: auto; border-radius: 6px; }
 .article-compact .article-body { padding: 0; }
@@ -373,7 +382,9 @@ main { flex: 1; }
   .section-heading { margin-bottom: 25px; }
   .section-heading { align-items: flex-start; flex-direction: column; gap: 12px; }
   .category-grid, .related-grid { grid-template-columns: 1fr; gap: 16px; }
-  .home-articles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .article-featured { grid-template-columns: 1fr; }
+  .article-featured .article-body { padding: 20px 18px; }
+  .home-articles, .blog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .course-grid, .blog-grid { gap: 16px; }
   .course-card-body, .article-body { padding: 18px; }
   .course-card-padded { padding: 18px; }

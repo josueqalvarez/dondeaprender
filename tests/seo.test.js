@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { allRoutePaths, canonicalUrl, createSitemap, indexablePaths, isPublished, withSlash } from '../src/seo/site.js'
 import { existsSync } from 'node:fs'
 import { categoryGuides, home } from '../src/content/editorial.js'
-import { fetchContent } from '../src/services/contentQueries.js'
+import { featuredArticle, fetchContent } from '../src/services/contentQueries.js'
 import { formatPrice } from '../src/components/courses/formatPrice.js'
 import { articleNode, buildPageHead, renderHeadHtml } from '../src/seo/head.js'
 import { extractFaq, groupFaq, headingId, parseProse, plainText, readingMinutes, splitLead } from '../src/components/common/parseProse.js'
@@ -167,4 +167,11 @@ test('el JSON-LD del artículo usa la organización cuando no hay autor', () => 
   assert.equal(articleNode(article).author['@type'], 'Organization')
   assert.deepEqual(articleNode({ ...article, author: 'Ana' }).author, { '@type': 'Person', name: 'Ana' })
   assert.equal(articleNode(article).mainEntityOfPage['@id'], 'https://dondeaprender.com/blog/a/#webpage')
+})
+
+test('el destacado del blog es el más visto y, sin visitas, el último publicado', () => {
+  const [last, old] = [{ slug: 'ultimo' }, { slug: 'antiguo' }]
+  assert.equal(featuredArticle([last, old]), last)
+  assert.equal(featuredArticle([last, { ...old, views: 5 }]).slug, 'antiguo')
+  assert.equal(featuredArticle([]), undefined)
 })

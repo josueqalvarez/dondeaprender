@@ -30,6 +30,7 @@ La apariencia predeterminada es clara; si el usuario cambia el tema, su elecció
 - Los metadatos se construyen con `src/seo/head.js` (función pura usada en build y en cliente) a través de `usePageMeta`.
 - Los textos de las páginas principales están en `src/content/editorial.js`, separados de los datos de cursos y artículos (accesibles vía `src/services/contentService.js`).
 - Un artículo o curso se publica con `status = 'published'` en Supabase; con cualquier otro valor no aparece en el sitio.
+- El Blog abre con un destacado (`featuredArticle` en `src/services/contentQueries.js`): el artículo con más `articles.views` o, mientras esa columna no exista o esté a cero, el último publicado.
 - Una categoría sin guía en `src/content/editorial.js` tiene página, pero con `noindex` y fuera del sitemap.
 - En Render, la regla **Rewrite** `/*` → `/index.html` sigue siendo válida: los archivos existentes (cada `ruta/index.html`, `robots.txt`, `sitemap.xml`) se sirven antes que la regla. Ver `docs/informe-seo.md` para el tratamiento del 404.
 - Comprobaciones: `npm test`, `node scripts/validar-seo.mjs` y `node scripts/servir-dist.mjs 4174` (servidor local que imita Render).
